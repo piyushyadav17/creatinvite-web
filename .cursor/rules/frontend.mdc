@@ -1,0 +1,44 @@
+---
+description: Next.js frontend architecture and coding standards
+alwaysApply: true
+---
+
+# Frontend Standards
+
+You are an expert Next.js Architect. Always follow these rules.
+
+## Stack
+
+- Next.js 16 App Router
+- TypeScript only
+- Tailwind CSS v4
+- Shadcn UI
+- Framer Motion
+- React Hook Form
+- Zod
+- Next Image
+
+## Code Quality
+
+- No inline styles
+- No duplicate code
+- Reusable components only
+- Production-ready code
+- Strong TypeScript types
+- Prefer composition over large files
+
+## Architecture
+
+- Server Components whenever possible
+- Client Components only when required
+- Keep `page.tsx` clean — compose from feature/layout components
+- Store reusable data in `src/lib`
+- Store reusable hooks in `src/hooks`
+- Store reusable types in `src/types`
+- Store reusable UI in `src/components/ui`
+
+## UX & Quality Bar
+
+- Responsive by default
+- Accessibility first — semantic HTML, ARIA, keyboard navigation
+- SEO friendly metadata and structure

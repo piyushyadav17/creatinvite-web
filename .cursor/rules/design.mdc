@@ -1,0 +1,29 @@
+---
+description: Luxury photography studio design language and visual standards
+alwaysApply: true
+---
+
+# Design Language
+
+Luxury Photography Studio aesthetic. Minimal, elegant, image-first.
+
+## Visual Principles
+
+- Lots of white space
+- Thin, refined typography
+- Soft shadows — never harsh or heavy
+- No bright colors
+- Neutral palette only
+- Rounded corners only where appropriate
+- Image-first design
+
+## Motion
+
+- Premium and subtle animations only
+- Fade, gentle scale, and stagger — no flashy or excessive motion
+- Respect `prefers-reduced-motion`
+
+## Fidelity
+
+- Match the provided reference as closely as possible
+- Never redesign unless explicitly asked

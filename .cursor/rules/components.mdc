@@ -1,0 +1,33 @@
+---
+description: Component structure and section-building conventions
+globs: src/components/**/*
+alwaysApply: false
+---
+
+# Component Standards
+
+Whenever creating a new section:
+
+## Structure
+
+- Create a separate component per section
+- Export default component
+- Keep components under ~250 lines
+- Prefer composition over large monolithic files
+
+## Reusability
+
+- Create reusable card components for repeated UI patterns
+- Use data mapping — never hardcode repeated JSX
+- Extract shared data into `src/lib` or `src/config`
+
+## Media
+
+- Use Next Image for all images
+- Lazy load images where appropriate (below-the-fold content)
+
+## Styling & Motion
+
+- Add responsive Tailwind classes by default
+- Use Framer Motion for subtle, premium animations
+- No inline styles
