@@ -1,0 +1,117 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { Search } from "lucide-react";
+import TemplateCard from "@/components/template-card";
+import { STYLES, TEMPLATES, TEMPLATE_EVENT_FILTERS, type EventId } from "@/lib/data";
+import { cn } from "@/lib/utils";
+
+type Tier = "All" | "Free" | "Premium";
+type Sort = "popular" | "newest" | "trending";
+
+function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={cn(
+        "shrink-0 rounded-full border px-gutter-md py-1.5 font-label text-label-md transition-colors duration-150",
+        active
+          ? "border-light-primary bg-light-primary text-light-on-primary"
+          : "border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:border-light-outline",
+      )}
+    >
+      {children}
+    </button>
+  );
+}
+
+export default function TemplateGallery({ initialEvent }: { initialEvent: EventId | "all" }) {
+  const [query, setQuery] = useState("");
+  const [tier, setTier] = useState<Tier>("All");
+  const [sort, setSort] = useState<Sort>("popular");
+  const [event, setEvent] = useState<EventId | "all">(initialEvent);
+  const [style, setStyle] = useState<string>("All Styles");
+
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const list = TEMPLATES.filter((t) => {
+      if (event !== "all" && t.event !== event) return false;
+      if (tier !== "All" && t.tier !== tier) return false;
+      if (style !== "All Styles" && !t.styles.includes(style)) return false;
+      if (!q) return true;
+      return [t.name, t.eventLabel, t.heading, t.names, ...t.styles].join(" ").toLowerCase().includes(q);
+    });
+    return list.sort((a, b) =>
+      sort === "newest" ? TEMPLATES.indexOf(b) - TEMPLATES.indexOf(a) : b.popularity - a.popularity,
+    );
+  }, [query, tier, sort, event, style]);
+
+  return (
+    <div className="mt-section-sm flex flex-col gap-gutter-lg">
+      <div className="flex flex-col gap-gutter-md md:flex-row md:items-center">
+        <div className="relative flex-1">
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-light-on-surface-variant" aria-hidden="true" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search wedding, haldi, floral, minimal, Hindi..."
+            aria-label="Search invitation templates"
+            className="w-full rounded-full border border-light-outline-variant bg-light-surface-container-lowest py-3 pl-11 pr-gutter-md font-body text-body-md placeholder:text-light-on-surface-variant/70 focus:border-champagne-gold focus:outline-none"
+          />
+        </div>
+        <div className="flex flex-wrap items-center gap-gutter-sm">
+          {(["All", "Free", "Premium"] as Tier[]).map((t) => (
+            <Chip key={t} active={tier === t} onClick={() => setTier(t)}>
+              {t}
+            </Chip>
+          ))}
+          <select
+            aria-label="Sort templates"
+            value={sort}
+            onChange={(e) => setSort(e.target.value as Sort)}
+            className="rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-1.5 font-label text-label-md"
+          >
+            <option value="popular">Sort by: Popular</option>
+            <option value="newest">Sort by: Newest</option>
+            <option value="trending">Sort by: Trending</option>
+          </select>
+        </div>
+      </div>
+
+      <div className="flex gap-gutter-sm overflow-x-auto pb-1" role="group" aria-label="Event filters">
+        {TEMPLATE_EVENT_FILTERS.map((f) => (
+          <Chip key={f.id} active={event === f.id} onClick={() => setEvent(f.id)}>
+            {f.label}
+          </Chip>
+        ))}
+      </div>
+      <div className="flex items-center gap-gutter-sm overflow-x-auto pb-1" role="group" aria-label="Style filters">
+        <span className="shrink-0 font-label text-label-md text-light-on-surface-variant">Style:</span>
+        {["All Styles", ...STYLES].map((s) => (
+          <Chip key={s} active={style === s} onClick={() => setStyle(s)}>
+            {s}
+          </Chip>
+        ))}
+      </div>
+
+      <p className="font-body text-body-sm text-light-on-surface-variant" aria-live="polite">
+        Showing {results.length} template{results.length === 1 ? "" : "s"}
+      </p>
+
+      {results.length > 0 ? (
+        <div className="grid gap-gutter-lg sm:grid-cols-2 lg:grid-cols-3">
+          {results.map((template) => (
+            <TemplateCard key={template.id} template={template} />
+          ))}
+        </div>
+      ) : (
+        <div className="rounded-xl border border-dashed border-light-outline-variant py-section-sm text-center font-body text-body-lg text-light-on-surface-variant">
+          No templates match these filters yet. Try clearing a filter.
+        </div>
+      )}
+    </div>
+  );
+}

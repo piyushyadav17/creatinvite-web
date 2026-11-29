@@ -1,0 +1,77 @@
+"use client";
+
+import Link from "next/link";
+import InvitationCard from "@/components/invitation-card";
+import { useTemplateDraft } from "@/lib/use-template-draft";
+import type { InvitationDraft } from "@/lib/draft-store";
+
+const FIELDS: { key: keyof InvitationDraft; label: string; hint?: string; multiline?: boolean }[] = [
+  { key: "heading", label: "Heading / blessing", hint: "e.g. ॥ शुभ विवाह ॥ or Together Forever" },
+  { key: "names", label: "Names or title", hint: "Aarav & Ananya" },
+  { key: "message", label: "Invitation message", multiline: true },
+  { key: "dateTime", label: "Date & time" },
+  { key: "venue", label: "Venue" },
+  { key: "rsvp", label: "RSVP contact" },
+];
+
+export default function DetailsForm({ templateId }: { templateId?: string }) {
+  const { draft, update } = useTemplateDraft(templateId);
+
+  return (
+    <div className="mt-section-sm grid gap-section-sm lg:grid-cols-2">
+      <form
+        className="flex flex-col gap-gutter-lg"
+        onSubmit={(e) => e.preventDefault()}
+        aria-label="Invitation details"
+      >
+        {FIELDS.map((field) => {
+          const id = `field-${field.key}`;
+          const shared =
+            "w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-3 font-body text-body-md placeholder:text-light-on-surface-variant/60 focus:border-champagne-gold focus:outline-none";
+          return (
+            <div key={field.key} className="flex flex-col gap-1.5">
+              <label htmlFor={id} className="font-label text-label-md text-light-on-surface">
+                {field.label}
+              </label>
+              {field.multiline ? (
+                <textarea
+                  id={id}
+                  rows={3}
+                  value={draft[field.key]}
+                  onChange={(e) => update({ [field.key]: e.target.value })}
+                  className={shared}
+                />
+              ) : (
+                <input
+                  id={id}
+                  value={draft[field.key]}
+                  placeholder={field.hint}
+                  onChange={(e) => update({ [field.key]: e.target.value })}
+                  className={shared}
+                />
+              )}
+            </div>
+          );
+        })}
+        <div className="flex flex-col gap-gutter-sm sm:flex-row">
+          <Link
+            href="/editor"
+            className="inline-flex flex-1 items-center justify-center rounded-full bg-light-primary px-gutter-xl py-3 font-label text-label-lg text-light-on-primary transition-colors hover:bg-light-primary-container"
+          >
+            Continue to Design
+          </Link>
+          <Link
+            href="/preview"
+            className="inline-flex flex-1 items-center justify-center rounded-full border border-light-outline px-gutter-xl py-3 font-label text-label-lg transition-colors hover:bg-light-surface-container-low"
+          >
+            Skip to Preview
+          </Link>
+        </div>
+      </form>
+
+      <div className="lg:sticky lg:top-24 lg:self-start">
+        <InvitationCard draft={draft} className="mx-auto max-w-md" />
+      </div>
+    </div>
+  );
+}

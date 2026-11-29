@@ -1,0 +1,86 @@
+import Image from "next/image";
+import { cn } from "@/lib/utils";
+import type { InvitationDraft } from "@/lib/draft-store";
+import { TEMPLATES, THEME_STYLES } from "@/lib/data";
+
+const PAPER_CLASSES: Record<InvitationDraft["paper"], string> = {
+  ivory: "bg-light-surface",
+  blush: "bg-blush-tint",
+  sage: "bg-sage-tint",
+  gold: "bg-gold-tint",
+};
+
+const ALIGN_CLASSES: Record<InvitationDraft["align"], string> = {
+  left: "items-start text-left",
+  center: "items-center text-center",
+  right: "items-end text-right",
+};
+
+export default function InvitationCard({
+  draft,
+  className,
+  compact = false,
+}: {
+  draft: InvitationDraft;
+  className?: string;
+  compact?: boolean;
+}) {
+  const template = TEMPLATES.find((t) => t.id === draft.templateId) ?? TEMPLATES[0];
+  const theme = THEME_STYLES[template.theme];
+  const dark = template.theme === "night";
+  const fontClass = draft.font === "serif" ? "font-headline" : "font-title";
+
+  return (
+    <article
+      className={cn(
+        "flex w-full flex-col rounded-xl border-2 bg-light-surface-container-lowest p-gutter-sm shadow-paper",
+        theme.frame,
+        className,
+      )}
+    >
+      <div
+        className={cn(
+          "flex flex-1 flex-col gap-gutter-sm rounded-lg border p-gutter-lg",
+          theme.frame,
+          dark ? "bg-light-primary" : PAPER_CLASSES[draft.paper],
+          ALIGN_CLASSES[draft.align],
+          compact && "gap-gutter-xs p-gutter-md",
+        )}
+      >
+        <Image
+          src={template.image}
+          alt=""
+          width={160}
+          height={160}
+          className={cn(
+            "rounded-full border-2 object-cover shadow-sm",
+            theme.frame,
+            compact ? "h-16 w-16" : "h-24 w-24 sm:h-28 sm:w-28",
+          )}
+        />
+        <span className={cn("font-devanagari-serif text-title-lg", theme.accent)}>
+          {draft.heading}
+        </span>
+        <h2
+          className={cn(
+            fontClass,
+            "text-balance leading-tight",
+            theme.ink,
+            compact ? "text-headline-md" : "text-headline-lg",
+          )}
+        >
+          {draft.names}
+        </h2>
+        <div className={cn("w-16 border-t", theme.frame)} />
+        <p className={cn("font-body text-body-sm text-pretty", theme.muted)}>
+          {draft.message}
+        </p>
+        <p className={cn("font-title text-title-md", theme.ink)}>{draft.dateTime}</p>
+        <p className={cn("font-body text-body-sm", theme.muted)}>{draft.venue}</p>
+        {draft.rsvp && !compact && (
+          <p className={cn("font-mono text-mono-sm", theme.accent)}>RSVP: {draft.rsvp}</p>
+        )}
+      </div>
+    </article>
+  );
+}

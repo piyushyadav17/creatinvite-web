@@ -1,0 +1,161 @@
+export type EventId =
+  | "wedding"
+  | "engagement"
+  | "haldi"
+  | "mehendi"
+  | "sangeet"
+  | "reception"
+  | "birthday"
+  | "anniversary"
+  | "baby-shower"
+  | "housewarming"
+  | "party"
+  | "festival"
+  | "other";
+
+export type EventCategory = {
+  id: EventId;
+  label: string;
+  description: string;
+  icon: string;
+  devanagari?: string;
+};
+
+export const EVENTS: EventCategory[] = [
+  { id: "wedding", label: "Wedding", description: "Ceremony, vows & bilingual cards", icon: "heart", devanagari: "शुभ विवाह" },
+  { id: "engagement", label: "Engagement / Roka", description: "Ring ceremony & Roka announcements", icon: "gem" },
+  { id: "haldi", label: "Haldi", description: "Marigold & Phoolon Ki Holi", icon: "sun", devanagari: "शुभ हल्दी" },
+  { id: "mehendi", label: "Mehendi", description: "Henna afternoon & garden brunch", icon: "flower" },
+  { id: "sangeet", label: "Sangeet", description: "Music, dance & evening gala", icon: "music" },
+  { id: "reception", label: "Reception", description: "Evening dinner & celebration", icon: "wine" },
+  { id: "birthday", label: "Birthday", description: "First birthdays to milestone dinners", icon: "cake" },
+  { id: "anniversary", label: "Anniversary", description: "Silver, golden & family dinners", icon: "sparkles" },
+  { id: "baby-shower", label: "Baby Shower", description: "Godh Bharai & welcoming brunch", icon: "baby" },
+  { id: "housewarming", label: "Housewarming", description: "Griha Pravesh & new home puja", icon: "home", devanagari: "गृह प्रवेश" },
+  { id: "party", label: "Party", description: "Cocktail nights & house gatherings", icon: "party" },
+  { id: "festival", label: "Festival & Puja", description: "Diwali, Holi, Eid & festive pujas", icon: "lamp" },
+  { id: "other", label: "Other Special Event", description: "Graduation, naming & custom events", icon: "calendar" },
+];
+
+export const TEMPLATE_EVENT_FILTERS: { id: EventId | "all"; label: string }[] = [
+  { id: "all", label: "All Events" },
+  { id: "wedding", label: "Wedding" },
+  { id: "engagement", label: "Engagement" },
+  { id: "haldi", label: "Haldi" },
+  { id: "mehendi", label: "Mehendi" },
+  { id: "sangeet", label: "Sangeet" },
+  { id: "reception", label: "Reception" },
+  { id: "birthday", label: "Birthday" },
+  { id: "anniversary", label: "Anniversary" },
+  { id: "baby-shower", label: "Baby Shower" },
+  { id: "housewarming", label: "Housewarming" },
+  { id: "festival", label: "Festivals" },
+];
+
+export const STYLES = [
+  "Minimal",
+  "Floral",
+  "Royal",
+  "Modern",
+  "Traditional",
+  "Elegant",
+  "Fun",
+  "Indian",
+  "Western",
+] as const;
+
+export type Theme = "royal" | "sage" | "blush" | "marigold" | "ivory" | "night";
+
+export type Template = {
+  id: string;
+  name: string;
+  event: EventId;
+  eventLabel: string;
+  styles: string[];
+  tier: "Free" | "Premium";
+  theme: Theme;
+  image: string;
+  heading: string;
+  names: string;
+  details: string;
+  popularity: number;
+};
+
+export const TEMPLATES: Template[] = [
+  { id: "udaipur-heritage-vivah", name: "Udaipur Heritage Vivah", event: "wedding", eventLabel: "Wedding", styles: ["Royal", "Indian", "Traditional"], tier: "Free", theme: "royal", image: "/images/invite/gold-lotus.png", heading: "॥ श्री गणेशाय नमः ॥", names: "Vikram & Devika", details: "18 Jan 2027 • City Palace, Jaipur", popularity: 98 },
+  { id: "sage-botanical-vows", name: "Sage Botanical Vows", event: "wedding", eventLabel: "Wedding", styles: ["Minimal", "Floral", "Western"], tier: "Free", theme: "sage", image: "/images/invite/sage-wreath.png", heading: "Together Forever", names: "Rohan & Maya", details: "07 Feb 2027 • The Manor, New Delhi", popularity: 91 },
+  { id: "blush-rose-engagement", name: "Blush Rose Engagement", event: "engagement", eventLabel: "Engagement", styles: ["Floral", "Elegant", "Western"], tier: "Free", theme: "blush", image: "/images/invite/blush-roses.png", heading: "She Said Yes", names: "Siddharth & Tara", details: "12 Dec 2026 • Olive Bistro, Hyderabad", popularity: 88 },
+  { id: "marigold-haldi-morning", name: "Marigold Haldi Morning", event: "haldi", eventLabel: "Haldi", styles: ["Indian", "Traditional", "Fun"], tier: "Premium", theme: "marigold", image: "/images/invite/gold-lotus.png", heading: "शुभ हल्दी समारोह", names: "Haldi & Phoolon Ki Holi", details: "13 Dec 2026 • Courtyard Lawn", popularity: 84 },
+  { id: "ivory-milestone-soiree", name: "Ivory Milestone Soirée", event: "birthday", eventLabel: "Birthday", styles: ["Modern", "Minimal", "Elegant"], tier: "Free", theme: "ivory", image: "/images/invite/blush-roses.png", heading: "Thirty Years", names: "Neha's 30th Dinner", details: "Saturday, 8:00 PM • Bastian, Mumbai", popularity: 79 },
+  { id: "griha-pravesh-blessing", name: "Griha Pravesh Blessing", event: "housewarming", eventLabel: "Housewarming", styles: ["Indian", "Traditional"], tier: "Premium", theme: "marigold", image: "/images/invite/gold-lotus.png", heading: "॥ गृह प्रवेश निमंत्रण ॥", names: "New Home Puja", details: "Verma Family • Indiranagar, Bengaluru", popularity: 72 },
+  { id: "sangeet-starlight-night", name: "Sangeet Starlight Night", event: "sangeet", eventLabel: "Sangeet", styles: ["Royal", "Modern"], tier: "Free", theme: "night", image: "/images/invite/gold-lotus.png", heading: "Dance & Music", names: "Mehendi & Sangeet", details: "13 Dec 2026 • 7:30 PM • Royal Courtyard", popularity: 86 },
+  { id: "little-cloud-godh-bharai", name: "Little Cloud Godh Bharai", event: "baby-shower", eventLabel: "Baby Shower", styles: ["Minimal", "Fun"], tier: "Premium", theme: "sage", image: "/images/invite/sage-wreath.png", heading: "Baby Shower Brunch", names: "Honoring Priya Kapoor", details: "24 Jan 2027 • Garden Terrace", popularity: 69 },
+  { id: "champagne-reception-minimal", name: "Champagne Reception Minimal", event: "reception", eventLabel: "Reception", styles: ["Minimal", "Elegant", "Western"], tier: "Free", theme: "ivory", image: "/images/invite/blush-roses.png", heading: "Reception", names: "Arjun & Clara", details: "Dinner & Cocktails • Taj Lands End, Mumbai", popularity: 81 },
+];
+
+export const THEME_STYLES: Record<
+  Theme,
+  { paper: string; frame: string; accent: string; ink: string; muted: string }
+> = {
+  royal: { paper: "bg-gold-tint", frame: "border-champagne-gold", accent: "text-light-tertiary", ink: "text-light-on-surface", muted: "text-light-on-surface-variant" },
+  sage: { paper: "bg-sage-tint", frame: "border-muted-sage", accent: "text-light-secondary", ink: "text-light-on-surface", muted: "text-light-on-surface-variant" },
+  blush: { paper: "bg-blush-tint", frame: "border-blush-pink", accent: "text-light-tertiary", ink: "text-light-on-surface", muted: "text-light-on-surface-variant" },
+  marigold: { paper: "bg-gold-tint", frame: "border-champagne-gold", accent: "text-light-tertiary", ink: "text-light-on-surface", muted: "text-light-on-surface-variant" },
+  ivory: { paper: "bg-light-surface-container-lowest", frame: "border-light-outline-variant", accent: "text-light-tertiary", ink: "text-light-on-surface", muted: "text-light-on-surface-variant" },
+  night: { paper: "bg-light-primary", frame: "border-champagne-gold", accent: "text-champagne-gold", ink: "text-light-on-primary", muted: "text-light-on-primary-container" },
+};
+
+export const PRICING = [
+  {
+    name: "Free",
+    note: "Available now",
+    badge: null,
+    cta: "Start for Free",
+    featured: false,
+    features: ["Basic templates", "Basic customization", "Standard-quality download", "Create and save invitations"],
+  },
+  {
+    name: "Personal",
+    note: "Pricing to be announced",
+    badge: "Coming Soon",
+    cta: "Notify Me",
+    featured: true,
+    features: ["Premium templates", "HD downloads", "Watermark removal", "Digital sharing", "Advanced design options"],
+  },
+  {
+    name: "Premium",
+    note: "Pricing to be announced",
+    badge: "Coming Soon",
+    cta: "Notify Me",
+    featured: false,
+    features: ["All templates", "Advanced customization", "Animated invitations", "Premium designs", "RSVP management — Coming Soon"],
+  },
+];
+
+export const FAQS = [
+  { q: "Can I start designing before signing up?", a: "Yes! You can pick a template and customize it immediately. Sign in only when you want to save a draft or manage invitations." },
+  { q: "When will RSVP management be available?", a: "RSVP management is currently marked Coming Soon and will be introduced alongside our Premium plan." },
+  { q: "Can I write my invitation in Hindi?", a: "Absolutely. Every template supports English, हिन्दी (Devanagari) and bilingual text with balanced spacing." },
+  { q: "How do I share my invitation?", a: "Download a PNG, JPG or PDF, or send your shareable invitation webpage straight to WhatsApp in one tap." },
+];
+
+export const FEATURES = [
+  { icon: "pen", title: "Easy customization", body: "Edit text, fonts, colors, and motifs with simple guided controls." },
+  { icon: "crown", title: "Beautiful premium templates", body: "Editorial layouts spanning Indian traditional, floral, royal, and minimal styles." },
+  { icon: "phone", title: "Mobile-friendly invitations", body: "Designed to look crisp on every phone screen your guests open." },
+  { icon: "download", title: "High-quality downloads", body: "Export print-ready PDF, PNG, and JPG files in seconds." },
+  { icon: "message", title: "WhatsApp sharing", body: "Send invitations directly to family and friend groups in one tap." },
+  { icon: "globe", title: "Shareable digital webpages", body: "Include event schedules, Google Maps directions, photos, and countdowns." },
+  { icon: "save", title: "Save drafts and continue later", body: "Start designing right away and sign in only when you want to save." },
+  { icon: "wand", title: "No design skills needed", body: "Smart typography and spacing keep long names balanced automatically." },
+  { icon: "users", title: "RSVP functionality", body: "Track guest attendance and meal preferences directly from your invitation link. Coming Soon." },
+];
+
+export const NAV_LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/templates", label: "Templates" },
+  { href: "/templates?event=wedding", label: "Weddings" },
+  { href: "/templates?event=birthday", label: "Birthday" },
+  { href: "/create", label: "Other Events" },
+  { href: "/pricing", label: "Pricing" },
+];
