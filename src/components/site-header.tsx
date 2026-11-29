@@ -3,18 +3,29 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Mail, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { NAV_LINKS } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 export function Logo() {
   return (
-    <Link href="/" className="flex shrink-0 items-center gap-gutter-sm">
-      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-light-primary text-light-on-primary">
-        <Mail className="h-[18px] w-[18px]" aria-hidden="true" />
-      </span>
+    <Link
+      href="/"
+      aria-label="CreateInvite.in home"
+      className="flex shrink-0 items-center gap-gutter-sm"
+    >
+      <span
+        aria-hidden="true"
+        className="size-10 rounded-full bg-cover bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url(https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Gemini_Generated_Image_3sxnem3sxnem3sxn-yHAOkvF0157fWN6C0kYVbFbm1mvkzG.png)",
+          backgroundPosition: "-58px -32px",
+          backgroundSize: "155px 136px",
+        }}
+      />
       <span className="font-headline text-headline-sm tracking-tight text-light-on-surface">
-        CreateInvite
+        CreateInvite<span className="text-champagne-gold">.in</span>
       </span>
     </Link>
   );
