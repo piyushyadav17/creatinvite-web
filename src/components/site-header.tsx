@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -14,15 +15,13 @@ export function Logo() {
       aria-label="CreateInvite.in home"
       className="flex shrink-0 items-center gap-gutter-sm"
     >
-      <span
+      <Image
+        src="/images/createinvite-icon.png"
+        alt=""
         aria-hidden="true"
-        className="size-10 rounded-full bg-cover bg-no-repeat"
-        style={{
-          backgroundImage:
-            "url(https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Gemini_Generated_Image_3sxnem3sxnem3sxn-yHAOkvF0157fWN6C0kYVbFbm1mvkzG.png)",
-          backgroundPosition: "-58px -32px",
-          backgroundSize: "155px 136px",
-        }}
+        width={48}
+        height={48}
+        className="size-12 shrink-0 object-contain"
       />
       <span className="font-headline text-headline-sm tracking-tight text-light-on-surface">
         CreateInvite<span className="text-champagne-gold">.in</span>
