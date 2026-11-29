@@ -1,0 +1,66 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { Heart } from "lucide-react";
+import InvitationCard from "@/components/invitation-card";
+import { DEFAULT_DRAFT, draftFromTemplate } from "@/lib/draft-store";
+import type { Template } from "@/lib/data";
+import { cn } from "@/lib/utils";
+
+export default function TemplateCard({ template }: { template: Template }) {
+  const [favorite, setFavorite] = useState(false);
+  const draft = {
+    ...DEFAULT_DRAFT,
+    ...draftFromTemplate(template.id),
+    message: "",
+    rsvp: "",
+  };
+
+  return (
+    <article className="group flex flex-col gap-gutter-md rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md shadow-paper transition-all duration-250 ease-card-lift hover:-translate-y-1 hover:shadow-paper-lift">
+      <div className="relative">
+        <InvitationCard draft={draft} compact className="aspect-[4/5] [&>div]:justify-center" />
+        <span
+          className={cn(
+            "absolute left-gutter-md top-gutter-md rounded-full px-3 py-1 font-label text-label-sm uppercase tracking-wider",
+            template.tier === "Premium"
+              ? "bg-light-tertiary-container text-light-on-tertiary-container"
+              : "bg-light-secondary-container text-light-on-secondary-container",
+          )}
+        >
+          {template.tier}
+        </span>
+        <button
+          type="button"
+          aria-label={`${favorite ? "Remove favorite" : "Favorite"} ${template.name}`}
+          aria-pressed={favorite}
+          onClick={() => setFavorite((v) => !v)}
+          className="absolute right-gutter-md top-gutter-md flex h-9 w-9 items-center justify-center rounded-full bg-light-surface-container-lowest/90 text-light-on-surface shadow-sm transition-colors duration-150 hover:bg-light-surface-container-lowest"
+        >
+          <Heart className={cn("h-4 w-4", favorite && "fill-light-error text-light-error")} />
+        </button>
+      </div>
+      <div className="flex flex-col gap-1">
+        <h3 className="font-headline text-headline-sm text-light-on-surface">{template.name}</h3>
+        <p className="font-body text-body-sm text-light-on-surface-variant">
+          {template.eventLabel} • {template.styles.slice(0, 2).join(", ")}
+        </p>
+      </div>
+      <div className="flex gap-gutter-sm">
+        <Link
+          href={`/preview?template=${template.id}`}
+          className="flex-1 rounded-full border border-light-outline px-gutter-md py-2.5 text-center font-label text-label-md text-light-on-surface transition-colors duration-150 hover:bg-light-surface-container-low"
+        >
+          Preview
+        </Link>
+        <Link
+          href={`/create/details?template=${template.id}`}
+          className="flex-1 rounded-full bg-light-primary px-gutter-md py-2.5 text-center font-label text-label-md text-light-on-primary transition-colors duration-150 hover:bg-light-primary-container"
+        >
+          Customize
+        </Link>
+      </div>
+    </article>
+  );
+}

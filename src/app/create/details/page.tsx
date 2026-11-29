@@ -1,0 +1,30 @@
+import type { Metadata } from "next";
+import FlowHeader from "@/components/flow-header";
+import DetailsForm from "@/components/create/details-form";
+
+export const metadata: Metadata = {
+  title: "Invitation details",
+  description: "Add names, date, venue and message in English or Hindi.",
+};
+
+export default async function DetailsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ template?: string }>;
+}) {
+  const { template } = await searchParams;
+  return (
+    <>
+      <FlowHeader backHref="/templates?flow=1" step="Step 2 of 3" />
+      <main className="mx-auto max-w-7xl px-gutter-md py-section-sm lg:px-gutter-xl">
+        <h1 className="font-display text-display-md-mobile text-balance md:text-display-md">
+          Add your details
+        </h1>
+        <p className="mt-gutter-sm font-body text-body-lg text-light-on-surface-variant">
+          Type in English, हिन्दी or both. The preview updates as you type.
+        </p>
+        <DetailsForm templateId={template} />
+      </main>
+    </>
+  );
+}
