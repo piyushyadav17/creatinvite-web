@@ -4,8 +4,8 @@ import { Logo } from "@/components/site-header";
 
 const CONTACT = {
   hours: "Mon-Sun 9:00 AM - 10:00 PM",
-  phone: "+91 98765 43210",
-  email: "support@createinvite.in",
+  phone: "+91 99102 22330",
+  email: "createinvite.support@gmail.com",
   address: "CreateInvite Studio, Sector 62, Noida, Uttar Pradesh 201309",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sector+62+Noida",
 };
