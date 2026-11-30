@@ -4,7 +4,7 @@ import Link from "next/link";
 import { AlignCenter, AlignLeft, AlignRight } from "lucide-react";
 import InvitationCard from "@/components/invitation-card";
 import { TEMPLATES } from "@/lib/data";
-import { useDraftStore, type InvitationDraft } from "@/lib/draft-store";
+import { draftFromTemplate, useDraftStore, type InvitationDraft } from "@/lib/draft-store";
 import { cn } from "@/lib/utils";
 
 function Option<T extends string>({
@@ -66,7 +66,13 @@ export default function EditorPanel() {
       <div className="flex flex-col gap-gutter-xl">
         <Group title="Template">
           {TEMPLATES.filter((t) => t.event === draft.event || t.id === draft.templateId).map((t) => (
-            <Option key={t.id} value={t.id} current={draft.templateId} label={t.name} onSelect={(id) => update({ templateId: id })} />
+            <Option
+              key={t.id}
+              value={t.id}
+              current={draft.templateId}
+              label={t.name}
+              onSelect={(id) => update({ ...draftFromTemplate(id), templateId: id })}
+            />
           ))}
         </Group>
         <Group title="Typography">

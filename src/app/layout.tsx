@@ -6,6 +6,7 @@ import {
   Spline_Sans_Mono,
 } from "next/font/google";
 import { Toaster } from "sonner";
+import DraftHydration from "@/components/draft-hydration";
 import "./globals.css";
 
 const cormorant = Cormorant({
@@ -64,6 +65,7 @@ export default function RootLayout({
       className={`${cormorant.variable} ${ptSans.variable} ${splineMono.variable} ${notoDevanagari.variable} bg-light-surface`}
     >
       <body className="font-body antialiased">
+        <DraftHydration />
         {children}
         <Toaster position="bottom-center" />
       </body>
