@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
 import { TEMPLATES, type EventId } from "@/lib/data";
 
 export type InvitationDraft = {
@@ -15,21 +16,31 @@ export type InvitationDraft = {
   paper: "ivory" | "blush" | "sage" | "gold";
 };
 
+export type SavedInvitation = {
+  id: string;
+  draft: InvitationDraft;
+  updatedAt: string;
+};
+
 type DraftState = {
   draft: InvitationDraft;
+  savedDrafts: SavedInvitation[];
   update: (patch: Partial<InvitationDraft>) => void;
   reset: (patch?: Partial<InvitationDraft>) => void;
+  saveDraft: () => string;
+  loadDraft: (id: string) => void;
+  removeDraft: (id: string) => void;
 };
 
 export const DEFAULT_DRAFT: InvitationDraft = {
   event: "wedding",
   templateId: "udaipur-heritage-vivah",
-  heading: "॥ शुभ विवाह ॥",
-  names: "Aarav & Ananya",
+  heading: "॥ श्री गणेशाय नमः ॥",
+  names: "Vikram & Devika",
   message:
     "Together with our families, we invite you to share in our joy and blessings.",
-  dateTime: "Saturday, 14 Dec 2026 • 7:00 PM",
-  venue: "Taj Lake Palace, Udaipur",
+  dateTime: "18 Jan 2027",
+  venue: "City Palace, Jaipur",
   rsvp: "+91 98200 11223",
   font: "serif",
   align: "center",
@@ -51,8 +62,37 @@ export function draftFromTemplate(templateId: string): Partial<InvitationDraft> 
   };
 }
 
-export const useDraftStore = create<DraftState>((set) => ({
-  draft: DEFAULT_DRAFT,
-  update: (patch) => set((state) => ({ draft: { ...state.draft, ...patch } })),
-  reset: (patch) => set({ draft: { ...DEFAULT_DRAFT, ...patch } }),
-}));
+export const useDraftStore = create<DraftState>()(
+  persist(
+    (set, get) => ({
+      draft: DEFAULT_DRAFT,
+      savedDrafts: [],
+      update: (patch) => set((state) => ({ draft: { ...state.draft, ...patch } })),
+      reset: (patch) => set({ draft: { ...DEFAULT_DRAFT, ...patch } }),
+      saveDraft: () => {
+        const draft = { ...get().draft };
+        const existing = get().savedDrafts.find(
+          (saved) => JSON.stringify(saved.draft) === JSON.stringify(draft),
+        );
+        if (existing) return existing.id;
+
+        const id = globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+        const savedDraft = { id, draft, updatedAt: new Date().toISOString() };
+        set((state) => ({ savedDrafts: [savedDraft, ...state.savedDrafts] }));
+        return id;
+      },
+      loadDraft: (id) => {
+        const saved = get().savedDrafts.find((item) => item.id === id);
+        if (saved) set({ draft: { ...saved.draft } });
+      },
+      removeDraft: (id) =>
+        set((state) => ({ savedDrafts: state.savedDrafts.filter((item) => item.id !== id) })),
+    }),
+    {
+      name: "createinvite-session",
+      storage: createJSONStorage(() => sessionStorage),
+      skipHydration: true,
+      partialize: ({ draft, savedDrafts }) => ({ draft, savedDrafts }),
+    },
+  ),
+);

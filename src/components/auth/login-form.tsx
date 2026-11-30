@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 const INPUT =
   "w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-3 font-body text-body-md focus:border-champagne-gold focus:outline-none";
 
 export default function LoginForm() {
-  const router = useRouter();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
 
   return (
@@ -15,7 +14,7 @@ export default function LoginForm() {
       className="flex max-w-md flex-col gap-gutter-md"
       onSubmit={(e) => {
         e.preventDefault();
-        router.push("/dashboard");
+        toast.info("Accounts will be available when sign-in is connected. You can keep designing without an account for now.");
       }}
     >
       {mode === "signup" && (
