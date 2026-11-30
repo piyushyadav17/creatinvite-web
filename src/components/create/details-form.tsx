@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import DraftLoading from "@/components/draft-loading";
 import InvitationCard from "@/components/invitation-card";
 import { useTemplateDraft } from "@/lib/use-template-draft";
 import type { InvitationDraft } from "@/lib/draft-store";
@@ -11,11 +12,13 @@ const FIELDS: { key: keyof InvitationDraft; label: string; hint?: string; multil
   { key: "message", label: "Invitation message", multiline: true },
   { key: "dateTime", label: "Date & time" },
   { key: "venue", label: "Venue" },
-  { key: "rsvp", label: "RSVP contact" },
+  { key: "rsvp", label: "RSVP contact", hint: "+91 98765 43210" },
 ];
 
 export default function DetailsForm({ templateId }: { templateId?: string }) {
-  const { draft, update } = useTemplateDraft(templateId);
+  const { draft, update, ready } = useTemplateDraft(templateId);
+
+  if (!ready) return <DraftLoading />;
 
   return (
     <div className="mt-section-sm grid gap-section-sm lg:grid-cols-2">

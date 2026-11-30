@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { AlignCenter, AlignLeft, AlignRight } from "lucide-react";
+import DraftLoading from "@/components/draft-loading";
 import InvitationCard from "@/components/invitation-card";
 import { TEMPLATES } from "@/lib/data";
-import { draftFromTemplate, useDraftStore, type InvitationDraft } from "@/lib/draft-store";
+import { useDraftStore, type InvitationDraft } from "@/lib/draft-store";
+import { useTemplateDraft } from "@/lib/use-template-draft";
 import { cn } from "@/lib/utils";
 
 function Option<T extends string>({
@@ -12,12 +14,14 @@ function Option<T extends string>({
   current,
   label,
   onSelect,
+  disabled = false,
   children,
 }: {
   value: T;
   current: T;
   label: string;
   onSelect: (value: T) => void;
+  disabled?: boolean;
   children?: React.ReactNode;
 }) {
   const active = value === current;
@@ -26,9 +30,10 @@ function Option<T extends string>({
       type="button"
       aria-pressed={active}
       aria-label={label}
+      disabled={disabled}
       onClick={() => onSelect(value)}
       className={cn(
-        "flex items-center justify-center gap-2 rounded-full border px-gutter-md py-2 font-label text-label-md transition-colors duration-150",
+        "flex items-center justify-center gap-2 rounded-full border px-gutter-md py-2 font-label text-label-md transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50",
         active
           ? "border-light-primary bg-light-primary text-light-on-primary"
           : "border-light-outline-variant bg-light-surface-container-lowest hover:border-light-outline",
@@ -39,13 +44,22 @@ function Option<T extends string>({
   );
 }
 
-function Group({ title, children }: { title: string; children: React.ReactNode }) {
+function Group({
+  title,
+  hint,
+  children,
+}: {
+  title: string;
+  hint?: string;
+  children: React.ReactNode;
+}) {
   return (
     <fieldset className="flex flex-col gap-gutter-sm">
       <legend className="mb-gutter-sm font-label text-label-sm uppercase tracking-widest text-light-tertiary">
         {title}
       </legend>
       <div className="flex flex-wrap gap-gutter-sm">{children}</div>
+      {hint && <p className="font-body text-body-sm text-light-on-surface-variant">{hint}</p>}
     </fieldset>
   );
 }
@@ -58,20 +72,24 @@ const PAPERS: { value: InvitationDraft["paper"]; label: string; swatch: string }
 ];
 
 export default function EditorPanel() {
-  const draft = useDraftStore((s) => s.draft);
-  const update = useDraftStore((s) => s.update);
+  const { draft, update, ready } = useTemplateDraft();
+  const switchTemplate = useDraftStore((s) => s.switchTemplate);
+
+  if (!ready) return <DraftLoading />;
+
+  const paperIsFixed = TEMPLATES.find((t) => t.id === draft.templateId)?.theme === "night";
 
   return (
     <div className="mt-section-sm grid gap-section-sm lg:grid-cols-[1fr_1.1fr]">
       <div className="flex flex-col gap-gutter-xl">
-        <Group title="Template">
+        <Group title="Template" hint="Switching templates keeps the text you have written.">
           {TEMPLATES.filter((t) => t.event === draft.event || t.id === draft.templateId).map((t) => (
             <Option
               key={t.id}
               value={t.id}
               current={draft.templateId}
               label={t.name}
-              onSelect={(id) => update({ ...draftFromTemplate(id), templateId: id })}
+              onSelect={switchTemplate}
             />
           ))}
         </Group>
@@ -90,9 +108,19 @@ export default function EditorPanel() {
             <AlignRight className="h-4 w-4" /> Right
           </Option>
         </Group>
-        <Group title="Paper color">
+        <Group
+          title="Paper color"
+          hint={paperIsFixed ? "This template uses a fixed deep-night paper. Pick another template to change it." : undefined}
+        >
           {PAPERS.map((p) => (
-            <Option key={p.value} value={p.value} current={draft.paper} label={p.label} onSelect={(paper) => update({ paper })}>
+            <Option
+              key={p.value}
+              value={p.value}
+              current={draft.paper}
+              label={p.label}
+              disabled={paperIsFixed}
+              onSelect={(paper) => update({ paper })}
+            >
               <span className={cn("h-4 w-4 rounded-full border border-light-outline", p.swatch)} />
               {p.label}
             </Option>

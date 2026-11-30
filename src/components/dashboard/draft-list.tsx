@@ -3,12 +3,16 @@
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
 import { useDraftStore } from "@/lib/draft-store";
+import DraftLoading from "@/components/draft-loading";
 import InvitationCard from "@/components/invitation-card";
 
 export default function DraftList() {
   const drafts = useDraftStore((state) => state.savedDrafts);
   const loadDraft = useDraftStore((state) => state.loadDraft);
   const removeDraft = useDraftStore((state) => state.removeDraft);
+  const hydrated = useDraftStore((state) => state.hydrated);
+
+  if (!hydrated) return <DraftLoading />;
 
   if (drafts.length === 0) {
     return (

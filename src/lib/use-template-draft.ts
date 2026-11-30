@@ -1,29 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { draftFromTemplate, useDraftStore } from "@/lib/draft-store";
+import { useEffect } from "react";
+import { isTemplateId, useDraftStore } from "@/lib/draft-store";
 
+/**
+ * Shared access to the working draft.
+ *
+ * `templateId` (from `?template=`) seeds a fresh draft once per template, so a
+ * refresh or back-navigation keeps edits. Unknown ids are ignored. `ready` is
+ * false until sessionStorage has been read and any pending seed has applied.
+ */
 export function useTemplateDraft(templateId?: string) {
   const draft = useDraftStore((s) => s.draft);
   const update = useDraftStore((s) => s.update);
-  const reset = useDraftStore((s) => s.reset);
-  const [hydrated, setHydrated] = useState(false);
+  const hydrated = useDraftStore((s) => s.hydrated);
+  const seededTemplateId = useDraftStore((s) => s.seededTemplateId);
+  const startFromTemplate = useDraftStore((s) => s.startFromTemplate);
+
+  const pendingSeed = isTemplateId(templateId) && templateId !== seededTemplateId ? templateId : null;
 
   useEffect(() => {
-    let active = true;
-    void Promise.resolve(useDraftStore.persist.rehydrate()).then(() => {
-      if (active) setHydrated(true);
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
+    if (hydrated && pendingSeed) startFromTemplate(pendingSeed);
+  }, [hydrated, pendingSeed, startFromTemplate]);
 
-  useEffect(() => {
-    if (hydrated && templateId && templateId !== useDraftStore.getState().draft.templateId) {
-      reset(draftFromTemplate(templateId));
-    }
-  }, [hydrated, templateId, reset]);
-
-  return { draft, update };
+  return { draft, update, ready: hydrated && !pendingSeed };
 }

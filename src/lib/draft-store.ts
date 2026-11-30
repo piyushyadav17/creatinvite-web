@@ -22,12 +22,23 @@ export type SavedInvitation = {
   updatedAt: string;
 };
 
+type TemplateContentKey = "heading" | "names" | "dateTime" | "venue";
+const TEMPLATE_CONTENT_KEYS: TemplateContentKey[] = ["heading", "names", "dateTime", "venue"];
+
 type DraftState = {
+  /** True once sessionStorage has been read; UI should wait for it before rendering draft data. */
+  hydrated: boolean;
+  /** The working copy that the details form, editor and preview all share. */
   draft: InvitationDraft;
+  /** Id of the saved entry the working copy was loaded from or last saved to. */
+  activeDraftId: string | null;
+  /** Template last applied via a URL or an explicit "Customize" action. */
+  seededTemplateId: string | null;
   savedDrafts: SavedInvitation[];
   update: (patch: Partial<InvitationDraft>) => void;
-  reset: (patch?: Partial<InvitationDraft>) => void;
-  saveDraft: () => string;
+  startFromTemplate: (templateId: string) => void;
+  switchTemplate: (templateId: string) => void;
+  saveDraft: () => { id: string; created: boolean };
   loadDraft: (id: string) => void;
   removeDraft: (id: string) => void;
 };
@@ -47,6 +58,10 @@ export const DEFAULT_DRAFT: InvitationDraft = {
   paper: "ivory",
 };
 
+export function isTemplateId(templateId: string | null | undefined): templateId is string {
+  return Boolean(templateId) && TEMPLATES.some((t) => t.id === templateId);
+}
+
 export function draftFromTemplate(templateId: string): Partial<InvitationDraft> {
   const template = TEMPLATES.find((t) => t.id === templateId);
   if (!template) return {};
@@ -62,37 +77,112 @@ export function draftFromTemplate(templateId: string): Partial<InvitationDraft> 
   };
 }
 
+/** A fresh invitation built from a template, without another person's contact details. */
+export function freshDraftFromTemplate(templateId: string): InvitationDraft {
+  return { ...DEFAULT_DRAFT, ...draftFromTemplate(templateId), rsvp: "" };
+}
+
+/** Read-only sample used when previewing a template from the gallery. */
+export function sampleDraftFromTemplate(templateId: string): InvitationDraft {
+  return freshDraftFromTemplate(templateId);
+}
+
+function createId() {
+  return (
+    globalThis.crypto?.randomUUID?.() ??
+    `${Date.now()}-${Math.random().toString(36).slice(2)}`
+  );
+}
+
 export const useDraftStore = create<DraftState>()(
   persist(
     (set, get) => ({
+      hydrated: false,
       draft: DEFAULT_DRAFT,
+      activeDraftId: null,
+      seededTemplateId: null,
       savedDrafts: [],
-      update: (patch) => set((state) => ({ draft: { ...state.draft, ...patch } })),
-      reset: (patch) => set({ draft: { ...DEFAULT_DRAFT, ...patch } }),
-      saveDraft: () => {
-        const draft = { ...get().draft };
-        const existing = get().savedDrafts.find(
-          (saved) => JSON.stringify(saved.draft) === JSON.stringify(draft),
-        );
-        if (existing) return existing.id;
 
-        const id = globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-        const savedDraft = { id, draft, updatedAt: new Date().toISOString() };
-        set((state) => ({ savedDrafts: [savedDraft, ...state.savedDrafts] }));
-        return id;
+      update: (patch) => set((state) => ({ draft: { ...state.draft, ...patch } })),
+
+      startFromTemplate: (templateId) => {
+        if (!isTemplateId(templateId)) return;
+        set({
+          draft: freshDraftFromTemplate(templateId),
+          activeDraftId: null,
+          seededTemplateId: templateId,
+        });
       },
+
+      // Changes the look only. Text the person typed, their font, alignment and
+      // paper choice are kept; sample text is swapped only while it is untouched.
+      switchTemplate: (templateId) => {
+        if (!isTemplateId(templateId)) return;
+        set((state) => {
+          const previous = draftFromTemplate(state.draft.templateId);
+          const next = draftFromTemplate(templateId);
+          const patch: Partial<InvitationDraft> = { templateId, event: next.event };
+          for (const key of TEMPLATE_CONTENT_KEYS) {
+            if (state.draft[key] === previous[key] && next[key] !== undefined) {
+              patch[key] = next[key];
+            }
+          }
+          return { draft: { ...state.draft, ...patch } };
+        });
+      },
+
+      // Saving updates the entry this draft came from instead of adding a copy.
+      saveDraft: () => {
+        const { draft, activeDraftId, savedDrafts } = get();
+        const snapshot = { ...draft };
+        const updatedAt = new Date().toISOString();
+        const existing = savedDrafts.find((saved) => saved.id === activeDraftId);
+
+        if (existing) {
+          const updated = { id: existing.id, draft: snapshot, updatedAt };
+          set({
+            savedDrafts: [updated, ...savedDrafts.filter((saved) => saved.id !== existing.id)],
+          });
+          return { id: existing.id, created: false };
+        }
+
+        const id = createId();
+        set({
+          savedDrafts: [{ id, draft: snapshot, updatedAt }, ...savedDrafts],
+          activeDraftId: id,
+        });
+        return { id, created: true };
+      },
+
       loadDraft: (id) => {
         const saved = get().savedDrafts.find((item) => item.id === id);
-        if (saved) set({ draft: { ...saved.draft } });
+        if (!saved) return;
+        set({
+          draft: { ...saved.draft },
+          activeDraftId: saved.id,
+          seededTemplateId: saved.draft.templateId,
+        });
       },
+
       removeDraft: (id) =>
-        set((state) => ({ savedDrafts: state.savedDrafts.filter((item) => item.id !== id) })),
+        set((state) => ({
+          savedDrafts: state.savedDrafts.filter((item) => item.id !== id),
+          activeDraftId: state.activeDraftId === id ? null : state.activeDraftId,
+        })),
     }),
     {
       name: "createinvite-session",
       storage: createJSONStorage(() => sessionStorage),
       skipHydration: true,
-      partialize: ({ draft, savedDrafts }) => ({ draft, savedDrafts }),
+      partialize: ({ draft, savedDrafts, activeDraftId, seededTemplateId }) => ({
+        draft,
+        savedDrafts,
+        activeDraftId,
+        seededTemplateId,
+      }),
+      onRehydrateStorage: () => () => {
+        useDraftStore.setState({ hydrated: true });
+      },
     },
   ),
 );

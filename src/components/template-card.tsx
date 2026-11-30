@@ -4,12 +4,13 @@ import Link from "next/link";
 import { useState } from "react";
 import { Heart } from "lucide-react";
 import InvitationCard from "@/components/invitation-card";
-import { DEFAULT_DRAFT, draftFromTemplate } from "@/lib/draft-store";
+import { DEFAULT_DRAFT, draftFromTemplate, useDraftStore } from "@/lib/draft-store";
 import type { Template } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 export default function TemplateCard({ template }: { template: Template }) {
   const [favorite, setFavorite] = useState(false);
+  const startFromTemplate = useDraftStore((s) => s.startFromTemplate);
   const draft = {
     ...DEFAULT_DRAFT,
     ...draftFromTemplate(template.id),
@@ -56,6 +57,7 @@ export default function TemplateCard({ template }: { template: Template }) {
         </Link>
         <Link
           href={`/create/details?template=${template.id}`}
+          onClick={() => startFromTemplate(template.id)}
           className="flex-1 rounded-full bg-light-primary px-gutter-md py-2.5 text-center font-label text-label-md text-light-on-primary transition-colors duration-150 hover:bg-light-primary-container"
         >
           Customize

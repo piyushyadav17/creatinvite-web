@@ -6,9 +6,11 @@ import { toJpeg, toPng } from "html-to-image";
 import { jsPDF } from "jspdf";
 import { Download, MessageCircle, Save } from "lucide-react";
 import { toast } from "sonner";
+import DraftLoading from "@/components/draft-loading";
 import InvitationCard from "@/components/invitation-card";
+import { TEMPLATES } from "@/lib/data";
+import { sampleDraftFromTemplate, useDraftStore } from "@/lib/draft-store";
 import { useTemplateDraft } from "@/lib/use-template-draft";
-import { useDraftStore } from "@/lib/draft-store";
 
 const DOWNLOADS = ["PNG", "JPG", "PDF"] as const;
 type DownloadFormat = (typeof DOWNLOADS)[number];
@@ -22,15 +24,66 @@ function fileNameFor(names: string, format: DownloadFormat) {
   return `${safeName || "invitation"}.${format.toLowerCase()}`;
 }
 
-export default function PreviewActions({ templateId }: { templateId?: string }) {
-  const { draft } = useTemplateDraft(templateId);
+/**
+ * `sampleTemplateId` set: a read-only sample of a gallery template that never
+ * touches the working draft. Otherwise: the working draft with export and save.
+ */
+export default function PreviewActions({ sampleTemplateId }: { sampleTemplateId?: string }) {
+  return sampleTemplateId ? (
+    <TemplateSample templateId={sampleTemplateId} />
+  ) : (
+    <DraftPreview />
+  );
+}
+
+function TemplateSample({ templateId }: { templateId: string }) {
+  const startFromTemplate = useDraftStore((state) => state.startFromTemplate);
+  const template = TEMPLATES.find((t) => t.id === templateId);
+  if (!template) return null;
+
+  return (
+    <div className="mt-section-sm grid gap-section-sm lg:grid-cols-[1.1fr_1fr]">
+      <div className="mx-auto w-full max-w-md">
+        <InvitationCard draft={sampleDraftFromTemplate(templateId)} />
+      </div>
+      <div className="flex flex-col gap-gutter-md self-center rounded-xl border border-light-outline-variant bg-gold-tint p-gutter-lg">
+        <h2 className="font-headline text-headline-sm">{template.name}</h2>
+        <p className="font-body text-body-md leading-relaxed">
+          This is a sample with placeholder text. Customize it to add your own names, date and venue, then download or share it.
+        </p>
+        <div className="flex flex-wrap gap-gutter-sm">
+          <Link
+            href={`/create/details?template=${template.id}`}
+            onClick={() => startFromTemplate(template.id)}
+            className="inline-flex items-center justify-center rounded-full bg-light-primary px-gutter-lg py-3 font-label text-label-lg text-light-on-primary transition-colors hover:bg-light-primary-container"
+          >
+            Customize this template
+          </Link>
+          <Link
+            href="/templates"
+            className="inline-flex items-center justify-center rounded-full border border-light-outline px-gutter-lg py-3 font-label text-label-lg transition-colors hover:bg-light-surface-container-low"
+          >
+            Browse templates
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DraftPreview() {
+  const { draft, ready } = useTemplateDraft();
   const saveDraft = useDraftStore((state) => state.saveDraft);
+  const activeDraftId = useDraftStore((state) => state.activeDraftId);
+  const savedDraft = useDraftStore((state) =>
+    state.savedDrafts.find((saved) => saved.id === state.activeDraftId),
+  );
   const previewRef = useRef<HTMLDivElement>(null);
   const [exporting, setExporting] = useState<DownloadFormat | null>(null);
 
   const share = () => {
     const text = encodeURIComponent(
-      `${draft.names} invite you — ${draft.dateTime}, ${draft.venue}`,
+      `You're invited: ${draft.names} — ${draft.dateTime}, ${draft.venue}`,
     );
     window.open(`https://wa.me/?text=${text}`, "_blank", "noopener,noreferrer");
   };
@@ -78,10 +131,15 @@ export default function PreviewActions({ templateId }: { templateId?: string }) 
     }
   };
 
+  const isSaved = Boolean(savedDraft) && JSON.stringify(savedDraft?.draft) === JSON.stringify(draft);
+  const saveLabel = isSaved ? "Saved" : activeDraftId && savedDraft ? "Update saved draft" : "Save draft";
+
   const save = () => {
-    saveDraft();
-    toast.success("Draft saved in this browser tab.");
+    const { created } = saveDraft();
+    toast.success(created ? "Draft saved in this browser tab." : "Saved draft updated.");
   };
+
+  if (!ready) return <DraftLoading />;
 
   return (
     <div className="mt-section-sm grid gap-section-sm lg:grid-cols-[1.1fr_1fr]">
@@ -132,9 +190,10 @@ export default function PreviewActions({ templateId }: { templateId?: string }) 
             <button
               type="button"
               onClick={save}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary px-gutter-lg py-2.5 font-label text-label-md text-light-on-primary transition-colors hover:bg-light-primary-container"
+              disabled={isSaved}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary px-gutter-lg py-2.5 font-label text-label-md text-light-on-primary transition-colors hover:bg-light-primary-container disabled:cursor-default disabled:opacity-60"
             >
-              <Save className="h-4 w-4" aria-hidden="true" /> Save draft
+              <Save className="h-4 w-4" aria-hidden="true" /> {saveLabel}
             </button>
             <Link href="/dashboard" className="font-label text-label-md text-light-on-surface underline underline-offset-4">
               View drafts
