@@ -41,6 +41,9 @@ export const metadata: Metadata = {
   },
   description:
     "Create stunning wedding, birthday and festival invitations in English and Hindi. Personalize, download and share on WhatsApp in minutes.",
+  verification: {
+    google: "UxP09mm_sT4YD4y4VNdZ_nESbwimPxWAgnRgcXvnvp4",
+  },
   icons: {
     icon: "/images/createinvite-icon.png",
     shortcut: "/images/createinvite-icon.png",
