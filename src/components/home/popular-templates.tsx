@@ -77,24 +77,7 @@ export default function PopularTemplates() {
           ))}
         </div>
 
-        <div className="relative mx-auto w-full max-w-4xl">
-          <Image
-            src="/images/mascot/groom-messenger.png"
-            alt="Illustrated groom in a cream turban holding a sealed invitation envelope"
-            width={620}
-            height={1109}
-            sizes="100px"
-            className="pointer-events-none absolute -right-20 top-6 z-20 hidden h-44 w-auto drop-shadow-xl xl:block"
-          />
-          <Image
-            src="/images/mascot/bride-messenger.png"
-            alt="Illustrated bride in a sage lehenga waving a sealed invitation envelope"
-            width={502}
-            height={685}
-            sizes="110px"
-            className="pointer-events-none absolute -left-20 bottom-4 z-20 hidden h-36 w-auto drop-shadow-xl xl:block"
-          />
-        <ul className="grid w-full items-stretch gap-10 md:grid-cols-2 lg:gap-12">
+        <ul className="mx-auto grid w-full max-w-4xl items-stretch gap-10 md:grid-cols-2 lg:gap-12">
           {visible.map((t, i) => {
             const theme = THEME_STYLES[t.theme];
             const isFavorite = favorites.has(t.id);
@@ -177,7 +160,6 @@ export default function PopularTemplates() {
             );
           })}
         </ul>
-        </div>
       </div>
     </section>
   );
