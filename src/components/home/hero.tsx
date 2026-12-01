@@ -79,7 +79,24 @@ export default function Hero() {
               </div>
             </article>
 
-            <article className="absolute bottom-8 right-3 z-10 hidden w-60 rotate-6 flex-col rounded-sm border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm shadow-xl sm:flex lg:right-4">
+            <Image
+              src="/images/mascot/groom-messenger.png"
+              alt="Illustrated groom in a cream turban holding a sealed invitation envelope"
+              width={620}
+              height={1109}
+              sizes="170px"
+              className="pointer-events-none absolute -bottom-1 left-2 z-30 hidden h-60 w-auto drop-shadow-xl sm:block lg:left-3 xl:h-64"
+            />
+            <Image
+              src="/images/mascot/bride-messenger.png"
+              alt="Illustrated bride in a sage lehenga waving a sealed invitation envelope"
+              width={502}
+              height={685}
+              sizes="210px"
+              className="pointer-events-none absolute -bottom-1 right-2 z-30 hidden h-60 w-auto drop-shadow-xl sm:block lg:right-3 xl:h-64"
+            />
+
+            <article className="absolute right-3 top-8 z-10 hidden w-60 rotate-6 flex-col rounded-sm border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm shadow-xl sm:flex lg:right-4">
               <div className="flex flex-col items-center gap-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface p-gutter-md text-center">
                 <div className="relative h-28 w-full">
                   <Image
