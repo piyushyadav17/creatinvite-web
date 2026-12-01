@@ -156,6 +156,108 @@ body {
   font-family: var(--font-pt-sans), "Noto Sans Devanagari", sans-serif;
 }
 
+.stamp-card {
+  position: relative;
+  background-color: var(--color-light-surface);
+  color: var(--color-light-on-surface);
+}
+
+.stamp-card::before,
+.stamp-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background-image: radial-gradient(circle at 10px 0, #242424 5px, transparent 5.5px);
+  background-size: 20px 8px;
+  background-repeat: repeat-x;
+  pointer-events: none;
+}
+
+.stamp-card::before {
+  top: 0;
+}
+
+.stamp-card::after {
+  bottom: 0;
+  transform: rotate(180deg);
+}
+
+.stamp-notch-left,
+.stamp-notch-right {
+  position: absolute;
+  top: 56%;
+  width: 14px;
+  height: 22px;
+  background-color: var(--color-light-primary);
+  pointer-events: none;
+}
+
+.stamp-notch-left {
+  left: 0;
+  border-top-right-radius: 9999px;
+  border-bottom-right-radius: 9999px;
+}
+
+.stamp-notch-right {
+  right: 0;
+  border-top-left-radius: 9999px;
+  border-bottom-left-radius: 9999px;
+}
+
+.wheel-stage {
+  perspective: 1400px;
+}
+
+.wheel-card-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
+  transform-style: preserve-3d;
+}
+
+.wheel-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wheel-card-wrap.is-center .wheel-card-inner {
+  transform: rotateY(180deg);
+}
+
+.wheel-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.wheel-card-front {
+  visibility: visible;
+  transition: visibility 0s 0.25s;
+}
+
+.wheel-card-back {
+  transform: rotateY(180deg);
+  visibility: hidden;
+  transition: visibility 0s 0.25s;
+}
+
+.wheel-card-wrap.is-center .wheel-card-front {
+  visibility: hidden;
+}
+
+.wheel-card-wrap.is-center .wheel-card-back {
+  visibility: visible;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

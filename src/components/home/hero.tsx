@@ -10,74 +10,120 @@ const TRUST = [
 
 export default function Hero() {
   return (
-    <section className="mx-auto grid max-w-7xl items-center gap-section-sm px-gutter-md py-section-sm lg:grid-cols-2 lg:px-gutter-xl lg:py-section-lg">
-      <div className="flex flex-col items-start gap-gutter-lg">
-        <span className="inline-flex items-center gap-2 rounded-full bg-gold-tint px-4 py-1.5 font-label text-label-sm uppercase tracking-widest text-light-tertiary">
-          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-          Beautiful invitations. Created by you.
-        </span>
-        <h1 className="font-display text-display-lg-mobile text-balance text-light-on-surface md:text-display-lg">
-          Make Every Invitation a Beautiful Beginning.
-        </h1>
-        <p className="max-w-xl font-body text-body-lg text-pretty text-light-on-surface-variant">
-          Create stunning invitations for life&apos;s most special moments. Personalize your design,
-          share it instantly, and make every celebration unforgettable.
-        </p>
-        <div className="flex flex-wrap gap-gutter-md">
-          <Link
-            href="/create"
-            className="inline-flex items-center gap-2 rounded-full bg-light-primary px-gutter-xl py-3.5 font-label text-label-lg text-light-on-primary transition-colors duration-150 hover:bg-light-primary-container"
-          >
-            Create Your Invitation
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-          <Link
-            href="/templates"
-            className="inline-flex items-center rounded-full border border-light-outline px-gutter-xl py-3.5 font-label text-label-lg text-light-on-surface transition-colors duration-150 hover:bg-light-surface-container-low"
-          >
-            Explore Templates
-          </Link>
-        </div>
-        <ul className="flex flex-wrap gap-x-gutter-lg gap-y-gutter-sm">
-          {TRUST.map(({ icon: Icon, label }) => (
-            <li key={label} className="flex items-center gap-2 font-body text-body-sm text-light-on-surface-variant">
-              <Icon className="h-4 w-4 text-light-tertiary" aria-hidden="true" />
-              {label}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="relative mx-auto aspect-[4/5] w-full max-w-md lg:max-w-none">
-        <div className="absolute left-0 top-8 z-0 hidden w-40 -rotate-6 rounded-lg border border-blush-pink bg-blush-tint p-gutter-md text-center shadow-paper sm:block md:w-44">
-          <p className="font-label text-label-sm uppercase tracking-wider text-light-tertiary">Engagement</p>
-          <p className="mt-2 font-headline text-title-lg text-light-on-surface">Kabir &amp; Meera</p>
-          <p className="mt-1 font-body text-body-sm text-light-on-surface-variant">22 Nov 2026 • Mumbai</p>
-        </div>
-        <div className="absolute bottom-6 right-0 z-0 hidden w-40 rotate-6 rounded-lg border border-muted-sage bg-sage-tint p-gutter-md text-center shadow-paper sm:block md:w-44">
-          <p className="font-label text-label-sm uppercase tracking-wider text-light-secondary">First Birthday</p>
-          <p className="mt-2 font-headline text-title-lg text-light-on-surface">Reyansh Turns One</p>
-          <p className="mt-1 font-body text-body-sm text-light-on-surface-variant">Garden Brunch • Bengaluru</p>
-        </div>
-        <div className="absolute inset-x-6 inset-y-0 z-10 mx-auto flex max-w-xs flex-col items-center justify-center gap-gutter-sm rounded-xl border-2 border-champagne-gold bg-light-surface-container-lowest p-gutter-sm shadow-paper-lift sm:inset-x-12">
-          <div className="flex h-full w-full flex-col items-center justify-center gap-gutter-sm rounded-lg border border-champagne-gold bg-gold-tint p-gutter-lg text-center">
-            <Image
-              src="/images/invite/gold-lotus.png"
-              alt="Gold lotus motif"
-              width={120}
-              height={120}
-              priority
-              className="h-24 w-24 rounded-full border-2 border-champagne-gold object-cover"
-            />
-            <p className="font-devanagari-serif text-title-lg text-light-tertiary">॥ शुभ विवाह ॥</p>
-            <h2 className="font-headline text-headline-lg text-light-on-surface">Aarav &amp; Ananya</h2>
-            <p className="font-devanagari-serif text-title-md text-light-on-surface-variant">आरव एवं अनन्या</p>
-            <div className="w-16 border-t border-champagne-gold" />
-            <p className="font-title text-body-md text-light-on-surface">Saturday, 14 December 2026</p>
-            <p className="font-body text-body-sm text-light-on-surface-variant">Taj Lake Palace, Udaipur</p>
-            <p className="mt-2 rounded-full bg-light-surface-container-lowest px-3 py-1 font-mono text-mono-sm text-light-tertiary">
-              Royal Wedding Card • PNG • PDF • Web
+    <section className="mx-auto max-w-7xl px-gutter-md pb-20 pt-12 lg:px-gutter-xl lg:pb-32 lg:pt-24">
+      <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="flex flex-col gap-gutter-xl lg:col-span-5">
+          <div className="flex flex-col gap-gutter-md">
+            <span className="inline-flex items-center gap-gutter-xs self-start rounded-full border border-champagne-gold bg-gold-tint px-gutter-md py-1.5 font-label text-label-md text-light-tertiary">
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              Beautiful invitations. Created by you.
+            </span>
+            <h1 className="text-balance font-display text-display-lg-mobile text-light-on-surface lg:text-display-lg">
+              Make Every Invitation a Beautiful Beginning.
+            </h1>
+            <p className="max-w-prose text-pretty font-body text-body-lg text-light-on-surface-variant">
+              Create stunning invitations for life&apos;s most special moments. Personalize your
+              design, share it instantly, and make every celebration unforgettable.
             </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-gutter-md">
+            <Link
+              href="/create"
+              className="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary px-10 py-4 font-label text-label-lg text-light-on-primary shadow-md transition-colors duration-150 hover:bg-light-primary-container"
+            >
+              Create Your Invitation
+              <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/templates"
+              className="inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-xl py-4 font-label text-label-lg text-light-on-surface transition-colors duration-150 hover:bg-light-surface-container-low"
+            >
+              Explore Templates
+            </Link>
+          </div>
+
+          <ul className="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-sm border-t border-light-outline-variant pt-gutter-md text-light-on-surface-variant">
+            {TRUST.map(({ icon: Icon, label }) => (
+              <li key={label} className="flex items-center gap-gutter-xs font-body text-body-sm">
+                <Icon className="h-4 w-4 text-light-tertiary" aria-hidden="true" />
+                {label}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="lg:col-span-7">
+          <div className="relative flex min-h-[540px] items-center justify-center overflow-hidden rounded-xl border-2 border-champagne-gold/60 bg-light-secondary p-gutter-lg shadow-xl lg:p-12">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-3 z-0 rounded-lg border border-champagne-gold/30"
+            />
+
+            <article className="absolute left-3 top-8 z-10 hidden w-60 -rotate-6 flex-col rounded-sm border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm shadow-xl sm:flex lg:left-4">
+              <div className="flex flex-col items-center gap-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface p-gutter-md text-center">
+                <div className="relative h-28 w-full">
+                  <Image
+                    src="/images/invite/blush-roses.png"
+                    alt="Blush garden roses watercolor illustration"
+                    fill
+                    sizes="240px"
+                    className="rounded-sm object-cover"
+                  />
+                </div>
+                <span className="mt-1 font-label text-label-sm uppercase tracking-widest text-light-on-surface">
+                  Engagement
+                </span>
+                <h3 className="font-headline text-headline-sm text-light-on-surface">Kabir &amp; Meera</h3>
+                <p className="font-body text-body-sm text-light-on-surface-variant">22 Nov 2026 • Mumbai</p>
+              </div>
+            </article>
+
+            <article className="absolute bottom-8 right-3 z-10 hidden w-60 rotate-6 flex-col rounded-sm border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm shadow-xl sm:flex lg:right-4">
+              <div className="flex flex-col items-center gap-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface p-gutter-md text-center">
+                <div className="relative h-28 w-full">
+                  <Image
+                    src="/images/invite/sage-wreath.png"
+                    alt="Botanical jasmine and sage wreath"
+                    fill
+                    sizes="240px"
+                    className="rounded-sm object-cover"
+                  />
+                </div>
+                <span className="mt-1 font-label text-label-sm uppercase tracking-widest text-light-on-surface">
+                  First Birthday
+                </span>
+                <h3 className="font-headline text-headline-sm text-light-on-surface">Reyansh Turns One</h3>
+                <p className="font-body text-body-sm text-light-on-surface-variant">Garden Brunch • Bengaluru</p>
+              </div>
+            </article>
+
+            <article className="relative z-20 flex w-full max-w-sm flex-col gap-gutter-md rounded-xl border-2 border-champagne-gold bg-light-surface-container-lowest p-gutter-md shadow-2xl">
+              <div className="flex flex-col items-center gap-gutter-sm rounded-lg border border-champagne-gold bg-light-surface p-gutter-lg text-center">
+                <Image
+                  src="/images/invite/gold-lotus.png"
+                  alt="Gold Indian lotus arch stationery artwork"
+                  width={112}
+                  height={112}
+                  priority
+                  className="h-28 w-28 rounded-full border-2 border-champagne-gold object-cover shadow-sm"
+                />
+                <span className="font-devanagari-serif text-title-lg text-light-tertiary">॥ शुभ विवाह ॥</span>
+                <div className="flex flex-col gap-gutter-xs">
+                  <h2 className="font-headline text-headline-lg leading-tight text-light-on-surface">
+                    Aarav &amp; Ananya
+                  </h2>
+                  <p className="font-devanagari-sans text-body-md text-light-on-surface-variant">आरव एवं अनन्या</p>
+                </div>
+                <div className="my-gutter-xs w-16 border-t border-champagne-gold" />
+                <p className="font-title text-title-md text-light-on-surface">Saturday, 14 December 2026</p>
+                <p className="font-body text-body-sm text-light-on-surface-variant">Taj Lake Palace, Udaipur</p>
+              </div>
+              <div className="flex items-center justify-between px-gutter-xs">
+                <span className="font-label text-label-sm text-light-on-surface-variant">Royal Wedding Card</span>
+                <span className="font-mono text-mono-sm text-light-tertiary">PNG • PDF • Web</span>
+              </div>
+            </article>
           </div>
         </div>
       </div>

@@ -5,6 +5,7 @@ import EventGrid from "@/components/home/event-grid";
 import PopularTemplates from "@/components/home/popular-templates";
 import Steps from "@/components/home/steps";
 import Features from "@/components/home/features";
+import HomePricing from "@/components/home/pricing";
 
 export default function HomePage() {
   return (
@@ -16,6 +17,7 @@ export default function HomePage() {
         <PopularTemplates />
         <Steps />
         <Features />
+        <HomePricing />
       </main>
       <SiteFooter />
     </>
