@@ -40,7 +40,7 @@ export default function InvitationCard({
     >
       <div
         className={cn(
-          "flex flex-1 flex-col gap-gutter-sm rounded-lg border p-gutter-lg",
+          "flex min-w-0 flex-1 flex-col gap-gutter-sm wrap-anywhere rounded-lg border p-gutter-lg",
           theme.frame,
           dark ? "bg-light-primary" : PAPER_CLASSES[draft.paper],
           ALIGN_CLASSES[draft.align],
@@ -72,7 +72,7 @@ export default function InvitationCard({
           {draft.names}
         </h2>
         <div className={cn("w-16 border-t", theme.frame)} />
-        <p className={cn("font-body text-body-sm text-pretty", theme.muted)}>
+        <p className={cn("font-body text-body-sm whitespace-pre-wrap text-pretty", theme.muted)}>
           {draft.message}
         </p>
         <p className={cn("font-title text-title-md", theme.ink)}>{draft.dateTime}</p>

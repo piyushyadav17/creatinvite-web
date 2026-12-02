@@ -6,8 +6,9 @@ import TemplateCard from "@/components/template-card";
 import { STYLES, TEMPLATES, TEMPLATE_EVENT_FILTERS, type EventId } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
-type Tier = "All" | "Free" | "Premium";
-type Sort = "popular" | "newest" | "trending";
+const TIERS = ["All", "Free", "Premium"] as const;
+type Tier = (typeof TIERS)[number];
+type Sort = "popular" | "newest";
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
@@ -63,7 +64,7 @@ export default function TemplateGallery({ initialEvent }: { initialEvent: EventI
           />
         </div>
         <div className="flex flex-wrap items-center gap-gutter-sm">
-          {(["All", "Free", "Premium"] as Tier[]).map((t) => (
+          {TIERS.map((t) => (
             <Chip key={t} active={tier === t} onClick={() => setTier(t)}>
               {t}
             </Chip>
@@ -71,12 +72,11 @@ export default function TemplateGallery({ initialEvent }: { initialEvent: EventI
           <select
             aria-label="Sort templates"
             value={sort}
-            onChange={(e) => setSort(e.target.value as Sort)}
+            onChange={(e) => setSort(e.target.value === "newest" ? "newest" : "popular")}
             className="rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-1.5 font-label text-label-md"
           >
             <option value="popular">Sort by: Popular</option>
             <option value="newest">Sort by: Newest</option>
-            <option value="trending">Sort by: Trending</option>
           </select>
         </div>
       </div>

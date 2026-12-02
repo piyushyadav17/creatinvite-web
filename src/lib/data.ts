@@ -50,6 +50,8 @@ export const TEMPLATE_EVENT_FILTERS: { id: EventId | "all"; label: string }[] = 
   { id: "baby-shower", label: "Baby Shower" },
   { id: "housewarming", label: "Housewarming" },
   { id: "festival", label: "Festivals" },
+  { id: "party", label: "Party" },
+  { id: "other", label: "Other Events" },
 ];
 
 export const STYLES = [

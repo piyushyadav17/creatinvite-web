@@ -6,7 +6,9 @@ import InvitationCard from "@/components/invitation-card";
 import { useTemplateDraft } from "@/lib/use-template-draft";
 import type { InvitationDraft } from "@/lib/draft-store";
 
-const FIELDS: { key: keyof InvitationDraft; label: string; hint?: string; multiline?: boolean }[] = [
+type TextField = keyof Pick<InvitationDraft, "heading" | "names" | "message" | "dateTime" | "venue" | "rsvp">;
+
+const FIELDS: { key: TextField; label: string; hint?: string; multiline?: boolean }[] = [
   { key: "heading", label: "Heading / blessing", hint: "e.g. ॥ शुभ विवाह ॥ or Together Forever" },
   { key: "names", label: "Names or title", hint: "Aarav & Ananya" },
   { key: "message", label: "Invitation message", multiline: true },

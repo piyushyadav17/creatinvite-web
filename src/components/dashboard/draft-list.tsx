@@ -52,7 +52,11 @@ export default function DraftList() {
             </Link>
             <button
               type="button"
-              onClick={() => removeDraft(id)}
+              onClick={() => {
+                if (window.confirm("Remove this saved invitation? This cannot be undone.")) {
+                  removeDraft(id);
+                }
+              }}
               className="rounded-full border border-light-outline px-gutter-md py-2.5 font-label text-label-md text-light-on-surface transition-colors hover:bg-light-surface-container-low"
             >
               Remove

@@ -79,21 +79,34 @@ function DraftPreview() {
     state.savedDrafts.find((saved) => saved.id === state.activeDraftId),
   );
   const previewRef = useRef<HTMLDivElement>(null);
+  const exportLock = useRef(false);
   const [exporting, setExporting] = useState<DownloadFormat | null>(null);
 
   const share = () => {
-    const text = encodeURIComponent(
-      `You're invited: ${draft.names} — ${draft.dateTime}, ${draft.venue}`,
-    );
+    const text = encodeURIComponent([
+      draft.heading,
+      draft.names,
+      draft.message,
+      draft.dateTime && `Date & time: ${draft.dateTime}`,
+      draft.venue && `Venue: ${draft.venue}`,
+      draft.rsvp && `RSVP: ${draft.rsvp}`,
+    ].filter(Boolean).join("\n\n"));
     window.open(`https://wa.me/?text=${text}`, "_blank", "noopener,noreferrer");
   };
 
   const download = async (format: DownloadFormat) => {
     const element = previewRef.current;
-    if (!element || exporting) return;
+    if (!element || exportLock.current) return;
+
+    exportLock.current = true;
 
     setExporting(format);
     try {
+      await document.fonts.ready;
+      await Promise.all(Array.from(element.querySelectorAll("img"), (image) => image.decode()));
+      const bounds = element.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) throw new Error("Invitation has no visible dimensions.");
+
       const imageOptions = {
         pixelRatio: 3,
         cacheBust: true,
@@ -108,7 +121,6 @@ function DraftPreview() {
         const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
         const pageWidth = pdf.internal.pageSize.getWidth();
         const pageHeight = pdf.internal.pageSize.getHeight();
-        const bounds = element.getBoundingClientRect();
         const scale = Math.min((pageWidth - 24) / bounds.width, (pageHeight - 24) / bounds.height);
         const width = bounds.width * scale;
         const height = bounds.height * scale;
@@ -127,6 +139,7 @@ function DraftPreview() {
     } catch {
       toast.error("The download could not be prepared. Please try again.");
     } finally {
+      exportLock.current = false;
       setExporting(null);
     }
   };
