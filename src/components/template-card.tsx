@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { Heart } from "lucide-react";
 import InvitationCard from "@/components/invitation-card";
 import { DEFAULT_DRAFT, draftFromTemplate, useDraftStore } from "@/lib/draft-store";
@@ -9,7 +8,8 @@ import type { Template } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 export default function TemplateCard({ template }: { template: Template }) {
-  const [favorite, setFavorite] = useState(false);
+  const favorite = useDraftStore((state) => state.favoriteTemplateIds.includes(template.id));
+  const toggleFavorite = useDraftStore((state) => state.toggleFavorite);
   const startFromTemplate = useDraftStore((s) => s.startFromTemplate);
   const draft = {
     ...DEFAULT_DRAFT,
@@ -36,10 +36,10 @@ export default function TemplateCard({ template }: { template: Template }) {
           type="button"
           aria-label={`${favorite ? "Remove favorite" : "Favorite"} ${template.name}`}
           aria-pressed={favorite}
-          onClick={() => setFavorite((v) => !v)}
+          onClick={() => toggleFavorite(template.id)}
           className="absolute right-gutter-md top-gutter-md flex h-9 w-9 items-center justify-center rounded-full bg-light-surface-container-lowest/90 text-light-on-surface shadow-sm transition-colors duration-150 hover:bg-light-surface-container-lowest"
         >
-          <Heart className={cn("h-4 w-4", favorite && "fill-light-error text-light-error")} />
+          <Heart className={cn("h-4 w-4", favorite && "fill-light-error text-light-error")} aria-hidden="true" />
         </button>
       </div>
       <div className="flex flex-col gap-1">

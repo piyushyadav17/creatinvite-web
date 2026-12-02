@@ -10,17 +10,18 @@ import { cn } from "@/lib/utils";
 
 const FILTERS: { label: string; events: EventId[] | null }[] = [
   { label: "All Templates", events: null },
-  { label: "Wedding", events: ["wedding"] },
+  { label: "Wedding", events: ["wedding", "reception"] },
   { label: "Engagement", events: ["engagement"] },
   { label: "Haldi & Mehendi", events: ["haldi", "mehendi", "sangeet"] },
-  { label: "Birthday & More", events: ["birthday", "anniversary", "baby-shower", "housewarming"] },
+  { label: "Birthday & More", events: ["birthday", "anniversary", "baby-shower", "housewarming", "party", "festival", "other"] },
 ];
 
 const TILTS = ["md:-rotate-2", "md:rotate-1", "md:rotate-1", "md:-rotate-2"];
 
 export default function PopularTemplates() {
   const [active, setActive] = useState(0);
-  const [favorites, setFavorites] = useState<Set<string>>(new Set());
+  const favorites = useDraftStore((state) => state.favoriteTemplateIds);
+  const toggleFavorite = useDraftStore((state) => state.toggleFavorite);
   const startFromTemplate = useDraftStore((s) => s.startFromTemplate);
 
   const filter = FILTERS[active];
@@ -28,14 +29,6 @@ export default function PopularTemplates() {
     .filter((t) => !filter.events || filter.events.includes(t.event))
     .sort((a, b) => b.popularity - a.popularity)
     .slice(0, 4);
-
-  const toggleFavorite = (id: string) =>
-    setFavorites((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
 
   return (
     <section id="templates" className="relative overflow-hidden bg-light-secondary py-section-lg text-light-on-secondary lg:py-24">
@@ -80,7 +73,7 @@ export default function PopularTemplates() {
         <ul className="mx-auto grid w-full max-w-4xl items-stretch gap-10 md:grid-cols-2 lg:gap-12">
           {visible.map((t, i) => {
             const theme = THEME_STYLES[t.theme];
-            const isFavorite = favorites.has(t.id);
+            const isFavorite = favorites.includes(t.id);
             return (
               <li key={t.id} className="flex">
                 <article

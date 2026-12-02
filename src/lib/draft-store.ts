@@ -35,6 +35,8 @@ type DraftState = {
   /** Template last applied via a URL or an explicit "Customize" action. */
   seededTemplateId: string | null;
   savedDrafts: SavedInvitation[];
+  favoriteTemplateIds: string[];
+  toggleFavorite: (templateId: string) => void;
   update: (patch: Partial<InvitationDraft>) => void;
   startFromTemplate: (templateId: string) => void;
   switchTemplate: (templateId: string) => void;
@@ -52,7 +54,7 @@ export const DEFAULT_DRAFT: InvitationDraft = {
     "Together with our families, we invite you to share in our joy and blessings.",
   dateTime: "18 Jan 2027",
   venue: "City Palace, Jaipur",
-  rsvp: "+91 98200 11223",
+  rsvp: "",
   font: "serif",
   align: "center",
   paper: "ivory",
@@ -65,14 +67,16 @@ export function isTemplateId(templateId: string | null | undefined): templateId 
 export function draftFromTemplate(templateId: string): Partial<InvitationDraft> {
   const template = TEMPLATES.find((t) => t.id === templateId);
   if (!template) return {};
-  const [dateTime, ...rest] = template.details.split(" • ");
+  const details = template.details.split(" • ");
+  const venue = details.length > 1 ? details.pop()! : "";
+  const dateTime = details.join(" • ");
   return {
     event: template.event,
     templateId: template.id,
     heading: template.heading,
     names: template.names,
     dateTime,
-    venue: rest.join(" • ") || DEFAULT_DRAFT.venue,
+    venue,
     paper: "ivory",
   };
 }
@@ -102,6 +106,15 @@ export const useDraftStore = create<DraftState>()(
       activeDraftId: null,
       seededTemplateId: null,
       savedDrafts: [],
+      favoriteTemplateIds: [],
+      toggleFavorite: (templateId) => {
+        if (!isTemplateId(templateId)) return;
+        set(({ favoriteTemplateIds }) => ({
+          favoriteTemplateIds: favoriteTemplateIds.includes(templateId)
+            ? favoriteTemplateIds.filter((id) => id !== templateId)
+            : [...favoriteTemplateIds, templateId],
+        }));
+      },
 
       update: (patch) => set((state) => ({ draft: { ...state.draft, ...patch } })),
 
@@ -174,11 +187,12 @@ export const useDraftStore = create<DraftState>()(
       name: "createinvite-session",
       storage: createJSONStorage(() => sessionStorage),
       skipHydration: true,
-      partialize: ({ draft, savedDrafts, activeDraftId, seededTemplateId }) => ({
+      partialize: ({ draft, savedDrafts, activeDraftId, seededTemplateId, favoriteTemplateIds }) => ({
         draft,
         savedDrafts,
         activeDraftId,
         seededTemplateId,
+        favoriteTemplateIds,
       }),
       onRehydrateStorage: () => () => {
         useDraftStore.setState({ hydrated: true });
