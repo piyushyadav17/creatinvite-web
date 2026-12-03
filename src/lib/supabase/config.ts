@@ -1,11 +1,8 @@
-// Temporary public defaults for CreateInvite. Environment variables take precedence.
-// Publishable keys are intended for client use; never put a secret key here.
-const PUBLIC_URL = "https://zdbjnlolnwcnjjotrofz.supabase.co";
-const PUBLIC_KEY = "sb_publishable_1KQykJZMhjlG5FD0JbVT-g_TugoMvMS";
-
+// Public deployment configuration only. Never use a privileged key here.
 export function supabaseConfig() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL || PUBLIC_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || PUBLIC_KEY;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim();
+  if (!url || !key || !key.startsWith("sb_publishable_")) return null;
   return { url, key };
 }
 

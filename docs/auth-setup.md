@@ -1,6 +1,6 @@
 # Authentication setup
 
-Temporary public defaults are configured in `src/lib/supabase/config.ts` so this project can initialize without deployment environment variables. Explicit environment values override these defaults. Development defaults to localhost:3000 and production to https://createinvite.in. Remove the defaults when deployment variables are configured; never commit a privileged secret key.
+Supabase configuration is supplied through environment variables. Production and preview values are configured in Vercel; development uses localhost:3000 for the site origin. Missing Supabase values disable authentication safely. Never commit a privileged secret key. The application requires a Supabase publishable key (sb_publishable_ prefix). To run locally, copy .env.example to .env.local or use Vercel env pull. Keep local environment files out of Git.
 
 Requires Node.js 22 or newer. Copy .env.example to .env.local; obtain the publishable key from the Supabase project's Connect panel. Configure the same variables in the hosting environment. Do not use a service role or secret key. Set NEXT_PUBLIC_SITE_URL to the exact HTTPS deployment origin.
 
