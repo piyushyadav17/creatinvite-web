@@ -1,6 +1,13 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+:root {
+  --font-cormorant: "Cormorant";
+  --font-pt-sans: "PT Sans";
+  --font-spline-mono: "Spline Sans Mono", monospace;
+  --font-noto-devanagari: "Noto Serif Devanagari", serif;
+}
+
 @theme inline {
   --color-warm-ivory: #faf8f5;
   --color-charcoal: #242424;

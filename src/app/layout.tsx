@@ -1,38 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Cormorant,
-  Noto_Serif_Devanagari,
-  PT_Sans,
-  Spline_Sans_Mono,
-} from "next/font/google";
 import { Toaster } from "sonner";
 import DraftHydration from "@/components/draft-hydration";
 import "./globals.css";
-
-const cormorant = Cormorant({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
-});
-
-const ptSans = PT_Sans({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-pt-sans",
-});
-
-const splineMono = Spline_Sans_Mono({
-  subsets: ["latin"],
-  weight: ["500"],
-  variable: "--font-spline-mono",
-});
-
-const notoDevanagari = Noto_Serif_Devanagari({
-  subsets: ["devanagari"],
-  weight: ["500", "600", "700"],
-  variable: "--font-noto-devanagari",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -65,8 +34,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${ptSans.variable} ${splineMono.variable} ${notoDevanagari.variable} bg-light-surface`}
+      className="bg-light-surface"
     >
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* Load fonts in the browser, not in the production build. */}
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Noto+Serif+Devanagari:wght@500;600;700&family=PT+Sans:wght@400;700&family=Spline+Sans+Mono:wght@500&display=swap" />
+      </head>
       <body className="font-body antialiased">
         <DraftHydration />
         {children}
