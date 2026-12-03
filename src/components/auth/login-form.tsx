@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useRef, type FormEvent } from "react";
 import Link from "next/link";
 import { Eye, EyeOff } from "lucide-react";
 import { submitAuth } from "./auth-actions";
@@ -9,15 +9,17 @@ const INPUT = "w-full rounded-lg border border-light-outline-variant bg-light-su
 type Mode = "signin" | "signup" | "forgot" | "reset";
 const LABELS = { signin: "Sign in", signup: "Create account", forgot: "Send reset link", reset: "Update password" };
 
-export default function LoginForm({ mode = "signin" }: { mode?: Mode }) {
+export default function LoginForm({ mode = "signin", initialError = "", initialMessage = "", recovery = false }: { mode?: Mode; initialError?: string; initialMessage?: string; recovery?: boolean }) {
   const [visible, setVisible] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
+  const [error, setError] = useState(initialError);
+  const pending = useRef(false);
+  const [message, setMessage] = useState(initialMessage);
   const newPassword = mode === "signup" || mode === "reset";
 
   async function run(action: Mode | "google", form: FormData) {
-    if (busy) return;
+    if (pending.current) return;
+    pending.current = true;
     setBusy(true);
     setError("");
     setMessage("");
@@ -29,6 +31,7 @@ export default function LoginForm({ mode = "signin" }: { mode?: Mode }) {
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
+      pending.current = false;
       setBusy(false);
     }
   }
@@ -47,6 +50,11 @@ export default function LoginForm({ mode = "signin" }: { mode?: Mode }) {
       {mode !== "reset" && <div className="flex flex-col gap-1.5">
         <label htmlFor="email" className="font-label text-label-md">Email</label>
         <input id="email" name="email" type="email" autoComplete="email" maxLength={254} required className={INPUT} disabled={busy} />
+      </div>}
+      {mode === "reset" && !recovery && <div className="flex flex-col gap-1.5">
+        <label htmlFor="currentPassword" className="font-label text-label-md">Current password</label>
+        <input id="currentPassword" name="currentPassword" type={visible ? "text" : "password"} autoComplete="current-password" required maxLength={1024} disabled={busy} className={INPUT} />
+        <Link href="/forgot-password" className="font-label text-label-md text-light-tertiary underline">Forgot current password?</Link>
       </div>}
       {mode !== "forgot" && <div className="flex flex-col gap-1.5">
         <label htmlFor="password" className="font-label text-label-md">Password</label>

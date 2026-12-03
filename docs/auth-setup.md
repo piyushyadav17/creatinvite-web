@@ -11,3 +11,7 @@ Supabase's built-in email sender is restricted; configure a suitable SMTP provid
 The profiles migration was applied remotely; do not rerun manually on the same project. RLS restricts profile reads and writes to the owner. Drafts remain browser-local, and explicit logout clears them. The account page is protected server-side; the existing guest creation/dashboard flow remains available.
 
 Before deployment run npm ci, npm run typecheck, npm run lint, npm run build and test signup, confirmation, sign-in, password reset, logout, expired sessions and separate-user profile isolation. The lockfile was updated offline using existing registry lock metadata; npm installation/build have not been verified in this environment.
+
+## Point 02 password recovery
+
+Configure the hosted **Reset password** email template to use `<a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=recovery">Reset password</a>`. Confirmation template uses the same route with `type=email`. Use the canonical production domain in Site URL. The verified recovery token sets a ten-minute, HttpOnly session-bound marker. Normal signed-in password changes require the current password. Old PKCE-only recovery links do not grant password-change authorization; request a fresh token-hash recovery email after template configuration. Successful password changes revoke refresh sessions globally and return to sign-in. Previously issued access tokens can remain valid until expiry. Do not enable public signup until real SMTP delivery and recovery have been tested.

@@ -1,6 +1,8 @@
 "use server";
 
 import { z } from "zod";
+import { cookies } from "next/headers";
+import { recoverySessionId, RECOVERY_COOKIE } from "@/lib/supabase/recovery";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { authOrigin } from "@/lib/supabase/config";
 
@@ -27,16 +29,27 @@ export async function submitAuth(mode: Mode, form: FormData): Promise<Result> {
       if (!password.success || password.data !== form.get("confirmPassword")) return { error: "Enter matching passwords of 8–72 bytes." };
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) return { error: "Open a valid password recovery link first." };
+      const store = await cookies();
+      const sessionId = await recoverySessionId(supabase);
+      if (!sessionId || store.get(RECOVERY_COOKIE)?.value !== sessionId) {
+        const current = z.string().min(1).max(1024).safeParse(form.get("currentPassword"));
+        if (!current.success || !user.email) return { error: "Enter your current password or request a recovery link." };
+        const { error: reauthError } = await supabase.auth.signInWithPassword({ email: user.email, password: current.data });
+        if (reauthError) return { error: "Current password could not be verified." };
+      }
       const { error } = await supabase.auth.updateUser({ password: password.data });
       if (error) return { error: "Password could not be updated. Try a new recovery link." };
-      return { redirect: "/account" };
+      store.delete(RECOVERY_COOKIE);
+      const { error: signOutError } = await supabase.auth.signOut({ scope: "global" });
+      return signOutError ? { message: "Password updated. Sign out and sign in again." } : { redirect: "/login?notice=password-updated" };
     }
 
-    const email = emailSchema.safeParse(String(form.get("email") ?? "").trim());
+    const email = emailSchema.safeParse(String(form.get("email") ?? "").trim().toLowerCase());
     if (!email.success) return { error: "Enter a valid email address." };
     if (mode === "forgot") {
       const { error } = await supabase.auth.resetPasswordForEmail(email.data, { redirectTo: authOrigin() + "/auth/callback?flow=recovery" });
       if (error && error.status === 429) return { error: "Too many requests. Try again later." };
+      if (error && (error.status ?? 0) >= 500) return { error: "Recovery email service is temporarily unavailable. Try again later." };
       return { message: "If an account exists, check your inbox for a password reset link." };
     }
     if (mode === "signin") {
@@ -66,5 +79,6 @@ export async function logout() {
   const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Authentication is not configured." };
   const { error } = await supabase.auth.signOut({ scope: "local" });
+  if (!error) (await cookies()).delete(RECOVERY_COOKIE);
   return error ? { error: "Could not sign out. Try again." } : {};
 }
