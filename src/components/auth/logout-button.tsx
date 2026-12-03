@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { logout } from "./auth-actions";
 import { useDraftStore, DEFAULT_DRAFT } from "@/lib/draft-store";
 
-export default function LogoutButton() {
+export default function LogoutButton({ redirectTo = "/" }: { redirectTo?: "/" | "/admin" }) {
   const [busy, setBusy] = useState(false);
   async function signOut() {
     if (busy) return;
@@ -15,7 +15,7 @@ export default function LogoutButton() {
       if (result.error) { toast.error(result.error); return; }
       useDraftStore.setState({ draft: { ...DEFAULT_DRAFT }, activeDraftId: null, seededTemplateId: null, savedDrafts: [], favoriteTemplateIds: [] });
       useDraftStore.persist?.clearStorage();
-      window.location.assign("/");
+      window.location.assign(redirectTo);
     } catch {
       toast.error("Unable to sign out. Try again.");
     } finally { setBusy(false); }

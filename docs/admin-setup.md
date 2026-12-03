@@ -1,6 +1,6 @@
 # Admin user dashboard
 
-Route: /admin. Sign in using a verified account first. Administrators must be granted individually by a trusted database operator, using the exact verified account UUID.
+Routes: /admin (dedicated administrator login), /admin/dashboard (protected directory). No admin signup form. Sign in using a verified administrator account. Administrators must be granted individually by a trusted database operator, using the exact verified account UUID.
 
 No automatic first-user admin access. Do not grant admin based on an unverified email or customer-controlled metadata. No secret API key is required.
 
