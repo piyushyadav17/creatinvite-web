@@ -1,0 +1,24 @@
+"use client";
+import { useState } from "react";
+import { toast } from "sonner";
+import { logout } from "./auth-actions";
+import { useDraftStore, DEFAULT_DRAFT } from "@/lib/draft-store";
+
+export default function LogoutButton() {
+  const [busy, setBusy] = useState(false);
+  async function signOut() {
+    if (busy) return;
+    if (!window.confirm("Sign out? Invitations saved only in this browser tab will be cleared.")) return;
+    setBusy(true);
+    try {
+      const result = await logout();
+      if (result.error) { toast.error(result.error); return; }
+      useDraftStore.setState({ draft: { ...DEFAULT_DRAFT }, activeDraftId: null, seededTemplateId: null, savedDrafts: [], favoriteTemplateIds: [] });
+      useDraftStore.persist?.clearStorage();
+      window.location.assign("/");
+    } catch {
+      toast.error("Unable to sign out. Try again.");
+    } finally { setBusy(false); }
+  }
+  return <button type="button" onClick={() => void signOut()} disabled={busy} className="rounded-full border border-light-outline px-gutter-lg py-2.5 font-label text-label-md disabled:opacity-60">{busy ? "Signing out…" : "Sign out"}</button>;
+}

@@ -7,6 +7,7 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { NAV_LINKS } from "@/lib/data";
 import { cn } from "@/lib/utils";
+import AccountLink from "@/components/auth/account-link";
 
 export function Logo() {
   return (
@@ -60,12 +61,7 @@ export default function SiteHeader() {
         </nav>
 
         <div className="hidden shrink-0 items-center gap-gutter-md lg:flex">
-          <Link
-            href="/login"
-            className="px-gutter-sm py-2 font-label text-label-md text-light-on-surface transition-colors duration-150 hover:text-light-tertiary"
-          >
-            Login
-          </Link>
+          <AccountLink className="px-gutter-sm py-2 font-label text-label-md text-light-on-surface transition-colors duration-150 hover:text-light-tertiary" />
           <Link
             href="/create"
             className="inline-flex items-center justify-center rounded-full bg-light-primary px-gutter-lg py-2.5 font-label text-label-md text-light-on-primary transition-colors duration-150 hover:bg-light-primary-container"
@@ -99,9 +95,7 @@ export default function SiteHeader() {
               </Link>
             ))}
             <div className="flex items-center gap-gutter-md border-t border-light-outline-variant pt-gutter-md">
-              <Link href="/login" onClick={() => setOpen(false)} className="font-label text-label-lg text-light-on-surface">
-                Login
-              </Link>
+              <AccountLink onClick={() => setOpen(false)} className="font-label text-label-lg text-light-on-surface" />
               <Link
                 href="/create"
                 onClick={() => setOpen(false)}
