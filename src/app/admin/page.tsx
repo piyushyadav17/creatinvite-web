@@ -12,8 +12,8 @@ export default async function AdminLoginPage() {
   if (client) {
     const { data: { user } } = await client.auth.getUser();
     if (user) {
-      const { error } = await client.rpc("admin_user_directory", { p_search: "", p_page: 1 });
-      if (!error) redirect("/admin/dashboard");
+      const { data } = await client.rpc("admin_password_session");
+      if (data === true) redirect("/admin/mfa");
     }
   }
   return <main className="flex min-h-screen items-center justify-center bg-light-surface px-gutter-md py-section-sm">

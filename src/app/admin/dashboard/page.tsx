@@ -31,6 +31,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   const { data: { user }, error: authError } = await client.auth.getUser();
   if (authError || !user) redirect("/admin");
 
+  const { data: secure } = await client.rpc("admin_mfa_session");
+  if (secure !== true) redirect("/admin");
+
   const params = await searchParams;
   const q = typeof params.q === "string" ? params.q.trim().slice(0, 200) : "";
   const rawPage = Number(params.page);

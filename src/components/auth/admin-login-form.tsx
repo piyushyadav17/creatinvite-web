@@ -20,7 +20,7 @@ export default function AdminLoginForm() {
     setError("");
     try {
       const result = await adminSignIn(form);
-      if (result.success) { window.location.assign("/admin/dashboard"); return; }
+      if (result.success) { window.location.assign("/admin/mfa"); return; }
       setError(result.error || "Unable to sign in.");
     } catch {
       setError("Unable to sign in. Please try again.");
@@ -46,6 +46,6 @@ export default function AdminLoginForm() {
       </div>
     </div>
     {error && <p role="alert" className="font-body text-body-sm text-light-error">{error}</p>}
-    <button type="submit" disabled={busy} className="rounded-full bg-light-primary px-gutter-xl py-3 font-label text-label-lg text-light-on-primary hover:bg-light-primary-container disabled:opacity-60">{busy ? "Signing in…" : "Sign in to Dashboard"}</button>
+    <button type="submit" disabled={busy} className="rounded-full bg-light-primary px-gutter-xl py-3 font-label text-label-lg text-light-on-primary hover:bg-light-primary-container disabled:opacity-60">{busy ? "Signing in…" : "Continue securely"}</button>
   </form>;
 }
