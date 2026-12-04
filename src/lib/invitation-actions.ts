@@ -1,9 +1,8 @@
 "use server";
 import {z} from "zod";
 import {createSupabaseServerClient} from "@/lib/supabase/server";
-import {TEMPLATES,EVENTS} from "@/lib/data";
 import type {InvitationDraft,SavedInvitation} from "@/lib/draft-store";
-const schema=z.object({event:z.string(),templateId:z.string(),heading:z.string().max(500),names:z.string().max(500),message:z.string().max(10000),dateTime:z.string().max(500),venue:z.string().max(2000),rsvp:z.string().max(2000),font:z.enum(["serif","sans"]),align:z.enum(["left","center","right"]),paper:z.enum(["ivory","blush","sage","gold"])}).refine(v=>EVENTS.some(e=>e.id===v.event)&&TEMPLATES.some(t=>t.id===v.templateId&&t.event===v.event),"Invalid template or event.");
+import {invitationSchema as schema} from "@/lib/invitation-schema";
 type Result={error?:string;item?:SavedInvitation};
 async function owner(){
  const client=await createSupabaseServerClient();
@@ -14,9 +13,11 @@ async function owner(){
  if(profile.error||!profile.data?.onboardingCompletedAt)return null;
  return {client,id:data.user.id};
 }
-function rowToItem(row:{id:string;content:unknown;updatedAt:string}):SavedInvitation|null{
+function rowToItem(row:{id:string;content:unknown;updatedAt:string;status?:string;invitationLinks?:unknown}):SavedInvitation|null{
  const parsed=schema.safeParse(row.content);
- return parsed.success?{id:row.id,draft:parsed.data as InvitationDraft,updatedAt:row.updatedAt}:null;
+ const links=z.array(z.object({slug:z.string(),isActive:z.boolean()})).safeParse(Array.isArray(row.invitationLinks)?row.invitationLinks:row.invitationLinks?[row.invitationLinks]:[]);
+ const slug=links.success?links.data.find(l=>l.isActive)?.slug:undefined;
+ return parsed.success?{id:row.id,draft:parsed.data as InvitationDraft,updatedAt:row.updatedAt,status:row.status==="published"?"published":"draft",slug}:null;
 }
 export async function saveInvitation(id:string,draft:InvitationDraft):Promise<Result>{
  const parsed=schema.safeParse(draft);
@@ -26,10 +27,10 @@ export async function saveInvitation(id:string,draft:InvitationDraft):Promise<Re
   const {client,id:userId}=auth;
   const v=parsed.data;
   const payload={eventId:v.event,templateId:v.templateId,title:(v.names.trim()||v.heading.trim()||"Untitled invitation").slice(0,200),content:v,schemaVersion:1};
-  const update=()=>client.from("invitations").update(payload).eq("id",id).eq("userId",userId).eq("status","draft").select("id,content,updatedAt").maybeSingle();
+  const update=()=>client.from("invitations").update(payload).eq("id",id).eq("userId",userId).in("status",["draft","published"]).select("id,content,updatedAt,status,invitationLinks(slug,isActive)").maybeSingle();
   let result=await update();
   if(!result.error&&!result.data){
-    const inserted=await client.from("invitations").insert({id,userId,...payload}).select("id,content,updatedAt").single();
+    const inserted=await client.from("invitations").insert({id,userId,...payload}).select("id,content,updatedAt,status,invitationLinks(slug,isActive)").single();
     result=inserted.error?.code==="23505"?await update():inserted;
   }
   const item=result.data?rowToItem(result.data):null;
@@ -40,7 +41,7 @@ export async function listInvitations(page=0):Promise<{items?:SavedInvitation[];
  try{
   const auth=await owner();if(!auth)return {error:"Please sign in to view invitations."};
   const offset=Number.isSafeInteger(page)&&page>=0&&page<100000?page*24:0;
-  const result=await auth.client.from("invitations").select("id,content,updatedAt").eq("userId",auth.id).eq("status","draft").order("updatedAt",{ascending:false}).order("id",{ascending:false}).range(offset,offset+24);
+  const result=await auth.client.from("invitations").select("id,content,updatedAt,status,invitationLinks(slug,isActive)").eq("userId",auth.id).in("status",["draft","published"]).order("updatedAt",{ascending:false}).order("id",{ascending:false}).range(offset,offset+24);
   if(result.error)return {error:"Unable to load invitations."};
   const items=result.data.slice(0,24).map(rowToItem);
   if(items.some(x=>!x))return {error:"One or more invitations could not be read. Your records have not been changed."};
@@ -54,4 +55,13 @@ export async function removeInvitation(id:string):Promise<{success?:boolean;erro
  const result=await auth.client.from("invitations").delete().eq("id",id).eq("userId",auth.id).eq("status","draft").select("id").maybeSingle();
  return result.error||!result.data?{error:"Unable to remove invitation."}:{success:true};
  }catch{return {error:"Unable to remove invitation."};}
+}
+
+export async function publishInvitation(id:string):Promise<{slug?:string;error?:string}>{
+ if(!z.uuid().safeParse(id).success)return {error:"Invalid invitation."};
+ try{const auth=await owner();if(!auth)return {error:"Sign in and complete your profile first."};const result=await auth.client.rpc("publishInvitation",{p_id:id});return result.error||typeof result.data!=="string"||!/^[a-f0-9]{32}$/.test(result.data)?{error:"Unable to publish. Check your invitation details."}:{slug:result.data};}catch{return {error:"Unable to publish. Try again."};}
+}
+export async function unpublishInvitation(id:string):Promise<{success?:boolean;error?:string}>{
+ if(!z.uuid().safeParse(id).success)return {error:"Invalid invitation."};
+ try{const auth=await owner();if(!auth)return {error:"Sign in again."};const result=await auth.client.rpc("unpublishInvitation",{p_id:id});return result.error||result.data!==true?{error:"Unable to unpublish."}:{success:true};}catch{return {error:"Unable to unpublish."};}
 }

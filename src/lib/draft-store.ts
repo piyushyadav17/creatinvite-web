@@ -20,6 +20,8 @@ export type SavedInvitation = {
   id: string;
   draft: InvitationDraft;
   updatedAt: string;
+  status?: "draft" | "published";
+  slug?: string;
 };
 
 type TemplateContentKey = "heading" | "names" | "dateTime" | "venue";

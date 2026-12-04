@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import OtpForm from "@/components/auth/otp-form";
-import { saveInvitation } from "@/lib/invitation-actions";
+import PublicLinkActions from "@/components/invitation/public-link-actions";
+import { saveInvitation, publishInvitation, unpublishInvitation } from "@/lib/invitation-actions";
 import { customerProfileStatus } from "@/components/auth/otp-actions";
 import Link from "next/link";
 import { toJpeg, toPng } from "html-to-image";
@@ -77,6 +78,7 @@ function TemplateSample({ templateId }: { templateId: string }) {
 function DraftPreview() {
   const { draft, ready } = useTemplateDraft();
   const saveLock=useRef(false);
+  const pendingPublish=useRef(false);
   const [saving,setSaving]=useState(false);
   const activeDraftId = useDraftStore((state) => state.activeDraftId);
   const savedDraft = useDraftStore((state) => state.cloudSaved?.id===state.activeDraftId?state.cloudSaved:null);
@@ -152,7 +154,7 @@ function DraftPreview() {
   const isSaved = Boolean(savedDraft) && JSON.stringify(savedDraft?.draft) === JSON.stringify(draft);
   const saveLabel = isSaved ? "Saved" : activeDraftId && savedDraft ? "Update saved draft" : "Save draft";
 
-  const save = async () => {
+  const save = async (publish=false) => {
     if(saveLock.current)return;
     saveLock.current=true;setSaving(true);
     try{
@@ -162,15 +164,18 @@ function DraftPreview() {
       const result=await saveInvitation(id,state.draft);
       if(!result.item){toast.error(result.error||"Unable to save.");return;}
       useDraftStore.getState().setCloudSaved(result.item);
-      toast.success("Invitation saved to your account.");
+      if(publish){const published=await publishInvitation(id);if(!published.slug){toast.error(published.error||"Unable to publish.");return;}useDraftStore.getState().setCloudSaved({...result.item,status:"published",slug:published.slug});toast.success("Invitation published.");}
+      else toast.success("Invitation saved to your account.");
     }catch{toast.error("Unable to save. Your working draft is still available.");}
     finally{saveLock.current=false;setSaving(false);}
   };
 
-  async function requestSave() {
+  async function requestSave(publish=false) {
     if (checkingAuth || saving || saveLock.current) return;
+    if(publish&&!window.confirm("Publish this invitation? Anyone with the link can see the details, including RSVP contact text."))return;
+    pendingPublish.current=publish;
     setCheckingAuth(true);
-    try { const status=await customerProfileStatus(); if(status==="complete") await save(); else if(status==="error") toast.error("Unable to check your account. Please try again."); else {setInitialProfile(status==="incomplete");setAuthOpen(true);} }
+    try { const status=await customerProfileStatus(); if(status==="complete") await save(publish); else if(status==="error") toast.error("Unable to check your account. Please try again."); else {setInitialProfile(status==="incomplete");setAuthOpen(true);} }
     finally { setCheckingAuth(false); }
   }
 
@@ -182,7 +187,7 @@ function DraftPreview() {
         <section role="dialog" aria-modal="true" aria-labelledby="save-auth-title" className="max-h-[90vh] w-full max-w-md overflow-auto rounded-2xl bg-light-surface-container-lowest p-gutter-lg shadow-paper">
           <div className="mb-gutter-md flex items-center justify-between gap-3"><h2 id="save-auth-title" className="font-headline text-headline-md">Save your invitation</h2><button type="button" onClick={()=>setAuthOpen(false)} aria-label="Close sign in" className="p-2">✕</button></div>
           <p className="mb-gutter-md font-body text-body-sm">Sign in with your email to save. Your design stays here.</p>
-          <OtpForm initialProfile={initialProfile} onVerified={()=>{setAuthOpen(false);void save();}} />
+          <OtpForm initialProfile={initialProfile} onVerified={()=>{setAuthOpen(false);void save(pendingPublish.current);}} />
         </section>
       </div>}
       <div ref={previewRef} className="mx-auto w-full max-w-md">
@@ -221,9 +226,10 @@ function DraftPreview() {
             onClick={share}
             className="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary px-gutter-lg py-3 font-label text-label-lg text-light-on-primary transition-colors hover:bg-light-primary-container"
           >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" /> Share on WhatsApp
+            <MessageCircle className="h-4 w-4" aria-hidden="true" /> Share text on WhatsApp
           </button>
         </section>
+        <div className="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-3"><h3 className="font-headline text-headline-sm">Public invitation link</h3><p className="font-body text-body-sm">Publish a snapshot so guests can open it without signing in. Changes remain private until you publish again.</p><button type="button" disabled={saving||checkingAuth} onClick={()=>void requestSave(true)} className="rounded-full bg-light-primary px-gutter-lg py-3 font-label text-label-lg text-light-on-primary disabled:opacity-60">{savedDraft?.status==="published"?"Publish latest changes":"Publish invitation"}</button>{savedDraft?.slug&&<><PublicLinkActions slug={savedDraft.slug}/><button type="button" disabled={saving||checkingAuth} className="rounded-full border px-4 py-2" onClick={async()=>{if(!activeDraftId||saveLock.current||!window.confirm("Unpublish this invitation?"))return;saveLock.current=true;setSaving(true);try{const result=await unpublishInvitation(activeDraftId);if(result.success){const item=useDraftStore.getState().cloudSaved;if(item)useDraftStore.getState().setCloudSaved({...item,status:"draft",slug:undefined});toast.success("Invitation unpublished.");}else toast.error(result.error||"Unable to unpublish.");}catch{toast.error("Unable to unpublish.");}finally{saveLock.current=false;setSaving(false);}}}>Unpublish</button></>}</div>
         <div className="flex flex-col gap-gutter-sm rounded-xl border border-light-outline-variant bg-gold-tint p-gutter-lg">
           <p className="font-body text-body-md leading-relaxed">
             Save this invitation to your account and continue editing it on any device.
