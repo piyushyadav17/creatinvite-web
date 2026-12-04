@@ -174,7 +174,7 @@ function DraftPreview() {
         <section role="dialog" aria-modal="true" aria-labelledby="save-auth-title" className="max-h-[90vh] w-full max-w-md overflow-auto rounded-2xl bg-light-surface-container-lowest p-gutter-lg shadow-paper">
           <div className="mb-gutter-md flex items-center justify-between gap-3"><h2 id="save-auth-title" className="font-headline text-headline-md">Save your invitation</h2><button type="button" onClick={()=>setAuthOpen(false)} aria-label="Close sign in" className="p-2">✕</button></div>
           <p className="mb-gutter-md font-body text-body-sm">Sign in with your email to save. Your design stays here.</p>
-          <OtpForm initialProfile={initialProfile} onVerified={()=>{setAuthOpen(false);void save(pendingPublish.current);}} />
+          <OtpForm initialProfile={initialProfile} onVerified={()=>{setAuthOpen(false);window.dispatchEvent(new Event("createinvite-auth-changed"));void save(pendingPublish.current);}} />
         </section>
       </div>}
       <div ref={previewRef} className="mx-auto w-full max-w-md">

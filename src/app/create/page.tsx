@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import FlowHeader from "@/components/flow-header";
+import { customerProfileStatus } from "@/components/auth/otp-actions";
 import EventPicker from "@/components/create/event-picker";
 
 export const metadata: Metadata = {
@@ -8,7 +9,8 @@ export const metadata: Metadata = {
   description: "Pick the celebration you are inviting guests to and browse tailored templates.",
 };
 
-export default function CreatePage() {
+export default async function CreatePage() {
+  const status = await customerProfileStatus();
   return (
     <>
       <FlowHeader backHref="/" step="Step 1 of 3" />
@@ -23,12 +25,12 @@ export default function CreatePage() {
           Choose an occasion to browse tailored templates and event-specific details.
         </p>
         <EventPicker />
-        <p className="mt-gutter-lg text-center font-body text-body-sm text-light-on-surface-variant">
+        {status === "guest" && <p className="mt-gutter-lg text-center font-body text-body-sm text-light-on-surface-variant">
           Already have an account?{" "}
           <Link href="/login" className="text-light-tertiary underline underline-offset-4">
             Sign in
           </Link>
-        </p>
+        </p>}
       </main>
     </>
   );

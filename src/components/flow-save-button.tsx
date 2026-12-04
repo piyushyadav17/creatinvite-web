@@ -1,0 +1,39 @@
+"use client";
+import {useRef,useState,useEffect} from "react";
+import {toast} from "sonner";
+import OtpForm from "@/components/auth/otp-form";
+import {customerProfileStatus} from "@/components/auth/otp-actions";
+import {saveInvitation} from "@/lib/invitation-actions";
+import {useDraftStore} from "@/lib/draft-store";
+import {useRouter} from "next/navigation";
+type Status=Awaited<ReturnType<typeof customerProfileStatus>>;
+export default function FlowSaveButton({initialStatus}:{initialStatus:Status}){
+ const [status,setStatus]=useState(initialStatus),[busy,setBusy]=useState(false),[open,setOpen]=useState(false),[profile,setProfile]=useState(false);
+ const lock=useRef(false);const router=useRouter();
+ const hydrated=useDraftStore(s=>s.hydrated);
+ const draft=useDraftStore(s=>s.draft);
+ const saved=useDraftStore(s=>s.cloudSaved);
+ const activeId=useDraftStore(s=>s.activeDraftId);
+ const same=Boolean(saved&&saved.id===activeId&&JSON.stringify(saved.draft)===JSON.stringify(draft));
+ useEffect(()=>setStatus(initialStatus),[initialStatus]);
+ useEffect(()=>{const refresh=()=>{void customerProfileStatus().then(setStatus);};window.addEventListener("focus",refresh);window.addEventListener("createinvite-auth-changed",refresh);return()=>{window.removeEventListener("focus",refresh);window.removeEventListener("createinvite-auth-changed",refresh);};},[]);
+ async function save(){
+  const s=useDraftStore.getState();
+  const id=s.activeDraftId&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s.activeDraftId)?s.activeDraftId:crypto.randomUUID();
+  useDraftStore.setState({activeDraftId:id});
+  const result=await saveInvitation(id,s.draft);
+  if(!result.item){toast.error(result.error||"Unable to save invitation.");return;}
+  useDraftStore.getState().setCloudSaved(result.item);toast.success("Invitation saved to your account.");
+ }
+ async function run(verified=false){
+  if(lock.current||!hydrated)return;lock.current=true;setBusy(true);
+  try{
+   const current=await customerProfileStatus();setStatus(current);
+   if(current==="complete"){setOpen(false);await save();if(verified){window.dispatchEvent(new Event("createinvite-auth-changed"));router.refresh();}}
+   else if(current==="guest"||current==="incomplete"){setProfile(current==="incomplete");setOpen(true);}
+   else toast.error("Unable to check your account. Please try again.");
+  }catch{toast.error("Unable to save. Your design is still available.");}finally{lock.current=false;setBusy(false);}
+ }
+ const label=busy?"Saving…":status==="guest"?"Save & Sign In":status==="incomplete"?"Complete profile & save":status==="error"?"Save invitation":same?"Saved":saved&&saved.id===activeId?"Save changes":"Save invitation";
+ return <><button type="button" disabled={!hydrated||busy||(status==="complete"&&same)} onClick={()=>void run()} className="font-label text-label-md text-light-on-surface transition-colors hover:text-light-tertiary disabled:opacity-60">{label}</button>{open&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onKeyDown={e=>{if(e.key==="Escape")setOpen(false);}}><section role="dialog" aria-modal="true" aria-labelledby="flow-save-title" className="max-h-[90vh] w-full max-w-md overflow-auto rounded-2xl bg-light-surface-container-lowest p-gutter-lg shadow-paper"><div className="mb-gutter-md flex items-center justify-between"><h2 id="flow-save-title" className="font-headline text-headline-md">Save your invitation</h2><button type="button" onClick={()=>setOpen(false)} aria-label="Close">✕</button></div><p className="mb-4 text-sm">Your current design will stay here.</p><OtpForm initialProfile={profile} onVerified={()=>{setOpen(false);void run(true);}}/></section></div>}</>;
+}

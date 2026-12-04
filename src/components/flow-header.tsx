@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import FlowSaveButton from "@/components/flow-save-button";
+import { customerProfileStatus } from "@/components/auth/otp-actions";
 import { Logo } from "@/components/site-header";
 
-export default function FlowHeader({
+export default async function FlowHeader({
   backHref,
   backLabel = "Back",
   step,
-  actionHref = "/login",
-  actionLabel = "Save & Sign In",
+  actionHref,
+  actionLabel,
 }: {
   backHref: string;
   backLabel?: string;
@@ -15,6 +17,8 @@ export default function FlowHeader({
   actionHref?: string;
   actionLabel?: string;
 }) {
+  const status = await customerProfileStatus();
+  const canSave = step === "Step 2 of 3" || step === "Step 3 of 3" || step === "Preview";
   return (
     <header className="sticky top-0 z-40 border-b border-light-outline-variant bg-light-surface">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-gutter-md px-gutter-md lg:px-gutter-xl">
@@ -31,12 +35,7 @@ export default function FlowHeader({
             {step}
           </span>
         </div>
-        <Link
-          href={actionHref}
-          className="font-label text-label-md text-light-on-surface transition-colors hover:text-light-tertiary"
-        >
-          {actionLabel}
-        </Link>
+        {actionHref ? <Link href={actionHref} className="font-label text-label-md text-light-on-surface hover:text-light-tertiary">{actionLabel || "Continue"}</Link> : canSave ? <FlowSaveButton initialStatus={status} /> : <Link href={status === "complete" || status === "incomplete" ? "/account" : "/login"} className="font-label text-label-md text-light-on-surface hover:text-light-tertiary">{status === "complete" || status === "incomplete" ? "My account" : status === "error" ? "Account" : "Sign in"}</Link>}
       </div>
     </header>
   );
