@@ -23,3 +23,7 @@ Hosted Supabase dashboard: set both Confirm signup and Magic Link email template
 ## Database naming convention
 
 Use camelCase for new application-owned table columns (e.g. `firstName`, `createdAt`, `updatedAt`). Quote mixed-case identifiers in PostgreSQL SQL. Keep Supabase-managed auth columns and existing RPC response contracts unchanged. `profiles.createdAt` defaults to now; `profiles.updatedAt` is maintained by its update trigger.
+
+## Customer profile management
+
+/account displays verified email, member date, updated date and editable firstName, lastName, mobileNumber and gender. Email is read-only. Profile changes use the authenticated owner's id, shared Zod validation and owner-only RLS; createdAt and updatedAt are database managed. Existing legacy profiles may have missing fields; no names are guessed. Invitation drafts remain browser-local. City/state are deferred.

@@ -1,6 +1,7 @@
 "use server";
 import { z } from "zod";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { profileSchema, type ProfileInput } from "@/lib/profile-schema";
 const emailSchema = z.email().max(254);
 export async function sendEmailOtp(email: string) {
   const parsed = emailSchema.safeParse(email.trim().toLowerCase());
@@ -36,13 +37,8 @@ export async function customerProfileStatus(): Promise<"guest" | "incomplete" | 
     return result.data.onboardingCompletedAt ? "complete" : "incomplete";
   } catch { return "error"; }
 }
-export async function completeCustomerProfile(input: {firstName: string; lastName: string; mobile: string; gender: string}): Promise<{error?: string; success?: boolean}> {
-  const parsed = z.object({
-    firstName: z.string().trim().min(1,"First name is required.").max(60,"First name is too long."),
-    lastName: z.string().trim().max(60,"Last name is too long."),
-    mobile: z.string().trim().refine(v => !v || /^\+?[0-9]{7,15}$/.test(v),"Enter a valid mobile number (7–15 digits, optional +)."),
-    gender: z.enum(["male","female","other","prefer_not_to_say"],{error:"Select a gender."})
-  }).safeParse(input);
+export async function completeCustomerProfile(input: ProfileInput): Promise<{error?: string; success?: boolean}> {
+  const parsed = profileSchema.safeParse(input);
   if (!parsed.success) return {error:parsed.error.issues[0]?.message || "Check your details."};
   try {
     const client = await createSupabaseServerClient();
