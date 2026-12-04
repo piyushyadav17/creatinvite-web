@@ -31,9 +31,9 @@ export async function customerProfileStatus(): Promise<"guest" | "incomplete" | 
     const { data, error } = await client.auth.getUser();
     if (!data.user) return error && error.name !== "AuthSessionMissingError" ? "error" : "guest";
     if (error) return "error";
-    const result = await client.from("profiles").select("onboarding_completed_at").eq("id", data.user.id).single();
+    const result = await client.from("profiles").select("onboardingCompletedAt").eq("id", data.user.id).single();
     if (result.error || !result.data) return "error";
-    return result.data.onboarding_completed_at ? "complete" : "incomplete";
+    return result.data.onboardingCompletedAt ? "complete" : "incomplete";
   } catch { return "error"; }
 }
 export async function completeCustomerProfile(input: {firstName: string; lastName: string; mobile: string; gender: string}): Promise<{error?: string; success?: boolean}> {
@@ -51,10 +51,10 @@ export async function completeCustomerProfile(input: {firstName: string; lastNam
     if (error || !data.user) return {error:"Please sign in again."};
     const v = parsed.data;
     const result = await client.from("profiles").update({
-      first_name:v.firstName,last_name:v.lastName || null,mobile_number:v.mobile || null,gender:v.gender,
-      full_name:[v.firstName,v.lastName].filter(Boolean).join(" ").slice(0,120),
-      onboarding_completed_at:new Date().toISOString()
-    }).eq("id",data.user.id).is("onboarding_completed_at",null).select("onboarding_completed_at").maybeSingle();
+      firstName:v.firstName,lastName:v.lastName || null,mobileNumber:v.mobile || null,gender:v.gender,
+      fullName:[v.firstName,v.lastName].filter(Boolean).join(" ").slice(0,120),
+      onboardingCompletedAt:new Date().toISOString()
+    }).eq("id",data.user.id).is("onboardingCompletedAt",null).select("onboardingCompletedAt").maybeSingle();
     if (result.error) return {error:"Unable to save your profile. Please try again."};
     if (!result.data && await customerProfileStatus() !== "complete") return {error:"Unable to save your profile. Please try again."};
     return {success:true};

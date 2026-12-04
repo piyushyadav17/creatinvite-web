@@ -19,3 +19,7 @@ Configure the hosted **Reset password** email template to use `<a href="{{ .Site
 ## Customer email OTP
 
 Hosted Supabase dashboard: set both Confirm signup and Magic Link email templates to include `{{ .Token }}` (six digits) instead of a confirmation URL; keep email confirmation enabled, set OTP expiry to 300 seconds and resend interval to 60 seconds. Use authenticated Brevo sender `noreply@createinvite.in`. The customer login and registration routes now share the OTP flow. Admin password login remains separate; legacy password recovery routes remain for admin recovery. Save currently means browser-tab draft, not permanent storage. Publishing is not implemented yet. Test new and existing user OTP delivery before declaring the feature complete.
+
+## Database naming convention
+
+Use camelCase for new application-owned table columns (e.g. `firstName`, `createdAt`, `updatedAt`). Quote mixed-case identifiers in PostgreSQL SQL. Keep Supabase-managed auth columns and existing RPC response contracts unchanged. `profiles.createdAt` defaults to now; `profiles.updatedAt` is maintained by its update trigger.

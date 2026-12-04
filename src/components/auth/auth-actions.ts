@@ -66,7 +66,7 @@ export async function submitAuth(mode: Mode, form: FormData): Promise<Result> {
     if (!password.success || password.data !== form.get("confirmPassword")) return { error: "Enter matching passwords of 8–72 bytes." };
     const { data, error } = await supabase.auth.signUp({
       email: email.data, password: password.data,
-      options: { data: { full_name: name.data }, emailRedirectTo: authOrigin() + "/auth/callback" },
+      options: { data: { fullName: name.data }, emailRedirectTo: authOrigin() + "/auth/callback" },
     });
     if (error) return { error: error.status === 429 ? "Too many requests. Try again later." : "Registration could not be completed. Please try again." };
     return data.session ? { redirect: "/account" } : { message: "Check your inbox to confirm your email. If you already have an account, sign in instead." };
