@@ -1,0 +1,3 @@
+# Event-specific forms
+
+All 13 existing event categories have guided fields. Guided mode is opt-in to preserve legacy invitations; required fields validated by Zod and publishing RPC. Ceremony presets reuse existing schedule and generate individual pages in guided multi-page mode. Optional blanks hidden. No new tables or paid services. Manual checklist: select each available template, enable guided fields, test required and numeric validation, Hindi text, add/remove ceremonies, date/time/venue, save/reopen, publish/unpublish, PDF export, old draft compatibility, mobile. Categories without templates remain unavailable until template expansion. Individual ceremony date/time remains display text; calendar countdown is for main event. Per-ceremony maps not included.

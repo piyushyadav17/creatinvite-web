@@ -10,6 +10,7 @@ export type InvitationDraft = {
   message: string;
   dateTime: string;
   eventAt?: string;
+  eventDetails?: Record<string,string>;
   photos?: string[];
   titleSize?: "small" | "medium" | "large";
   borderStyle?: "classic" | "minimal" | "double";
@@ -155,7 +156,7 @@ export const useDraftStore = create<DraftState>()(
         set((state) => {
           const previous = draftFromTemplate(state.draft.templateId);
           const next = draftFromTemplate(templateId);
-          const patch: Partial<InvitationDraft> = { templateId, event: next.event };
+          const patch: Partial<InvitationDraft> = { templateId, event: next.event, ...(next.event!==state.draft.event?{eventDetails:undefined}:{}) };
           for (const key of TEMPLATE_CONTENT_KEYS) {
             if (state.draft[key] === previous[key] && next[key] !== undefined && !(key === "dateTime" && state.draft.eventAt)) {
               patch[key] = next[key];

@@ -4,6 +4,8 @@ import Link from "next/link";
 import { toIndiaInput, fromIndiaInput, formatEvent } from "@/lib/event-time";
 import DraftLoading from "@/components/draft-loading";
 import InvitationBook from "@/components/invitation/invitation-book";
+import EventFields from "@/components/create/event-fields";
+import {eventDetailsError} from "@/lib/event-fields";
 import CardDetails from "@/components/create/card-details";
 import { useTemplateDraft } from "@/lib/use-template-draft";
 import type { InvitationDraft } from "@/lib/draft-store";
@@ -31,6 +33,7 @@ export default function DetailsForm({ templateId }: { templateId?: string }) {
         onSubmit={(e) => e.preventDefault()}
         aria-label="Invitation details"
       >
+        <EventFields draft={draft} update={update}/>
         {FIELDS.map((field) => {
           const id = `field-${field.key}`;
           const shared =
@@ -69,12 +72,14 @@ export default function DetailsForm({ templateId }: { templateId?: string }) {
         <div className="flex flex-col gap-gutter-sm sm:flex-row">
           <Link
             href="/editor"
+            onClick={e=>{if(draft.eventDetails&&eventDetailsError(draft.event,draft.eventDetails)){e.preventDefault();e.currentTarget.closest("form")?.reportValidity();}}}
             className="inline-flex flex-1 items-center justify-center rounded-full bg-light-primary px-gutter-xl py-3 font-label text-label-lg text-light-on-primary transition-colors hover:bg-light-primary-container"
           >
             Continue to Design
           </Link>
           <Link
             href="/preview"
+            onClick={e=>{if(draft.eventDetails&&eventDetailsError(draft.event,draft.eventDetails)){e.preventDefault();e.currentTarget.closest("form")?.reportValidity();}}}
             className="inline-flex flex-1 items-center justify-center rounded-full border border-light-outline px-gutter-xl py-3 font-label text-label-lg transition-colors hover:bg-light-surface-container-low"
           >
             Skip to Preview
