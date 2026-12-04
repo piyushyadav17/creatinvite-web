@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import OtpForm from "@/components/auth/otp-form";
+import { saveInvitation } from "@/lib/invitation-actions";
 import { customerProfileStatus } from "@/components/auth/otp-actions";
 import Link from "next/link";
 import { toJpeg, toPng } from "html-to-image";
@@ -75,11 +76,10 @@ function TemplateSample({ templateId }: { templateId: string }) {
 
 function DraftPreview() {
   const { draft, ready } = useTemplateDraft();
-  const saveDraft = useDraftStore((state) => state.saveDraft);
+  const saveLock=useRef(false);
+  const [saving,setSaving]=useState(false);
   const activeDraftId = useDraftStore((state) => state.activeDraftId);
-  const savedDraft = useDraftStore((state) =>
-    state.savedDrafts.find((saved) => saved.id === state.activeDraftId),
-  );
+  const savedDraft = useDraftStore((state) => state.cloudSaved?.id===state.activeDraftId?state.cloudSaved:null);
   const previewRef = useRef<HTMLDivElement>(null);
   const exportLock = useRef(false);
   const [authOpen, setAuthOpen] = useState(false);
@@ -152,15 +152,25 @@ function DraftPreview() {
   const isSaved = Boolean(savedDraft) && JSON.stringify(savedDraft?.draft) === JSON.stringify(draft);
   const saveLabel = isSaved ? "Saved" : activeDraftId && savedDraft ? "Update saved draft" : "Save draft";
 
-  const save = () => {
-    const { created } = saveDraft();
-    toast.success(created ? "Draft saved in this browser tab." : "Saved draft updated.");
+  const save = async () => {
+    if(saveLock.current)return;
+    saveLock.current=true;setSaving(true);
+    try{
+      const state=useDraftStore.getState();
+      const id=state.activeDraftId && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(state.activeDraftId)?state.activeDraftId:crypto.randomUUID();
+      useDraftStore.setState({activeDraftId:id});
+      const result=await saveInvitation(id,state.draft);
+      if(!result.item){toast.error(result.error||"Unable to save.");return;}
+      useDraftStore.getState().setCloudSaved(result.item);
+      toast.success("Invitation saved to your account.");
+    }catch{toast.error("Unable to save. Your working draft is still available.");}
+    finally{saveLock.current=false;setSaving(false);}
   };
 
   async function requestSave() {
-    if (checkingAuth) return;
+    if (checkingAuth || saving || saveLock.current) return;
     setCheckingAuth(true);
-    try { const status=await customerProfileStatus(); if(status==="complete") save(); else if(status==="error") toast.error("Unable to check your account. Please try again."); else {setInitialProfile(status==="incomplete");setAuthOpen(true);} }
+    try { const status=await customerProfileStatus(); if(status==="complete") await save(); else if(status==="error") toast.error("Unable to check your account. Please try again."); else {setInitialProfile(status==="incomplete");setAuthOpen(true);} }
     finally { setCheckingAuth(false); }
   }
 
@@ -172,7 +182,7 @@ function DraftPreview() {
         <section role="dialog" aria-modal="true" aria-labelledby="save-auth-title" className="max-h-[90vh] w-full max-w-md overflow-auto rounded-2xl bg-light-surface-container-lowest p-gutter-lg shadow-paper">
           <div className="mb-gutter-md flex items-center justify-between gap-3"><h2 id="save-auth-title" className="font-headline text-headline-md">Save your invitation</h2><button type="button" onClick={()=>setAuthOpen(false)} aria-label="Close sign in" className="p-2">✕</button></div>
           <p className="mb-gutter-md font-body text-body-sm">Sign in with your email to save. Your design stays here.</p>
-          <OtpForm initialProfile={initialProfile} onVerified={()=>{setAuthOpen(false);save();}} />
+          <OtpForm initialProfile={initialProfile} onVerified={()=>{setAuthOpen(false);void save();}} />
         </section>
       </div>}
       <div ref={previewRef} className="mx-auto w-full max-w-md">
@@ -216,16 +226,16 @@ function DraftPreview() {
         </section>
         <div className="flex flex-col gap-gutter-sm rounded-xl border border-light-outline-variant bg-gold-tint p-gutter-lg">
           <p className="font-body text-body-md leading-relaxed">
-            Save this invitation in the current browser tab to continue editing it later. Account syncing will be added with the backend.
+            Save this invitation to your account and continue editing it on any device.
           </p>
           <div className="flex flex-wrap items-center gap-gutter-sm">
             <button
               type="button"
               onClick={() => void requestSave()}
-              disabled={isSaved || checkingAuth}
+              disabled={isSaved || checkingAuth || saving}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary px-gutter-lg py-2.5 font-label text-label-md text-light-on-primary transition-colors hover:bg-light-primary-container disabled:cursor-default disabled:opacity-60"
             >
-              <Save className="h-4 w-4" aria-hidden="true" /> {checkingAuth ? "Checking…" : saveLabel}
+              <Save className="h-4 w-4" aria-hidden="true" /> {saving ? "Saving…" : checkingAuth ? "Checking…" : saveLabel}
             </button>
             <Link href="/dashboard" className="font-label text-label-md text-light-on-surface underline underline-offset-4">
               View drafts

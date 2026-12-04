@@ -1,69 +1,56 @@
 "use client";
-
 import Link from "next/link";
-import { Sparkles } from "lucide-react";
-import { useDraftStore } from "@/lib/draft-store";
+import {useState,useEffect,useRef} from "react";
+import {Sparkles} from "lucide-react";
+import {toast} from "sonner";
+import {useDraftStore,type SavedInvitation} from "@/lib/draft-store";
+import {listInvitations,saveInvitation,removeInvitation} from "@/lib/invitation-actions";
 import DraftLoading from "@/components/draft-loading";
 import InvitationCard from "@/components/invitation-card";
-
-export default function DraftList() {
-  const drafts = useDraftStore((state) => state.savedDrafts);
-  const loadDraft = useDraftStore((state) => state.loadDraft);
-  const removeDraft = useDraftStore((state) => state.removeDraft);
-  const hydrated = useDraftStore((state) => state.hydrated);
-
-  if (!hydrated) return <DraftLoading />;
-
-  if (drafts.length === 0) {
-    return (
-      <section className="mt-section-sm flex flex-col items-center gap-gutter-md rounded-2xl border border-dashed border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-section-sm text-center">
-        <div className="flex size-16 items-center justify-center rounded-full bg-gold-tint text-light-tertiary" aria-hidden="true">
-          <Sparkles className="size-7" />
-        </div>
-        <h2 className="font-headline text-headline-md">Your invitation list is ready</h2>
-        <p className="max-w-lg font-body text-body-md leading-relaxed text-light-on-surface-variant">
-          Start with a template, then save a draft here. Drafts stay in this browser tab until it closes.
-        </p>
-        <Link href="/create" className="inline-flex items-center justify-center rounded-full bg-light-primary px-gutter-xl py-3 font-label text-label-lg text-light-on-primary transition-colors hover:bg-light-primary-container">
-          Create an invitation
-        </Link>
-      </section>
-    );
-  }
-
-  return (
-    <div className="mt-section-sm grid gap-gutter-lg sm:grid-cols-2 lg:grid-cols-3">
-      {drafts.map(({ id, draft, updatedAt }) => (
-        <article key={id} className="flex flex-col gap-gutter-md rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md shadow-paper">
-          <InvitationCard draft={draft} compact className="mx-auto w-full max-w-xs" />
-          <div className="flex flex-col gap-1">
-            <h2 className="font-headline text-headline-sm">{draft.names || "Untitled invitation"}</h2>
-            <p className="font-body text-body-sm text-light-on-surface-variant">
-              Updated {new Date(updatedAt).toLocaleString()}
-            </p>
-          </div>
-          <div className="flex gap-gutter-sm">
-            <Link
-              href="/editor"
-              onClick={() => loadDraft(id)}
-              className="flex-1 rounded-full bg-light-primary px-gutter-md py-2.5 text-center font-label text-label-md text-light-on-primary transition-colors hover:bg-light-primary-container"
-            >
-              Continue editing
-            </Link>
-            <button
-              type="button"
-              onClick={() => {
-                if (window.confirm("Remove this saved invitation? This cannot be undone.")) {
-                  removeDraft(id);
-                }
-              }}
-              className="rounded-full border border-light-outline px-gutter-md py-2.5 font-label text-label-md text-light-on-surface transition-colors hover:bg-light-surface-container-low"
-            >
-              Remove
-            </button>
-          </div>
-        </article>
-      ))}
-    </div>
-  );
+import OtpForm from "@/components/auth/otp-form";
+import {customerProfileStatus} from "@/components/auth/otp-actions";
+export default function DraftList(){
+ const [items,setItems]=useState<SavedInvitation[]>([]);
+ const [state,setState]=useState<"loading"|"guest"|"incomplete"|"ready"|"error">("loading");
+ const [page,setPage]=useState(0);
+ const [more,setMore]=useState(false);
+ const [busy,setBusy]=useState(false);
+ const lock=useRef(false);
+ const [error,setError]=useState("");
+ const legacy=useDraftStore(s=>s.savedDrafts);
+ const hydrated=useDraftStore(s=>s.hydrated);
+ async function load(p=0){
+  setState("loading");
+  try{
+   const status=await customerProfileStatus();
+   if(status!=="complete"){setItems([]);setState(status==="error"?"error":status);return;}
+   const result=await listInvitations(p);
+   if(!result.items){setError(result.error||"Unable to load invitations.");setState("error");return;}
+   setItems(result.items);setPage(p);setMore(Boolean(result.more));setState("ready");
+  }catch{setState("error");}
+ }
+ useEffect(()=>{void load();},[]);
+ async function mutate(kind:"duplicate"|"remove"|"import",item:SavedInvitation){
+  if(lock.current)return;
+  if(kind==="remove"&&!window.confirm("Permanently delete this invitation? This cannot be undone."))return;
+  lock.current=true;setBusy(true);
+  try{
+   const result=kind==="remove"?await removeInvitation(item.id):await saveInvitation(kind==="import"&&/^[0-9a-f-]{36}$/i.test(item.id)?item.id:crypto.randomUUID(),item.draft);
+   if(result.error){toast.error(result.error);return;}
+   if(kind==="import"||kind==="remove")useDraftStore.getState().removeDraft(item.id);
+   if(kind==="remove"&&useDraftStore.getState().cloudSaved?.id===item.id)useDraftStore.setState({cloudSaved:null});
+   toast.success(kind==="remove"?"Invitation deleted.":kind==="duplicate"?"Invitation duplicated.":"Invitation saved to your account.");
+   await load(0);
+  }catch{toast.error("Unable to complete action. Try again.");}
+  finally{lock.current=false;setBusy(false);}
+ }
+ if(state==="loading"||!hydrated)return <DraftLoading/>;
+ if(state==="guest"||state==="incomplete")return <section className="mt-section-sm mx-auto max-w-md rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg"><h2 className="mb-4 font-headline text-headline-md">Sign in to view your invitations</h2><OtpForm initialProfile={state==="incomplete"} onVerified={()=>void load()}/></section>;
+ if(state==="error")return <section className="mt-section-sm rounded-xl border p-gutter-lg"><p role="alert">{error||"Unable to load invitations."}</p><button className="mt-3 underline" onClick={()=>void load(page)}>Try again</button></section>;
+ const btn="rounded-full border border-light-outline px-gutter-md py-2.5 font-label text-label-md disabled:opacity-60";
+ return <>
+ {legacy.length>0&&<section className="mt-gutter-lg rounded-xl border border-light-outline-variant p-gutter-md"><h2 className="font-headline text-headline-sm">Drafts from this browser</h2><p className="my-2 font-body text-body-sm">Choose which older local drafts to save to your account.</p>{legacy.map(item=><div key={item.id} className="flex flex-wrap items-center justify-between gap-2 py-2"><span>{item.draft.names||"Untitled invitation"}</span><button className={btn} disabled={busy} onClick={()=>void mutate("import",item)}>Save to account</button></div>)}</section>}
+ {items.length===0?<section className="mt-section-sm flex flex-col items-center gap-gutter-md rounded-2xl border border-dashed border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-section-sm text-center"><div className="flex size-16 items-center justify-center rounded-full bg-gold-tint text-light-tertiary"><Sparkles className="size-7"/></div><h2 className="font-headline text-headline-md">Your invitation list is ready</h2><p className="font-body text-body-md">Start with a template and save it to your account.</p><Link href="/create" className="rounded-full bg-light-primary px-gutter-xl py-3 text-light-on-primary">Create an invitation</Link></section>:<div className="mt-section-sm grid gap-gutter-lg sm:grid-cols-2 lg:grid-cols-3">{items.map(item=><article key={item.id} className="flex flex-col gap-gutter-md rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md shadow-paper"><InvitationCard draft={item.draft} compact className="mx-auto w-full max-w-xs"/><div><h2 className="font-headline text-headline-sm">{item.draft.names||"Untitled invitation"}</h2><p className="font-body text-body-sm text-light-on-surface-variant">Updated {new Date(item.updatedAt).toLocaleString()}</p></div><div className="flex flex-wrap gap-2"><Link href="/editor" onClick={()=>useDraftStore.getState().openCloudDraft(item)} className="rounded-full bg-light-primary px-gutter-md py-2.5 font-label text-label-md text-light-on-primary">Continue editing</Link><button className={btn} disabled={busy} onClick={()=>void mutate("duplicate",item)}>Duplicate</button><button className={btn} disabled={busy} onClick={()=>void mutate("remove",item)}>Remove</button></div></article>)}</div>}
+ <div className="mt-gutter-lg flex items-center justify-between"><button disabled={busy||page===0} className={btn} onClick={()=>void load(page-1)}>Previous</button><span>Page {page+1}</span><button disabled={busy||!more} className={btn} onClick={()=>void load(page+1)}>Next</button></div>
+ </>;
 }

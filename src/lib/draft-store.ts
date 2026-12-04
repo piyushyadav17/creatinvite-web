@@ -40,6 +40,9 @@ type DraftState = {
   update: (patch: Partial<InvitationDraft>) => void;
   startFromTemplate: (templateId: string) => void;
   switchTemplate: (templateId: string) => void;
+  cloudSaved: SavedInvitation | null;
+  setCloudSaved: (item: SavedInvitation) => void;
+  openCloudDraft: (item: SavedInvitation) => void;
   saveDraft: () => { id: string; created: boolean };
   loadDraft: (id: string) => void;
   removeDraft: (id: string) => void;
@@ -102,6 +105,9 @@ export const useDraftStore = create<DraftState>()(
   persist(
     (set, get) => ({
       hydrated: false,
+      cloudSaved: null,
+      setCloudSaved: (item) => set({cloudSaved:item,activeDraftId:item.id}),
+      openCloudDraft: (item) => set({draft:{...item.draft},activeDraftId:item.id,seededTemplateId:item.draft.templateId,cloudSaved:item}),
       draft: DEFAULT_DRAFT,
       activeDraftId: null,
       seededTemplateId: null,
@@ -123,6 +129,7 @@ export const useDraftStore = create<DraftState>()(
         set({
           draft: freshDraftFromTemplate(templateId),
           activeDraftId: null,
+          cloudSaved: null,
           seededTemplateId: templateId,
         });
       },
@@ -173,6 +180,7 @@ export const useDraftStore = create<DraftState>()(
         set({
           draft: { ...saved.draft },
           activeDraftId: saved.id,
+          cloudSaved: null,
           seededTemplateId: saved.draft.templateId,
         });
       },

@@ -6,7 +6,8 @@ import DraftList from "@/components/dashboard/draft-list";
 
 export const metadata: Metadata = {
   title: "Your invitations",
-  description: "Continue editing invitation drafts saved in this browser tab.",
+  robots: {index:false,follow:false},
+  description: "Continue editing invitation drafts saved to your account.",
 };
 
 export default function DashboardPage() {
@@ -18,7 +19,7 @@ export default function DashboardPage() {
           <div>
             <h1 className="font-display text-display-md-mobile text-balance md:text-display-md">Your invitations</h1>
             <p className="mt-gutter-sm font-body text-body-lg text-light-on-surface-variant">
-              Drafts saved in this browser tab.
+              Drafts saved to your account.
             </p>
           </div>
           <Link

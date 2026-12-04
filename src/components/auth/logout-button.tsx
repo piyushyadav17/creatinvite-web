@@ -8,12 +8,12 @@ export default function LogoutButton({ redirectTo = "/" }: { redirectTo?: "/" | 
   const [busy, setBusy] = useState(false);
   async function signOut() {
     if (busy) return;
-    if (!window.confirm("Sign out? Invitations saved only in this browser tab will be cleared.")) return;
+    if (!window.confirm("Sign out? Unsaved changes and older browser-only drafts will be cleared. Invitations saved to your account will remain.")) return;
     setBusy(true);
     try {
       const result = await logout();
       if (result.error) { toast.error(result.error); return; }
-      useDraftStore.setState({ draft: { ...DEFAULT_DRAFT }, activeDraftId: null, seededTemplateId: null, savedDrafts: [], favoriteTemplateIds: [] });
+      useDraftStore.setState({ draft: { ...DEFAULT_DRAFT }, activeDraftId: null, seededTemplateId: null, savedDrafts: [], favoriteTemplateIds: [], cloudSaved: null });
       useDraftStore.persist?.clearStorage();
       window.location.assign(redirectTo);
     } catch {
