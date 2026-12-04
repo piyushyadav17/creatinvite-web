@@ -35,6 +35,7 @@ export default function InvitationCard({
       className={cn(
         "flex w-full flex-col rounded-xl border-2 bg-light-surface-container-lowest p-gutter-sm shadow-paper",
         theme.frame,
+        draft.borderStyle==="minimal"?"border-0":draft.borderStyle==="double"?"border-4 border-double":"",
         className,
       )}
     >
@@ -66,7 +67,7 @@ export default function InvitationCard({
             fontClass,
             "text-balance leading-tight",
             theme.ink,
-            compact ? "text-headline-md" : "text-headline-lg",
+            compact ? "text-headline-md" : draft.titleSize==="small"?"text-headline-sm":draft.titleSize==="large"?"text-5xl":"text-headline-lg",
           )}
         >
           {draft.names}

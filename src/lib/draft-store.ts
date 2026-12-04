@@ -10,6 +10,10 @@ export type InvitationDraft = {
   message: string;
   dateTime: string;
   eventAt?: string;
+  photos?: string[];
+  titleSize?: "small" | "medium" | "large";
+  borderStyle?: "classic" | "minimal" | "double";
+  customPages?: {title:string;body:string;paper:"ivory"|"blush"|"sage"|"gold"}[];
   cardMode?: "single" | "multi";
   hosts?: string;
   familyDetails?: string;

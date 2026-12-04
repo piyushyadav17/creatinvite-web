@@ -1,0 +1,3 @@
+# Advanced editor
+
+Client-side WebP conversion, max 1920px, 500 KiB output, 10 MiB input; six selected photos per draft. Private bucket, immutable objects, owner uploads and reads, active published snapshots permit guest reads. No base64 in DB. Photos removed from a draft are not immediately deleted from storage because other invitations or published snapshots may reference them. Physical cleanup and account deletion integration require a later safe Storage API cleanup workflow. Extra pages can be added, reordered within the custom section and removed; preset pages retain their order. Title size, border and paper controls use Tailwind. Upload requires customer OTP/profile. Actual browser upload, export and mobile tests pending.

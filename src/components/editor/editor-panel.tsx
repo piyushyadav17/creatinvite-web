@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import AdvancedControls from "@/components/editor/advanced-controls";
 import { AlignCenter, AlignLeft, AlignRight } from "lucide-react";
 import DraftLoading from "@/components/draft-loading";
 import InvitationBook from "@/components/invitation/invitation-book";
@@ -126,6 +127,7 @@ export default function EditorPanel() {
             </Option>
           ))}
         </Group>
+        <AdvancedControls draft={draft} update={update}/>
         <div className="flex flex-col gap-gutter-sm sm:flex-row">
           <Link
             href="/preview"
