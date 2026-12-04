@@ -1,3 +1,4 @@
+import { COLLECTION_TEMPLATES } from "@/lib/template-collection";
 export type EventId =
   | "wedding"
   | "engagement"
@@ -81,6 +82,9 @@ export type Template = {
   names: string;
   details: string;
   popularity: number;
+  layout?: "royal" | "floral" | "traditional" | "minimal" | "kids" | "dark";
+  variant?: number;
+  defaultPaper?: "ivory" | "blush" | "sage" | "gold";
 };
 
 export const TEMPLATES: Template[] = [
@@ -93,6 +97,7 @@ export const TEMPLATES: Template[] = [
   { id: "sangeet-starlight-night", name: "Sangeet Starlight Night", event: "sangeet", eventLabel: "Sangeet", styles: ["Royal", "Modern"], tier: "Free", theme: "night", image: "/images/invite/gold-lotus.png", heading: "Dance & Music", names: "Mehendi & Sangeet", details: "13 Dec 2026 • 7:30 PM • Royal Courtyard", popularity: 86 },
   { id: "little-cloud-godh-bharai", name: "Little Cloud Godh Bharai", event: "baby-shower", eventLabel: "Baby Shower", styles: ["Minimal", "Fun"], tier: "Premium", theme: "sage", image: "/images/invite/sage-wreath.png", heading: "Baby Shower Brunch", names: "Honoring Priya Kapoor", details: "24 Jan 2027 • Garden Terrace", popularity: 69 },
   { id: "champagne-reception-minimal", name: "Champagne Reception Minimal", event: "reception", eventLabel: "Reception", styles: ["Minimal", "Elegant", "Western"], tier: "Free", theme: "ivory", image: "/images/invite/blush-roses.png", heading: "Reception", names: "Arjun & Clara", details: "Dinner & Cocktails • Taj Lands End, Mumbai", popularity: 81 },
+  ...COLLECTION_TEMPLATES,
 ];
 
 export const THEME_STYLES: Record<

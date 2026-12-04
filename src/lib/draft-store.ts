@@ -95,7 +95,7 @@ export function draftFromTemplate(templateId: string): Partial<InvitationDraft> 
     names: template.names,
     dateTime,
     venue,
-    paper: "ivory",
+    paper: template.defaultPaper || "ivory",
   };
 }
 

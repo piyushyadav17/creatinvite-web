@@ -1,4 +1,5 @@
 import Image from "next/image";
+import CollectionCard from "@/components/invitation/collection-card";
 import { cn } from "@/lib/utils";
 import type { InvitationDraft } from "@/lib/draft-store";
 import { TEMPLATES, THEME_STYLES } from "@/lib/data";
@@ -26,6 +27,7 @@ export default function InvitationCard({
   compact?: boolean;
 }) {
   const template = TEMPLATES.find((t) => t.id === draft.templateId) ?? TEMPLATES[0];
+  if (template.layout) return <CollectionCard draft={draft} template={template} compact={compact} className={className}/>;
   const theme = THEME_STYLES[template.theme];
   const dark = template.theme === "night";
   const fontClass = draft.font === "serif" ? "font-headline" : "font-title";

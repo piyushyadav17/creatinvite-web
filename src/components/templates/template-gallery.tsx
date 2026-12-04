@@ -29,6 +29,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
 }
 
 export default function TemplateGallery({ initialEvent }: { initialEvent: EventId | "all" }) {
+  const [limit, setLimit] = useState(12);
   const [query, setQuery] = useState("");
   const [tier, setTier] = useState<Tier>("All");
   const [sort, setSort] = useState<Sort>("popular");
@@ -103,7 +104,7 @@ export default function TemplateGallery({ initialEvent }: { initialEvent: EventI
 
       {results.length > 0 ? (
         <div className="grid gap-gutter-lg sm:grid-cols-2 lg:grid-cols-3">
-          {results.map((template) => (
+          {results.slice(0,limit).map((template) => (
             <TemplateCard key={template.id} template={template} />
           ))}
         </div>
@@ -112,6 +113,7 @@ export default function TemplateGallery({ initialEvent }: { initialEvent: EventI
           No templates match these filters yet. Try clearing a filter.
         </div>
       )}
+      {results.length>limit&&<button type="button" className="self-center rounded-full border border-light-outline px-gutter-xl py-3 font-label text-label-md" onClick={()=>setLimit(v=>v+12)}>Show more templates</button>}
     </div>
   );
 }
