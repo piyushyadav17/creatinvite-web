@@ -23,7 +23,6 @@ export default async function AccountPage() {
         <p className="font-body text-body-sm text-light-on-surface-variant">Invitations are currently saved in this browser tab only.</p>
         <div className="flex flex-wrap gap-gutter-sm">
           <Link href="/dashboard" className="rounded-full bg-light-primary px-gutter-lg py-2.5 font-label text-label-md text-light-on-primary">My invitations</Link>
-          <Link href="/reset-password" className="rounded-full border border-light-outline px-gutter-lg py-2.5 font-label text-label-md">Change password</Link>
           <LogoutButton />
         </div>
       </div>

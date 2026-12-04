@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
+import OtpForm from "@/components/auth/otp-form";
+import { hasAuthenticatedCustomer } from "@/components/auth/otp-actions";
 import Link from "next/link";
 import { toJpeg, toPng } from "html-to-image";
 import { jsPDF } from "jspdf";
@@ -80,6 +82,8 @@ function DraftPreview() {
   );
   const previewRef = useRef<HTMLDivElement>(null);
   const exportLock = useRef(false);
+  const [authOpen, setAuthOpen] = useState(false);
+  const [checkingAuth, setCheckingAuth] = useState(false);
   const [exporting, setExporting] = useState<DownloadFormat | null>(null);
 
   const share = () => {
@@ -152,10 +156,24 @@ function DraftPreview() {
     toast.success(created ? "Draft saved in this browser tab." : "Saved draft updated.");
   };
 
+  async function requestSave() {
+    if (checkingAuth) return;
+    setCheckingAuth(true);
+    try { if (await hasAuthenticatedCustomer()) save(); else setAuthOpen(true); }
+    finally { setCheckingAuth(false); }
+  }
+
   if (!ready) return <DraftLoading />;
 
   return (
     <div className="mt-section-sm grid gap-section-sm lg:grid-cols-[1.1fr_1fr]">
+      {authOpen && <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onKeyDown={e=>{if(e.key==="Escape") setAuthOpen(false);}}>
+        <section role="dialog" aria-modal="true" aria-labelledby="save-auth-title" className="max-h-[90vh] w-full max-w-md overflow-auto rounded-2xl bg-light-surface-container-lowest p-gutter-lg shadow-paper">
+          <div className="mb-gutter-md flex items-center justify-between gap-3"><h2 id="save-auth-title" className="font-headline text-headline-md">Save your invitation</h2><button type="button" onClick={()=>setAuthOpen(false)} aria-label="Close sign in" className="p-2">✕</button></div>
+          <p className="mb-gutter-md font-body text-body-sm">Sign in with your email to save. Your design stays here.</p>
+          <OtpForm onVerified={()=>{setAuthOpen(false);save();}} />
+        </section>
+      </div>}
       <div ref={previewRef} className="mx-auto w-full max-w-md">
         <InvitationCard draft={draft} />
       </div>
@@ -202,11 +220,11 @@ function DraftPreview() {
           <div className="flex flex-wrap items-center gap-gutter-sm">
             <button
               type="button"
-              onClick={save}
-              disabled={isSaved}
+              onClick={() => void requestSave()}
+              disabled={isSaved || checkingAuth}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary px-gutter-lg py-2.5 font-label text-label-md text-light-on-primary transition-colors hover:bg-light-primary-container disabled:cursor-default disabled:opacity-60"
             >
-              <Save className="h-4 w-4" aria-hidden="true" /> {saveLabel}
+              <Save className="h-4 w-4" aria-hidden="true" /> {checkingAuth ? "Checking…" : saveLabel}
             </button>
             <Link href="/dashboard" className="font-label text-label-md text-light-on-surface underline underline-offset-4">
               View drafts
