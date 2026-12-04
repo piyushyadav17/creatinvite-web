@@ -12,8 +12,9 @@ export default async function AccountPage() {
   if (!supabase) redirect("/login");
   const { data: { user }, error } = await supabase.auth.getUser();
   if (error || !user) redirect("/login");
-  const { data: profile } = await supabase.from("profiles").select("fullName,onboardingCompletedAt,firstName,lastName,mobileNumber,gender").eq("id", user.id).maybeSingle();
-  if (profile && !profile.onboardingCompletedAt) redirect("/login");
+  const { data: profile, error: profileError } = await supabase.from("profiles").select("fullName,onboardingCompletedAt,firstName,lastName,mobileNumber,gender").eq("id", user.id).maybeSingle();
+  if (!profileError && profile && !profile.onboardingCompletedAt) redirect("/login");
+  if (profileError || !profile) return <><SiteHeader /><main className="mx-auto max-w-4xl px-gutter-md py-section-sm"><h1 className="font-headline text-headline-md">Unable to load your profile</h1><p role="alert" className="mt-3">Please refresh the page or sign in again.</p><div className="mt-4"><LogoutButton /></div></main></>;
   return <>
     <SiteHeader />
     <main className="mx-auto max-w-4xl px-gutter-md py-section-sm">

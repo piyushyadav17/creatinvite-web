@@ -6,5 +6,5 @@ export const metadata={title:"Sign in",robots:{index:false,follow:false}};
 export default async function Page(){
   const status=await customerProfileStatus();
   if(status==="complete") redirect("/");
-  return <AuthLayout title={status==="incomplete"?"Welcome to CreateInvite":"Welcome to CreateInvite"} description={status==="incomplete"?"Complete your account to get started.":"Sign in or create your account with your email."}><OtpForm initialProfile={status==="incomplete"}/></AuthLayout>;
+  return <AuthLayout title="Welcome to CreateInvite" description={status==="incomplete"?"Complete your account to get started.":"Sign in or create your account with your email."}><OtpForm initialProfile={status==="incomplete"}/></AuthLayout>;
 }
