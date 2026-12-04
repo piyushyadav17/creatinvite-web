@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { toIndiaInput, fromIndiaInput, formatEvent } from "@/lib/event-time";
 import DraftLoading from "@/components/draft-loading";
-import InvitationCard from "@/components/invitation-card";
+import InvitationBook from "@/components/invitation/invitation-book";
+import CardDetails from "@/components/create/card-details";
 import { useTemplateDraft } from "@/lib/use-template-draft";
 import type { InvitationDraft } from "@/lib/draft-store";
 
@@ -52,7 +53,7 @@ export default function DetailsForm({ templateId }: { templateId?: string }) {
                   id={id}
                   value={draft[field.key]}
                   placeholder={field.hint}
-                  onChange={(e) => update({ [field.key]: e.target.value })}
+                  onChange={(e) => update({ [field.key]: e.target.value, ...(field.key==="dateTime"?{eventAt:undefined}:{}) })}
                   className={shared}
                 />
               )}
@@ -64,6 +65,7 @@ export default function DetailsForm({ templateId }: { templateId?: string }) {
           <input id="event-start" type="datetime-local" min="1900-01-01T00:00" max="2199-12-31T23:59" value={toIndiaInput(draft.eventAt)} onChange={e=>{const eventAt=fromIndiaInput(e.target.value);update(eventAt?{eventAt,dateTime:formatEvent(eventAt)}:{eventAt:undefined});}} className="w-full min-w-0 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-3 py-3 font-body text-body-md"/>
           <p className="font-body text-body-sm">Choose an exact date and time to enable the guest countdown and calendar. The display text above updates automatically. Editing that text clears the exact time to prevent mismatches.</p>
         </div>
+        <CardDetails draft={draft} update={update}/>
         <div className="flex flex-col gap-gutter-sm sm:flex-row">
           <Link
             href="/editor"
@@ -81,7 +83,7 @@ export default function DetailsForm({ templateId }: { templateId?: string }) {
       </form>
 
       <div className="lg:sticky lg:top-24 lg:self-start">
-        <InvitationCard draft={draft} className="mx-auto max-w-md" />
+        <InvitationBook draft={draft} className="mx-auto max-w-md" />
       </div>
     </div>
   );

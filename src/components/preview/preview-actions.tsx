@@ -12,6 +12,7 @@ import { Download, MessageCircle, Save } from "lucide-react";
 import { toast } from "sonner";
 import DraftLoading from "@/components/draft-loading";
 import InvitationCard from "@/components/invitation-card";
+import InvitationBook from "@/components/invitation/invitation-book";
 import { TEMPLATES } from "@/lib/data";
 import { sampleDraftFromTemplate, useDraftStore } from "@/lib/draft-store";
 import { useTemplateDraft } from "@/lib/use-template-draft";
@@ -111,35 +112,21 @@ function DraftPreview() {
     try {
       await document.fonts.ready;
       await Promise.all(Array.from(element.querySelectorAll("img"), (image) => image.decode()));
-      const bounds = element.getBoundingClientRect();
-      if (!bounds.width || !bounds.height) throw new Error("Invitation has no visible dimensions.");
-
-      const imageOptions = {
-        pixelRatio: 3,
-        cacheBust: true,
-        backgroundColor: "#ffffff",
-      };
-      const dataUrl =
-        format === "JPG"
-          ? await toJpeg(element, { ...imageOptions, quality: 0.96 })
-          : await toPng(element, imageOptions);
-
-      if (format === "PDF") {
-        const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-        const pageWidth = pdf.internal.pageSize.getWidth();
-        const pageHeight = pdf.internal.pageSize.getHeight();
-        const scale = Math.min((pageWidth - 24) / bounds.width, (pageHeight - 24) / bounds.height);
-        const width = bounds.width * scale;
-        const height = bounds.height * scale;
-        pdf.addImage(dataUrl, "PNG", (pageWidth - width) / 2, (pageHeight - height) / 2, width, height);
-        pdf.save(fileNameFor(draft.names, format));
-      } else {
-        const anchor = document.createElement("a");
-        anchor.download = fileNameFor(draft.names, format);
-        anchor.href = dataUrl;
-        document.body.appendChild(anchor);
-        anchor.click();
-        anchor.remove();
+      const pages=Array.from(element.querySelectorAll<HTMLElement>("[data-card-page]"));
+      const imageOptions={pixelRatio:3,cacheBust:true,backgroundColor:"#ffffff"};
+      if(format==="PDF"){
+        const pdf=new jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
+        for(const [i,page] of pages.entries()){
+          const bounds=page.getBoundingClientRect();if(!bounds.width||!bounds.height)throw new Error("Invalid page");
+          const dataUrl=await toPng(page,imageOptions);
+          if(i>0)pdf.addPage();
+          const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight(),scale=Math.min((pw-24)/bounds.width,(ph-24)/bounds.height);
+          pdf.addImage(dataUrl,"PNG",(pw-bounds.width*scale)/2,(ph-bounds.height*scale)/2,bounds.width*scale,bounds.height*scale);
+        }
+        pdf.save(fileNameFor(draft.names,format));
+      }else{
+        const dataUrl=format==="JPG"?await toJpeg(element,{...imageOptions,quality:0.96}):await toPng(element,imageOptions);
+        const anchor=document.createElement("a");anchor.download=fileNameFor(draft.names,format);anchor.href=dataUrl;document.body.appendChild(anchor);anchor.click();anchor.remove();
       }
 
       toast.success(`${format} invitation downloaded.`);
@@ -191,7 +178,7 @@ function DraftPreview() {
         </section>
       </div>}
       <div ref={previewRef} className="mx-auto w-full max-w-md">
-        <InvitationCard draft={draft} />
+        <InvitationBook draft={draft} />
       </div>
       <div className="flex flex-col gap-gutter-lg">
         <section aria-labelledby="download-heading" className="flex flex-col gap-gutter-sm">

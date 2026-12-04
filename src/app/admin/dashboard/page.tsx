@@ -110,16 +110,17 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             <div className="overflow-x-auto">
               <table className="w-full min-w-[800px] text-left font-body text-body-sm">
                 <thead className="border-y border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant">
-                  <tr>{["User", "Provider", "Registered", "Last sign-in", "Status"].map(label => <th key={label} scope="col" className="px-gutter-md py-3 font-label text-label-sm">{label}</th>)}</tr>
+                  <tr>{["User", "Provider", "Registered", "Last sign-in", "Status", "Action"].map(label => <th key={label} scope="col" className="px-gutter-md py-3 font-label text-label-sm">{label}</th>)}</tr>
                 </thead>
                 <tbody>
                   {directory.users.map(person => (
                     <tr key={person.id} className="border-b border-light-outline-variant last:border-0">
-                      <td className="px-gutter-md py-3"><p className="font-medium">{person.full_name || "Unnamed user"}</p><p className="break-all text-light-on-surface-variant">{person.email || "No email"}</p><p className="mt-1 text-xs text-light-on-surface-variant">{person.id}</p></td>
+                      <td className="px-gutter-md py-3"><Link href={"/admin/users/"+person.id} className="font-medium underline underline-offset-4">{person.full_name || "Unnamed user"}</Link><p className="break-all text-light-on-surface-variant">{person.email || "No email"}</p><p className="mt-1 text-xs text-light-on-surface-variant">{person.id}</p></td>
                       <td className="px-gutter-md py-3 capitalize">{person.provider}</td>
                       <td className="whitespace-nowrap px-gutter-md py-3">{dateLabel(person.created_at)}</td>
                       <td className="whitespace-nowrap px-gutter-md py-3">{person.last_sign_in_at ? dateLabel(person.last_sign_in_at) : "Never"}</td>
                       <td className="px-gutter-md py-3">{person.blocked ? "Blocked" : person.email_confirmed_at ? "Verified" : "Unverified"}</td>
+                      <td className="px-gutter-md py-3"><Link href={"/admin/users/"+person.id} className="underline">View details</Link></td>
                     </tr>
                   ))}
                 </tbody>

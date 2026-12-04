@@ -10,6 +10,13 @@ export type InvitationDraft = {
   message: string;
   dateTime: string;
   eventAt?: string;
+  cardMode?: "single" | "multi";
+  hosts?: string;
+  familyDetails?: string;
+  dressCode?: string;
+  specialNote?: string;
+  contactName?: string;
+  schedule?: {name:string;dateTime:string;venue:string}[];
   venue: string;
   rsvp: string;
   font: "serif" | "sans";

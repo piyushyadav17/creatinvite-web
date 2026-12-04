@@ -2,7 +2,7 @@ import Link from "next/link";
 import type {Metadata} from "next";
 import {notFound} from "next/navigation";
 import {CalendarDays,MapPin} from "lucide-react";
-import InvitationCard from "@/components/invitation-card";
+import InvitationBook from "@/components/invitation/invitation-book";
 import PublicEventActions from "@/components/invitation/public-event-actions";
 import {resolvePublicInvitation,invitationOrigin} from "@/lib/public-invitation";
 import {formatEvent} from "@/lib/event-time";
@@ -21,7 +21,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
 export default async function Page({params}:Props){
  const {slug}=await params;const draft=await resolvePublicInvitation(slug);if(!draft)notFound();
  return <main className="min-h-screen bg-gold-tint px-gutter-md py-section-sm"><div className="mx-auto grid max-w-4xl items-start gap-gutter-lg md:grid-cols-2">
- <InvitationCard draft={draft} className="w-full max-w-md mx-auto"/>
+ <InvitationBook draft={draft} className="w-full max-w-md mx-auto"/>
  <div className="flex min-w-0 flex-col gap-gutter-md">
  <section className="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-paper"><h2 className="font-headline text-headline-md">Event details</h2>
  {(draft.eventAt||draft.dateTime)&&<div className="mt-4 flex items-start gap-3"><CalendarDays className="size-5 shrink-0 text-light-tertiary"/><div><p className="font-label text-label-md">Date & time</p><p className="break-words font-body text-body-md">{draft.eventAt?formatEvent(draft.eventAt):draft.dateTime}</p></div></div>}

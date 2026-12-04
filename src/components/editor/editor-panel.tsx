@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { AlignCenter, AlignLeft, AlignRight } from "lucide-react";
 import DraftLoading from "@/components/draft-loading";
-import InvitationCard from "@/components/invitation-card";
+import InvitationBook from "@/components/invitation/invitation-book";
 import { TEMPLATES } from "@/lib/data";
 import { useDraftStore, type InvitationDraft } from "@/lib/draft-store";
 import { useTemplateDraft } from "@/lib/use-template-draft";
@@ -142,7 +142,7 @@ export default function EditorPanel() {
         </div>
       </div>
       <div className="lg:sticky lg:top-24 lg:self-start">
-        <InvitationCard draft={draft} className="mx-auto max-w-md" />
+        <InvitationBook draft={draft} className="mx-auto max-w-md" />
       </div>
     </div>
   );
