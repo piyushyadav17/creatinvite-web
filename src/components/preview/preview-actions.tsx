@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import OtpForm from "@/components/auth/otp-form";
-import { hasAuthenticatedCustomer } from "@/components/auth/otp-actions";
+import { customerProfileStatus } from "@/components/auth/otp-actions";
 import Link from "next/link";
 import { toJpeg, toPng } from "html-to-image";
 import { jsPDF } from "jspdf";
@@ -83,6 +83,7 @@ function DraftPreview() {
   const previewRef = useRef<HTMLDivElement>(null);
   const exportLock = useRef(false);
   const [authOpen, setAuthOpen] = useState(false);
+  const [initialProfile,setInitialProfile] = useState(false);
   const [checkingAuth, setCheckingAuth] = useState(false);
   const [exporting, setExporting] = useState<DownloadFormat | null>(null);
 
@@ -159,7 +160,7 @@ function DraftPreview() {
   async function requestSave() {
     if (checkingAuth) return;
     setCheckingAuth(true);
-    try { if (await hasAuthenticatedCustomer()) save(); else setAuthOpen(true); }
+    try { const status=await customerProfileStatus(); if(status==="complete") save(); else if(status==="error") toast.error("Unable to check your account. Please try again."); else {setInitialProfile(status==="incomplete");setAuthOpen(true);} }
     finally { setCheckingAuth(false); }
   }
 
@@ -171,7 +172,7 @@ function DraftPreview() {
         <section role="dialog" aria-modal="true" aria-labelledby="save-auth-title" className="max-h-[90vh] w-full max-w-md overflow-auto rounded-2xl bg-light-surface-container-lowest p-gutter-lg shadow-paper">
           <div className="mb-gutter-md flex items-center justify-between gap-3"><h2 id="save-auth-title" className="font-headline text-headline-md">Save your invitation</h2><button type="button" onClick={()=>setAuthOpen(false)} aria-label="Close sign in" className="p-2">✕</button></div>
           <p className="mb-gutter-md font-body text-body-sm">Sign in with your email to save. Your design stays here.</p>
-          <OtpForm onVerified={()=>{setAuthOpen(false);save();}} />
+          <OtpForm initialProfile={initialProfile} onVerified={()=>{setAuthOpen(false);save();}} />
         </section>
       </div>}
       <div ref={previewRef} className="mx-auto w-full max-w-md">

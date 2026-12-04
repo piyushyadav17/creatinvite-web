@@ -24,11 +24,39 @@ export async function verifyEmailOtp(email: string, token: string) {
     return { success: true };
   } catch { return { error: "Unable to verify the code. Please try again." }; }
 }
-export async function hasAuthenticatedCustomer() {
+export async function customerProfileStatus(): Promise<"guest" | "incomplete" | "complete" | "error"> {
   try {
     const client = await createSupabaseServerClient();
-    if (!client) return false;
+    if (!client) return "error";
     const { data, error } = await client.auth.getUser();
-    return !error && Boolean(data.user);
-  } catch { return false; }
+    if (!data.user) return error && error.name !== "AuthSessionMissingError" ? "error" : "guest";
+    if (error) return "error";
+    const result = await client.from("profiles").select("onboarding_completed_at").eq("id", data.user.id).single();
+    if (result.error || !result.data) return "error";
+    return result.data.onboarding_completed_at ? "complete" : "incomplete";
+  } catch { return "error"; }
+}
+export async function completeCustomerProfile(input: {firstName: string; lastName: string; mobile: string; gender: string}): Promise<{error?: string; success?: boolean}> {
+  const parsed = z.object({
+    firstName: z.string().trim().min(1,"First name is required.").max(60,"First name is too long."),
+    lastName: z.string().trim().max(60,"Last name is too long."),
+    mobile: z.string().trim().refine(v => !v || /^\+?[0-9]{7,15}$/.test(v),"Enter a valid mobile number (7–15 digits, optional +)."),
+    gender: z.enum(["male","female","other","prefer_not_to_say"],{error:"Select a gender."})
+  }).safeParse(input);
+  if (!parsed.success) return {error:parsed.error.issues[0]?.message || "Check your details."};
+  try {
+    const client = await createSupabaseServerClient();
+    if (!client) return {error:"Authentication is temporarily unavailable."};
+    const {data,error} = await client.auth.getUser();
+    if (error || !data.user) return {error:"Please sign in again."};
+    const v = parsed.data;
+    const result = await client.from("profiles").update({
+      first_name:v.firstName,last_name:v.lastName || null,mobile_number:v.mobile || null,gender:v.gender,
+      full_name:[v.firstName,v.lastName].filter(Boolean).join(" ").slice(0,120),
+      onboarding_completed_at:new Date().toISOString()
+    }).eq("id",data.user.id).is("onboarding_completed_at",null).select("onboarding_completed_at").maybeSingle();
+    if (result.error) return {error:"Unable to save your profile. Please try again."};
+    if (!result.data && await customerProfileStatus() !== "complete") return {error:"Unable to save your profile. Please try again."};
+    return {success:true};
+  } catch { return {error:"Unable to save your profile. Please try again."}; }
 }
