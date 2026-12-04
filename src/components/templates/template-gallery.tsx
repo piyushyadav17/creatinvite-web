@@ -32,7 +32,7 @@ export default function TemplateGallery({ initialEvent }: { initialEvent: EventI
   const [limit, setLimit] = useState(12);
   const [query, setQuery] = useState("");
   const [tier, setTier] = useState<Tier>("All");
-  const [sort, setSort] = useState<Sort>("popular");
+  const [sort, setSort] = useState<Sort>("newest");
   const [event, setEvent] = useState<EventId | "all">(initialEvent);
   const [style, setStyle] = useState<string>("All Styles");
 
@@ -46,7 +46,7 @@ export default function TemplateGallery({ initialEvent }: { initialEvent: EventI
       return [t.name, t.eventLabel, t.heading, t.names, ...t.styles].join(" ").toLowerCase().includes(q);
     });
     return list.sort((a, b) =>
-      sort === "newest" ? TEMPLATES.indexOf(b) - TEMPLATES.indexOf(a) : b.popularity - a.popularity,
+      sort === "newest" ? Number(Boolean(b.layout)) - Number(Boolean(a.layout)) || b.popularity - a.popularity : b.popularity - a.popularity,
     );
   }, [query, tier, sort, event, style]);
 
@@ -76,8 +76,8 @@ export default function TemplateGallery({ initialEvent }: { initialEvent: EventI
             onChange={(e) => setSort(e.target.value === "newest" ? "newest" : "popular")}
             className="rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-1.5 font-label text-label-md"
           >
-            <option value="popular">Sort by: Popular</option>
             <option value="newest">Sort by: Newest</option>
+            <option value="popular">Sort by: Popular</option>
           </select>
         </div>
       </div>

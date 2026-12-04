@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import InvitationCard from "@/components/invitation-card";
+import { sampleDraftFromTemplate } from "@/lib/draft-store";
 import Link from "next/link";
 import { useState } from "react";
 import { Heart } from "lucide-react";
@@ -27,7 +28,7 @@ export default function PopularTemplates() {
   const filter = FILTERS[active];
   const visible = [...TEMPLATES]
     .filter((t) => !filter.events || filter.events.includes(t.event))
-    .sort((a, b) => b.popularity - a.popularity)
+    .sort((a, b) => Number(Boolean(b.layout)) - Number(Boolean(a.layout)) || b.popularity - a.popularity)
     .slice(0, 4);
 
   return (
@@ -35,7 +36,7 @@ export default function PopularTemplates() {
       <div className="relative z-10 mx-auto flex max-w-6xl flex-col gap-12 px-gutter-md lg:px-gutter-xl">
         <div className="flex flex-col justify-between gap-gutter-lg md:flex-row md:items-end">
           <h2 className="max-w-xl text-balance font-display text-display-md-mobile text-light-on-secondary lg:text-display-md">
-            Popular Invitation Templates
+            Featured Invitation Templates
           </h2>
           <div className="flex max-w-md flex-col gap-gutter-md sm:flex-row sm:items-center">
             <p className="text-pretty font-body text-body-md text-light-secondary-container">
@@ -107,23 +108,7 @@ export default function PopularTemplates() {
                     >
                       <Heart className={cn("h-4 w-4", isFavorite && "fill-current text-light-error")} aria-hidden="true" />
                     </button>
-                    <div
-                      className={cn(
-                        "flex w-full flex-col items-center gap-gutter-xs rounded-sm border bg-light-surface-container-lowest p-gutter-md shadow-sm",
-                        theme.frame,
-                      )}
-                    >
-                      <Image
-                        src={t.image}
-                        alt=""
-                        width={64}
-                        height={64}
-                        className="h-16 w-16 rounded-full border border-champagne-gold object-cover"
-                      />
-                      <span className={cn("font-devanagari-serif text-body-sm", theme.accent)}>{t.heading}</span>
-                      <h4 className="font-headline text-headline-md text-light-on-surface">{t.names}</h4>
-                      <p className="font-body text-body-sm text-light-on-surface-variant">{t.details}</p>
-                    </div>
+                    <InvitationCard draft={{...sampleDraftFromTemplate(t.id),message:"",rsvp:""}} compact className="w-full" />
                   </div>
                   <div className="flex flex-col gap-gutter-sm px-gutter-xs pb-gutter-xs">
                     <div>
