@@ -1,3 +1,4 @@
+import {getActiveCatalog} from "@/lib/catalog-server";
 import type { Metadata } from "next";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
@@ -16,6 +17,7 @@ export default async function TemplatesPage({
   searchParams: Promise<{ event?: string }>;
 }) {
   const { event } = await searchParams;
+  const templates=await getActiveCatalog();
   const initialEvent = TEMPLATE_EVENT_FILTERS.find((filter) => filter.id === event)?.id ?? "all";
 
   return (
@@ -28,7 +30,7 @@ export default async function TemplatesPage({
         <p className="mt-gutter-sm font-body text-body-lg text-light-on-surface-variant">
           Discover beautiful designs for every celebration.
         </p>
-        <TemplateGallery key={initialEvent} initialEvent={initialEvent} />
+        <TemplateGallery key={initialEvent} initialEvent={initialEvent} templates={templates} />
       </main>
       <SiteFooter />
     </>

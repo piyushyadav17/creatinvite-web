@@ -18,10 +18,11 @@ export default function AdminHeader({ backHref, backLabel = "Back to users" }: A
             <ShieldCheck className="size-4" aria-hidden="true" /> Admin
           </span>
         </div>
-        <nav aria-label="Admin navigation" className="flex shrink-0 items-center gap-3 sm:gap-gutter-md">
+        <nav aria-label="Admin navigation" className="flex flex-wrap items-center gap-3 sm:gap-gutter-md">
           <Link href="/admin/dashboard" className="inline-flex items-center gap-2 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">
             <Users className="size-4" aria-hidden="true" /><span>Users</span>
           </Link>
+          <Link href="/admin/templates" className="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">Templates</Link>
           <Link href="/account" className="hidden font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface sm:inline">My account</Link>
           <LogoutButton redirectTo="/admin" />
         </nav>

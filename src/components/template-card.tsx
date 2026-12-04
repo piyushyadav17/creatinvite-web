@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import {priceLabel} from "@/lib/catalog-meta";
 import { Heart } from "lucide-react";
 import InvitationCard from "@/components/invitation-card";
 import { DEFAULT_DRAFT, draftFromTemplate, useDraftStore } from "@/lib/draft-store";
@@ -30,7 +31,7 @@ export default function TemplateCard({ template }: { template: Template }) {
               : "bg-light-secondary-container text-light-on-secondary-container",
           )}
         >
-          {template.tier}
+          {priceLabel({tier:template.tier,priceMinor:template.priceMinor??0,salePriceMinor:template.salePriceMinor??null})}
         </span>
         <button
           type="button"

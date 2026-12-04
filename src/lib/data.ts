@@ -82,6 +82,11 @@ export type Template = {
   names: string;
   details: string;
   popularity: number;
+  priceMinor?: number;
+  salePriceMinor?: number | null;
+  isFeatured?: boolean;
+  sortOrder?: number;
+  isActive?: boolean;
   layout?: "royal" | "floral" | "traditional" | "minimal" | "kids" | "dark";
   variant?: number;
   defaultPaper?: "ivory" | "blush" | "sage" | "gold";

@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import TemplateCard from "@/components/template-card";
-import { STYLES, TEMPLATES, TEMPLATE_EVENT_FILTERS, type EventId } from "@/lib/data";
+import { STYLES, TEMPLATE_EVENT_FILTERS, type EventId, type Template } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 const TIERS = ["All", "Free", "Premium"] as const;
@@ -28,7 +28,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
   );
 }
 
-export default function TemplateGallery({ initialEvent }: { initialEvent: EventId | "all" }) {
+export default function TemplateGallery({ initialEvent, templates }: { initialEvent: EventId | "all"; templates:Template[] }) {
   const [limit, setLimit] = useState(12);
   const [query, setQuery] = useState("");
   const [tier, setTier] = useState<Tier>("All");
@@ -38,7 +38,7 @@ export default function TemplateGallery({ initialEvent }: { initialEvent: EventI
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const list = TEMPLATES.filter((t) => {
+    const list = templates.filter((t) => {
       if (event !== "all" && t.event !== event) return false;
       if (tier !== "All" && t.tier !== tier) return false;
       if (style !== "All Styles" && !t.styles.includes(style)) return false;
@@ -46,9 +46,9 @@ export default function TemplateGallery({ initialEvent }: { initialEvent: EventI
       return [t.name, t.eventLabel, t.heading, t.names, ...t.styles].join(" ").toLowerCase().includes(q);
     });
     return list.sort((a, b) =>
-      sort === "newest" ? Number(Boolean(b.layout)) - Number(Boolean(a.layout)) || b.popularity - a.popularity : b.popularity - a.popularity,
+      sort === "newest" ? (b.sortOrder||0)-(a.sortOrder||0) || Number(Boolean(b.layout)) - Number(Boolean(a.layout)) || b.popularity - a.popularity : b.popularity - a.popularity,
     );
-  }, [query, tier, sort, event, style]);
+  }, [query, tier, sort, event, style,templates]);
 
   return (
     <div className="mt-section-sm flex flex-col gap-gutter-lg">

@@ -1,0 +1,3 @@
+# Admin template management — phase 1
+
+Admin password-session protected template name, tier, INR prices (integer paise), sale price, visibility, featured flag, sort order, existing category settings and aggregate usage. Public gallery reads active metadata from Supabase and merges immutable code-defined designs. No payment or entitlement checks. Existing premium prices remain zero (unpriced) until administrator chooses prices. Existing invitation artwork remains unchanged. Pending: full database-driven new design creation/duplication, artwork upload, homepage and direct create/preview visibility enforcement, inactive-template republishing compatibility, category UI propagation, end-to-end tests. Do not mark Point 12 fully complete until these gaps are addressed.
