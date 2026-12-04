@@ -1,0 +1,3 @@
+# Public invitation experience
+
+Optional exact event start in IST is stored as UTC eventAt. Free-form old dates are not guessed; countdown/calendar appear only after choosing a precise start and publishing again. Calendar download is ICS with start only, no invented duration. Maps opens venue text in Google Maps without API key. Dynamic Open Graph image uses published title/date/venue and a neutral gold theme; social crawlers can cache previews even after unpublish. No private metadata or RSVP contacts in OG. Existing invitation design retained. Hindi glyph rendering in generated images and WhatsApp crawler behavior require live testing.

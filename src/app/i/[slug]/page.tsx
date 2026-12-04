@@ -1,19 +1,31 @@
 import Link from "next/link";
+import type {Metadata} from "next";
 import {notFound} from "next/navigation";
-import {createClient} from "@supabase/supabase-js";
-import {supabaseConfig} from "@/lib/supabase/config";
-import {invitationSchema} from "@/lib/invitation-schema";
-import type {InvitationDraft} from "@/lib/draft-store";
+import {CalendarDays,MapPin} from "lucide-react";
 import InvitationCard from "@/components/invitation-card";
+import PublicEventActions from "@/components/invitation/public-event-actions";
+import {resolvePublicInvitation,invitationOrigin} from "@/lib/public-invitation";
+import {formatEvent} from "@/lib/event-time";
 export const dynamic="force-dynamic";
 export const revalidate=0;
-export const metadata={title:"You're invited",robots:{index:false,follow:false},referrer:"no-referrer" as const};
-export default async function Page({params}:{params:Promise<{slug:string}>}){
- const {slug}=await params;
- if(!/^[a-f0-9]{32}$/.test(slug))notFound();
- const config=supabaseConfig();if(!config)throw new Error("Invitation service unavailable");
- const client=createClient(config.url,config.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},global:{fetch:(input,init)=>fetch(input,{...init,cache:"no-store"})}});
- const {data,error}=await client.rpc("resolveInvitation",{p_slug:slug});if(error)throw new Error("Invitation service unavailable");
- const parsed=invitationSchema.safeParse(data);if(!parsed.success)notFound();
- return <main className="min-h-screen bg-gold-tint px-gutter-md py-section-sm"><div className="mx-auto flex max-w-md flex-col items-center gap-gutter-lg"><InvitationCard draft={parsed.data as InvitationDraft} className="w-full"/><p className="font-body text-body-sm text-light-on-surface-variant">Made with <Link href="/" className="text-light-tertiary underline">CreateInvite</Link></p></div></main>;
+type Props={params:Promise<{slug:string}>};
+export async function generateMetadata({params}:Props):Promise<Metadata>{
+ const {slug}=await params;const draft=await resolvePublicInvitation(slug);
+ const privacy={robots:{index:false,follow:false},referrer:"no-referrer" as const};
+ if(!draft)return {...privacy,title:"Invitation unavailable",description:"This invitation is unavailable."};
+ const title=draft.names.slice(0,100)||"You're invited";
+ const description=[draft.dateTime,draft.venue].filter(Boolean).join(" • ").slice(0,200)||"You're invited! Open the invitation for details.";
+ const url=invitationOrigin()+"/i/"+slug;
+ return {...privacy,title,description,openGraph:{title,description,url,type:"website",siteName:"CreateInvite",images:[{url:url+"/og",width:1200,height:630,alt:"Digital invitation"}]},twitter:{card:"summary_large_image",title,description,images:[url+"/og"]}};
+}
+export default async function Page({params}:Props){
+ const {slug}=await params;const draft=await resolvePublicInvitation(slug);if(!draft)notFound();
+ return <main className="min-h-screen bg-gold-tint px-gutter-md py-section-sm"><div className="mx-auto grid max-w-4xl items-start gap-gutter-lg md:grid-cols-2">
+ <InvitationCard draft={draft} className="w-full max-w-md mx-auto"/>
+ <div className="flex min-w-0 flex-col gap-gutter-md">
+ <section className="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-paper"><h2 className="font-headline text-headline-md">Event details</h2>
+ {(draft.eventAt||draft.dateTime)&&<div className="mt-4 flex items-start gap-3"><CalendarDays className="size-5 shrink-0 text-light-tertiary"/><div><p className="font-label text-label-md">Date & time</p><p className="break-words font-body text-body-md">{draft.eventAt?formatEvent(draft.eventAt):draft.dateTime}</p></div></div>}
+ {draft.venue.trim()&&<div className="mt-4 flex items-start gap-3"><MapPin className="size-5 shrink-0 text-light-tertiary"/><div className="min-w-0"><p className="font-label text-label-md">Venue</p><p className="break-words font-body text-body-md">{draft.venue}</p><a href={"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(draft.venue)} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block rounded-full border border-light-outline px-4 py-2 font-label text-label-md">Get directions</a></div></div>}
+ </section><PublicEventActions slug={slug} eventAt={draft.eventAt}/>
+ <p className="text-center font-body text-body-sm text-light-on-surface-variant">Made with <Link href="/" className="text-light-tertiary underline">CreateInvite</Link></p></div></div></main>;
 }

@@ -26,7 +26,7 @@ export async function saveInvitation(id:string,draft:InvitationDraft):Promise<Re
   const auth=await owner();if(!auth)return {error:"Please sign in and complete your profile."};
   const {client,id:userId}=auth;
   const v=parsed.data;
-  const payload={eventId:v.event,templateId:v.templateId,title:(v.names.trim()||v.heading.trim()||"Untitled invitation").slice(0,200),content:v,schemaVersion:1};
+  const payload={eventId:v.event,templateId:v.templateId,title:(v.names.trim()||v.heading.trim()||"Untitled invitation").slice(0,200),content:v,eventAt:v.eventAt||null,eventTimezone:"Asia/Kolkata",schemaVersion:1};
   const update=()=>client.from("invitations").update(payload).eq("id",id).eq("userId",userId).in("status",["draft","published"]).select("id,content,updatedAt,status,invitationLinks(slug,isActive)").maybeSingle();
   let result=await update();
   if(!result.error&&!result.data){

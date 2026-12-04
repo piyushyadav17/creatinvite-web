@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { toIndiaInput, fromIndiaInput, formatEvent } from "@/lib/event-time";
 import DraftLoading from "@/components/draft-loading";
 import InvitationCard from "@/components/invitation-card";
 import { useTemplateDraft } from "@/lib/use-template-draft";
@@ -12,7 +13,7 @@ const FIELDS: { key: TextField; label: string; hint?: string; multiline?: boolea
   { key: "heading", label: "Heading / blessing", hint: "e.g. ॥ शुभ विवाह ॥ or Together Forever" },
   { key: "names", label: "Names or title", hint: "Aarav & Ananya" },
   { key: "message", label: "Invitation message", multiline: true },
-  { key: "dateTime", label: "Date & time" },
+  { key: "dateTime", label: "Date & time (display text)" },
   { key: "venue", label: "Venue" },
   { key: "rsvp", label: "RSVP contact", hint: "+91 98765 43210" },
 ];
@@ -43,7 +44,7 @@ export default function DetailsForm({ templateId }: { templateId?: string }) {
                   id={id}
                   rows={3}
                   value={draft[field.key]}
-                  onChange={(e) => update({ [field.key]: e.target.value })}
+                  onChange={(e) => update({ [field.key]: e.target.value, ...(field.key==="dateTime"?{eventAt:undefined}:{}) })}
                   className={shared}
                 />
               ) : (
@@ -58,6 +59,11 @@ export default function DetailsForm({ templateId }: { templateId?: string }) {
             </div>
           );
         })}
+        <div className="rounded-xl border border-light-outline-variant bg-gold-tint p-gutter-md flex flex-col gap-2">
+          <label htmlFor="event-start" className="font-label text-label-md">Event start (India time, optional)</label>
+          <input id="event-start" type="datetime-local" min="1900-01-01T00:00" max="2199-12-31T23:59" value={toIndiaInput(draft.eventAt)} onChange={e=>{const eventAt=fromIndiaInput(e.target.value);update(eventAt?{eventAt,dateTime:formatEvent(eventAt)}:{eventAt:undefined});}} className="w-full min-w-0 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-3 py-3 font-body text-body-md"/>
+          <p className="font-body text-body-sm">Choose an exact date and time to enable the guest countdown and calendar. The display text above updates automatically. Editing that text clears the exact time to prevent mismatches.</p>
+        </div>
         <div className="flex flex-col gap-gutter-sm sm:flex-row">
           <Link
             href="/editor"

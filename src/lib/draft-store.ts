@@ -9,6 +9,7 @@ export type InvitationDraft = {
   names: string;
   message: string;
   dateTime: string;
+  eventAt?: string;
   venue: string;
   rsvp: string;
   font: "serif" | "sans";
@@ -145,7 +146,7 @@ export const useDraftStore = create<DraftState>()(
           const next = draftFromTemplate(templateId);
           const patch: Partial<InvitationDraft> = { templateId, event: next.event };
           for (const key of TEMPLATE_CONTENT_KEYS) {
-            if (state.draft[key] === previous[key] && next[key] !== undefined) {
+            if (state.draft[key] === previous[key] && next[key] !== undefined && !(key === "dateTime" && state.draft.eventAt)) {
               patch[key] = next[key];
             }
           }
