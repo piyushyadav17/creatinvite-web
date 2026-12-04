@@ -22,6 +22,6 @@ Dashboard counts are live database snapshots; last sign-in is not online presenc
 
 Validate npm ci, typecheck, lint and build, and test anonymous, ordinary user and authorized administrator access before public deployment.
 
-## Mandatory admin TOTP
+## Current rollout: password only
 
-Admin password sessions are limited to 12 hours from session creation and must reference an active session belonging to a verified, non-banned admin. /admin/mfa enrolls or verifies a native TOTP factor. Do not share the QR, setup secret, or codes. Dashboard requires password + verified TOTP (aal2). Enable TOTP enrollment and verification in hosted Supabase Auth settings if disabled. Supabase Auth rate limits apply; no SMS is used. Keep a securely backed up authenticator device. For lost factors, use verified project-owner recovery through Supabase dashboard, revoke affected sessions and review audit logs before re-enrollment; never bypass MFA with customer OTP. No application recovery-code system is provided. Test real enrollment and fresh sign-in with the administrator. Customer email OTP flow unchanged.
+Admin login requires an active verified administrator password session. MFA is deferred by product decision; helper migration and authenticator component remain available for future rollout. The MFA route redirects to admin login and no enrollment actions are exposed. Customer email OTP is unchanged. Reintroduce enrollment and enforce aal2 together after testing.
