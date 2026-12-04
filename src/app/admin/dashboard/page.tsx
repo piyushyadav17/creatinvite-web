@@ -4,7 +4,7 @@ import { Users, UserCheck, Clock, ShieldCheck, Search, RefreshCw } from "lucide-
 import { z } from "zod";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { Logo } from "@/components/site-header";
-import LogoutButton from "@/components/auth/logout-button";
+import AdminHeader from "@/components/admin/admin-header";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Admin · Users", robots: { index: false, follow: false } };
@@ -68,16 +68,8 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
 
   return (
     <div className="min-h-screen bg-light-surface">
-      <header className="border-b border-light-outline-variant bg-light-surface-container-lowest">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm">
-          <Logo />
-          <div className="flex flex-wrap items-center gap-gutter-sm">
-            <Link href="/account" className="font-label text-label-md underline">My account</Link>
-            <LogoutButton redirectTo="/admin" />
-          </div>
-        </div>
-      </header>
-      <main className="mx-auto max-w-7xl px-gutter-md py-section-sm">
+      <AdminHeader />
+      <main className="mx-auto max-w-7xl px-gutter-md py-section-sm lg:px-gutter-xl">
         <div className="flex flex-wrap items-center justify-between gap-gutter-md">
           <div>
             <p className="font-label text-label-sm uppercase tracking-wide text-light-tertiary">Administration</p>
