@@ -36,3 +36,5 @@ export default async function CreatePage() {
     </>
   );
 }
+
+export const dynamic="force-dynamic";

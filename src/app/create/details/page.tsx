@@ -31,3 +31,5 @@ export default async function DetailsPage({
     </>
   );
 }
+
+export const dynamic="force-dynamic";
