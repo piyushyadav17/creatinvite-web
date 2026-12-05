@@ -1,3 +1,4 @@
+import {getActiveEvents} from "@/lib/catalog-server";
 import type { Metadata } from "next";
 import Link from "next/link";
 import FlowHeader from "@/components/flow-header";
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default async function CreatePage() {
-  const status = await customerProfileStatus();
+  const [status,events]=await Promise.all([customerProfileStatus(),getActiveEvents()]);
   return (
     <>
       <FlowHeader backHref="/" step="Step 1 of 3" />
@@ -24,7 +25,7 @@ export default async function CreatePage() {
         <p className="mx-auto mt-gutter-sm max-w-xl text-center font-body text-body-lg text-light-on-surface-variant">
           Choose an occasion to browse tailored templates and event-specific details.
         </p>
-        <EventPicker />
+        <EventPicker events={events} />
         {status === "guest" && <p className="mt-gutter-lg text-center font-body text-body-sm text-light-on-surface-variant">
           Already have an account?{" "}
           <Link href="/login" className="text-light-tertiary underline underline-offset-4">

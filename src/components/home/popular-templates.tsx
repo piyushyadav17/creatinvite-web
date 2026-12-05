@@ -1,11 +1,12 @@
 "use client";
 
+import {priceLabel} from "@/lib/catalog-meta";
 import InvitationCard from "@/components/invitation-card";
 import { sampleDraftFromTemplate } from "@/lib/draft-store";
 import Link from "next/link";
 import { useState } from "react";
 import { Heart } from "lucide-react";
-import { THEME_STYLES, TEMPLATES, type EventId } from "@/lib/data";
+import { THEME_STYLES, type Template, type EventId } from "@/lib/data";
 import { useDraftStore } from "@/lib/draft-store";
 import { cn } from "@/lib/utils";
 
@@ -19,16 +20,16 @@ const FILTERS: { label: string; events: EventId[] | null }[] = [
 
 const TILTS = ["md:-rotate-2", "md:rotate-1", "md:rotate-1", "md:-rotate-2"];
 
-export default function PopularTemplates() {
+export default function PopularTemplates({templates}:{templates:Template[]}) {
   const [active, setActive] = useState(0);
   const favorites = useDraftStore((state) => state.favoriteTemplateIds);
   const toggleFavorite = useDraftStore((state) => state.toggleFavorite);
   const startFromTemplate = useDraftStore((s) => s.startFromTemplate);
 
   const filter = FILTERS[active];
-  const visible = [...TEMPLATES]
+  const visible = [...templates]
     .filter((t) => !filter.events || filter.events.includes(t.event))
-    .sort((a, b) => Number(Boolean(b.layout)) - Number(Boolean(a.layout)) || b.popularity - a.popularity)
+    .sort((a,b)=>Number(Boolean(b.isFeatured))-Number(Boolean(a.isFeatured))||(b.sortOrder||0)-(a.sortOrder||0)||Number(Boolean(b.layout))-Number(Boolean(a.layout))||b.popularity-a.popularity)
     .slice(0, 4);
 
   return (
@@ -97,7 +98,7 @@ export default function PopularTemplates() {
                           : "bg-light-secondary-container text-light-on-secondary-container",
                       )}
                     >
-                      {t.tier}
+                      {priceLabel({tier:t.tier,priceMinor:t.priceMinor??0,salePriceMinor:t.salePriceMinor??null})}
                     </span>
                     <button
                       type="button"

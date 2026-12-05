@@ -1,0 +1,2 @@
+# Catalog and sharing improvements
+Homepage reads active catalog metadata and prioritizes featured templates and administrator display order. Occasion picker reads active existing categories with editable labels. Direct template preview and create routes validate visibility. Sharing supports Hindi/English messages, optional international number and native sharing. Export libraries load only when requested. Full site translation, immutable database-driven artwork, new template creation and audio remain pending.

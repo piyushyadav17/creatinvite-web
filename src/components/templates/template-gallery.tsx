@@ -58,7 +58,7 @@ export default function TemplateGallery({ initialEvent, templates }: { initialEv
           <input
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {setQuery(e.target.value);setLimit(12);}}
             placeholder="Search wedding, haldi, floral, minimal, Hindi..."
             aria-label="Search invitation templates"
             className="w-full rounded-full border border-light-outline-variant bg-light-surface-container-lowest py-3 pl-11 pr-gutter-md font-body text-body-md placeholder:text-light-on-surface-variant/70 focus:border-champagne-gold focus:outline-none"
@@ -66,7 +66,7 @@ export default function TemplateGallery({ initialEvent, templates }: { initialEv
         </div>
         <div className="flex flex-wrap items-center gap-gutter-sm">
           {TIERS.map((t) => (
-            <Chip key={t} active={tier === t} onClick={() => setTier(t)}>
+            <Chip key={t} active={tier === t} onClick={() => {setTier(t);setLimit(12);}}>
               {t}
             </Chip>
           ))}
@@ -83,8 +83,8 @@ export default function TemplateGallery({ initialEvent, templates }: { initialEv
       </div>
 
       <div className="flex gap-gutter-sm overflow-x-auto pb-1" role="group" aria-label="Event filters">
-        {TEMPLATE_EVENT_FILTERS.map((f) => (
-          <Chip key={f.id} active={event === f.id} onClick={() => setEvent(f.id)}>
+        {TEMPLATE_EVENT_FILTERS.filter(f=>f.id==="all"||templates.some(t=>t.event===f.id)).map((f) => (
+          <Chip key={f.id} active={event === f.id} onClick={() => {setEvent(f.id);setLimit(12);}}>
             {f.label}
           </Chip>
         ))}
@@ -92,7 +92,7 @@ export default function TemplateGallery({ initialEvent, templates }: { initialEv
       <div className="flex items-center gap-gutter-sm overflow-x-auto pb-1" role="group" aria-label="Style filters">
         <span className="shrink-0 font-label text-label-md text-light-on-surface-variant">Style:</span>
         {["All Styles", ...STYLES].map((s) => (
-          <Chip key={s} active={style === s} onClick={() => setStyle(s)}>
+          <Chip key={s} active={style === s} onClick={() => {setStyle(s);setLimit(12);}}>
             {s}
           </Chip>
         ))}

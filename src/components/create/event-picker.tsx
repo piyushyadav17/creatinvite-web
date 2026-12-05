@@ -4,17 +4,18 @@ import Link from "next/link";
 import { useState } from "react";
 import { Check } from "lucide-react";
 import { Icon } from "@/components/icon";
-import { EVENTS, type EventId } from "@/lib/data";
+import { type EventCategory, type EventId } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
-export default function EventPicker() {
-  const [selected, setSelected] = useState<EventId>("wedding");
-  const current = EVENTS.find((e) => e.id === selected);
+export default function EventPicker({events}:{events:EventCategory[]}) {
+  const [selected, setSelected] = useState<EventId>(events[0]?.id||"wedding");
+  const current = events.find((e) => e.id === selected);
 
+  if(!events.length)return <p className="mt-5 text-center">No occasions are available right now.</p>;
   return (
     <div className="mt-section-sm">
       <div role="radiogroup" aria-label="Occasion" className="grid grid-cols-2 gap-gutter-md sm:grid-cols-3 lg:grid-cols-4">
-        {EVENTS.map((event) => {
+        {events.map((event) => {
           const active = event.id === selected;
           return (
             <button

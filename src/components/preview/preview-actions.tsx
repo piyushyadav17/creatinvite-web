@@ -6,8 +6,6 @@ import PublicLinkActions from "@/components/invitation/public-link-actions";
 import { saveInvitation, publishInvitation, unpublishInvitation } from "@/lib/invitation-actions";
 import { customerProfileStatus } from "@/components/auth/otp-actions";
 import Link from "next/link";
-import { toJpeg, toPng } from "html-to-image";
-import { jsPDF } from "jspdf";
 import { Download, MessageCircle, Save } from "lucide-react";
 import { toast } from "sonner";
 import DraftLoading from "@/components/draft-loading";
@@ -110,11 +108,13 @@ function DraftPreview() {
 
     setExporting(format);
     try {
+      const {toJpeg,toPng}=await import("html-to-image");
       await document.fonts.ready;
       await Promise.all(Array.from(element.querySelectorAll("img"), (image) => image.decode()));
       const pages=Array.from(element.querySelectorAll<HTMLElement>("[data-card-page]"));
       const imageOptions={pixelRatio:3,cacheBust:true,backgroundColor:"#ffffff"};
       if(format==="PDF"){
+        const {jsPDF}=await import("jspdf");
         const pdf=new jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
         for(const [i,page] of pages.entries()){
           const bounds=page.getBoundingClientRect();if(!bounds.width||!bounds.height)throw new Error("Invalid page");

@@ -1,3 +1,4 @@
+import {getActiveCatalog} from "@/lib/catalog-server";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 import Hero from "@/components/home/hero";
@@ -7,14 +8,15 @@ import Steps from "@/components/home/steps";
 import Features from "@/components/home/features";
 import HomePricing from "@/components/home/pricing";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const templates=await getActiveCatalog();
   return (
     <>
       <SiteHeader />
       <main>
         <Hero />
         <EventGrid />
-        <PopularTemplates />
+        <PopularTemplates templates={templates} />
         <Steps />
         <Features />
         <HomePricing />

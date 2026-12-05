@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import FlowHeader from "@/components/flow-header";
 import PreviewActions from "@/components/preview/preview-actions";
-import { TEMPLATES } from "@/lib/data";
+import {getActiveCatalog} from "@/lib/catalog-server";
+import {notFound} from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Preview invitation",
@@ -14,7 +15,8 @@ export default async function PreviewPage({
   searchParams: Promise<{ template?: string }>;
 }) {
   const { template } = await searchParams;
-  const sampleTemplate = TEMPLATES.find((t) => t.id === template);
+  const sampleTemplate = template?(await getActiveCatalog()).find(t=>t.id===template):undefined;
+  if(template&&!sampleTemplate)notFound();
 
   return (
     <>

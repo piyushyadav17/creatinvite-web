@@ -1,3 +1,5 @@
+import {redirect} from "next/navigation";
+import {getActiveCatalog} from "@/lib/catalog-server";
 import type { Metadata } from "next";
 import FlowHeader from "@/components/flow-header";
 import DetailsForm from "@/components/create/details-form";
@@ -13,6 +15,7 @@ export default async function DetailsPage({
   searchParams: Promise<{ template?: string }>;
 }) {
   const { template } = await searchParams;
+  if(template&&!(await getActiveCatalog()).some(t=>t.id===template))redirect("/templates");
   return (
     <>
       <FlowHeader backHref="/templates?flow=1" step="Step 2 of 3" />
