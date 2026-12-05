@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PublicRsvp from "@/components/invitation/public-rsvp";
 import type {Metadata} from "next";
 import {notFound} from "next/navigation";
 import {CalendarDays,MapPin} from "lucide-react";
@@ -26,6 +27,6 @@ export default async function Page({params}:Props){
  <section className="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-paper"><h2 className="font-headline text-headline-md">Event details</h2>
  {(draft.eventAt||draft.dateTime)&&<div className="mt-4 flex items-start gap-3"><CalendarDays className="size-5 shrink-0 text-light-tertiary"/><div><p className="font-label text-label-md">Date & time</p><p className="break-words font-body text-body-md">{draft.eventAt?formatEvent(draft.eventAt):draft.dateTime}</p></div></div>}
  {draft.venue.trim()&&<div className="mt-4 flex items-start gap-3"><MapPin className="size-5 shrink-0 text-light-tertiary"/><div className="min-w-0"><p className="font-label text-label-md">Venue</p><p className="break-words font-body text-body-md">{draft.venue}</p><a href={"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(draft.venue)} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block rounded-full border border-light-outline px-4 py-2 font-label text-label-md">Get directions</a></div></div>}
- </section><PublicEventActions slug={slug} eventAt={draft.eventAt}/>
+ </section><PublicEventActions slug={slug} eventAt={draft.eventAt}/><PublicRsvp slug={slug}/>
  <p className="text-center font-body text-body-sm text-light-on-surface-variant">Made with <Link href="/" className="text-light-tertiary underline">CreateInvite</Link></p></div></div></main>;
 }
