@@ -30,7 +30,7 @@ export default async function PreviewPage({
         <h1 className="text-center font-display text-display-md-mobile text-balance md:text-display-md">
           {sampleTemplate ? "Template preview" : "Your invitation is ready"}
         </h1>
-        <PreviewActions sampleTemplateId={sampleTemplate?.id} />
+        <PreviewActions sampleTemplate={sampleTemplate} />
       </main>
     </>
   );
