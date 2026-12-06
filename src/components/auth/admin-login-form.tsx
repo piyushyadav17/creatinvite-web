@@ -20,7 +20,7 @@ export default function AdminLoginForm() {
     setError("");
     try {
       const result = await adminSignIn(form);
-      if (result.success) { window.location.assign("/admin/dashboard"); return; }
+      if (result.success) { window.location.assign(result.requiresMfa?"/admin/mfa":"/admin/dashboard"); return; }
       setError(result.error || "Unable to sign in.");
     } catch {
       setError("Unable to sign in. Please try again.");
