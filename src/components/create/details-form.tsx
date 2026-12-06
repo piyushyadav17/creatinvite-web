@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { toIndiaInput, fromIndiaInput, formatEvent } from "@/lib/event-time";
 import DraftLoading from "@/components/draft-loading";
 import InvitationBook from "@/components/invitation/invitation-book";
@@ -23,6 +24,17 @@ const FIELDS: { key: TextField; label: string; hint?: string; multiline?: boolea
 
 export default function DetailsForm({ templateId }: { templateId?: string }) {
   const { draft, update, ready } = useTemplateDraft(templateId);
+
+  const [validationError, setValidationError] = useState("");
+  function validate(e: React.MouseEvent<HTMLAnchorElement>) {
+    const form = e.currentTarget.closest("form");
+    const error = !draft.names.trim() ? "Enter the name or title of your invitation." : draft.eventDetails ? eventDetailsError(draft.event, draft.eventDetails) : null;
+    if (error || (form && !form.checkValidity())) {
+      e.preventDefault();
+      setValidationError(error || "Please complete the required event details.");
+      form?.reportValidity();
+    } else setValidationError("");
+  }
 
   if (!ready) return <DraftLoading />;
 
@@ -47,6 +59,7 @@ export default function DetailsForm({ templateId }: { templateId?: string }) {
                 <textarea
                   id={id}
                   rows={3}
+                  maxLength={10000}
                   value={draft[field.key]}
                   onChange={(e) => update({ [field.key]: e.target.value, ...(field.key==="dateTime"?{eventAt:undefined}:{}) })}
                   className={shared}
@@ -54,6 +67,8 @@ export default function DetailsForm({ templateId }: { templateId?: string }) {
               ) : (
                 <input
                   id={id}
+                  required={field.key === "names"}
+                  maxLength={field.key === "venue" || field.key === "rsvp" ? 2000 : 500}
                   value={draft[field.key]}
                   placeholder={field.hint}
                   onChange={(e) => update({ [field.key]: e.target.value, ...(field.key==="dateTime"?{eventAt:undefined}:{}) })}
@@ -69,17 +84,18 @@ export default function DetailsForm({ templateId }: { templateId?: string }) {
           <p className="font-body text-body-sm">Choose an exact date and time to enable the guest countdown and calendar. The display text above updates automatically. Editing that text clears the exact time to prevent mismatches.</p>
         </div>
         <CardDetails draft={draft} update={update}/>
+        {validationError && <p role="alert" className="rounded-lg border border-light-error p-3 text-light-error">{validationError}</p>}
         <div className="flex flex-col gap-gutter-sm sm:flex-row">
           <Link
             href="/editor"
-            onClick={e=>{if(draft.eventDetails&&eventDetailsError(draft.event,draft.eventDetails)){e.preventDefault();e.currentTarget.closest("form")?.reportValidity();}}}
+            onClick={validate}
             className="inline-flex flex-1 items-center justify-center rounded-full bg-light-primary px-gutter-xl py-3 font-label text-label-lg text-light-on-primary transition-colors hover:bg-light-primary-container"
           >
             Continue to Design
           </Link>
           <Link
             href="/preview"
-            onClick={e=>{if(draft.eventDetails&&eventDetailsError(draft.event,draft.eventDetails)){e.preventDefault();e.currentTarget.closest("form")?.reportValidity();}}}
+            onClick={validate}
             className="inline-flex flex-1 items-center justify-center rounded-full border border-light-outline px-gutter-xl py-3 font-label text-label-lg transition-colors hover:bg-light-surface-container-low"
           >
             Skip to Preview
