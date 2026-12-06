@@ -5,7 +5,8 @@ import AdvancedControls from "@/components/editor/advanced-controls";
 import { AlignCenter, AlignLeft, AlignRight, Undo2, Redo2 } from "lucide-react";
 import DraftLoading from "@/components/draft-loading";
 import InvitationBook from "@/components/invitation/invitation-book";
-import { TEMPLATES } from "@/lib/data";
+import type {Template} from "@/lib/data";
+import {resolveDraftTemplate} from "@/lib/template-design";
 import { useDraftStore, type InvitationDraft } from "@/lib/draft-store";
 import { useTemplateDraft } from "@/lib/use-template-draft";
 import { cn } from "@/lib/utils";
@@ -72,7 +73,7 @@ const PAPERS: { value: InvitationDraft["paper"]; label: string; swatch: string }
   { value: "gold", label: "Gold", swatch: "bg-gold-tint" },
 ];
 
-export default function EditorPanel() {
+export default function EditorPanel({catalog}:{catalog:Template[]}) {
   const { draft, update, ready } = useTemplateDraft();
   const switchTemplate = useDraftStore((s) => s.switchTemplate);
 
@@ -83,7 +84,10 @@ export default function EditorPanel() {
 
   if (!ready) return <DraftLoading />;
 
-  const paperIsFixed = TEMPLATES.find((t) => t.id === draft.templateId)?.theme === "night";
+  const current=resolveDraftTemplate(draft);
+  const options=catalog.filter(t=>t.event===draft.event||t.id===draft.templateId);
+  if(!options.some(t=>t.id===draft.templateId))options.unshift(current);
+  const paperIsFixed = current.theme === "night";
 
   return (
     <div className="mt-section-sm grid min-w-0 gap-section-sm lg:grid-cols-[1fr_1.1fr]">
@@ -93,13 +97,13 @@ export default function EditorPanel() {
           <button type="button" disabled={!canRedo} onClick={redo} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-light-outline px-4 disabled:opacity-40"><Redo2 className="size-4" aria-hidden="true"/> Redo</button>
         </div>
         <Group title="Template" hint="Switching templates keeps the text you have written.">
-          {TEMPLATES.filter((t) => t.event === draft.event || t.id === draft.templateId).map((t) => (
+          {options.map((t) => (
             <Option
               key={t.id}
               value={t.id}
               current={draft.templateId}
               label={t.name}
-              onSelect={switchTemplate}
+              onSelect={id=>switchTemplate(id,t)}
             />
           ))}
         </Group>
