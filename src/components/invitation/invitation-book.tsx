@@ -1,5 +1,5 @@
 import Image from "next/image";
-import {EVENT_FIELDS} from "@/lib/event-fields";
+import {fieldsForEvent} from "@/lib/event-fields";
 import type {InvitationDraft} from "@/lib/draft-store";
 import InvitationCard from "@/components/invitation-card";
 import {resolveDraftTemplate} from "@/lib/template-design";
@@ -8,7 +8,7 @@ export default function InvitationBook({draft,className}:{draft:InvitationDraft;
  const template=resolveDraftTemplate(draft);
  const theme=THEME_STYLES[template.theme];
  const pages:{title:string;body?:string;events?:NonNullable<InvitationDraft["schedule"]>}[]=[];
- if(draft.eventDetails){const body=EVENT_FIELDS[draft.event].map(f=>draft.eventDetails?.[f.key]?.trim()?f.label+": "+draft.eventDetails[f.key]:"").filter(Boolean).join("\n");if(body)pages.push({title:"Celebration details",body});}
+ if(draft.eventDetails){const body=fieldsForEvent(draft.event).map(f=>draft.eventDetails?.[f.key]?.trim()?f.label+": "+draft.eventDetails[f.key]:"").filter(Boolean).join("\n");if(body)pages.push({title:"Celebration details",body});}
  if(draft.cardMode==="multi"){
  const family=[draft.hosts,draft.familyDetails].filter(v=>v?.trim()).join("\n\n");if(family)pages.push({title:"Our hosts & family",body:family});
  if(draft.schedule?.length){if(draft.eventDetails){for(const event of draft.schedule)pages.push({title:event.name,body:[event.dateTime,event.venue].filter(Boolean).join("\n\n")});}else pages.push({title:"Celebration schedule",events:draft.schedule});}
