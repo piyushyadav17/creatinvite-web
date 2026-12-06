@@ -10,36 +10,35 @@ const TRUST = [
 
 export default function Hero() {
   return (
-    <section className="mx-auto max-w-7xl px-gutter-md pb-20 pt-12 lg:px-gutter-xl lg:pb-32 lg:pt-24">
-      <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+    <section className="mx-auto max-w-7xl px-gutter-md pb-10 pt-8 lg:px-gutter-xl lg:pb-20 lg:pt-16">
+      <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-16">
         <div className="flex flex-col gap-gutter-xl lg:col-span-5">
           <div className="flex flex-col gap-gutter-md">
             <span className="inline-flex items-center gap-gutter-xs self-start rounded-full border border-champagne-gold bg-gold-tint px-gutter-md py-1.5 font-label text-label-md text-light-tertiary">
               <Sparkles className="h-4 w-4" aria-hidden="true" />
-              Beautiful invitations. Created by you.
+              Free to start · No design skills needed
             </span>
             <h1 className="text-balance font-display text-display-lg-mobile text-light-on-surface lg:text-display-lg">
-              Make Every Invitation a Beautiful Beginning.
+              Create Beautiful Digital Invitations for Every Occasion
             </h1>
             <p className="max-w-prose text-pretty font-body text-body-lg text-light-on-surface-variant">
-              Create stunning invitations for life&apos;s most special moments. Personalize your
-              design, share it instantly, and make every celebration unforgettable.
+              Choose a wedding, birthday or special occasion design. Add your event details in English or Hindi, then download your card or share it on WhatsApp.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-gutter-md">
+          <div className="grid gap-3 sm:flex sm:flex-wrap sm:items-center">
             <Link
               href="/create"
               className="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary px-10 py-4 font-label text-label-lg text-light-on-primary shadow-md transition-colors duration-150 hover:bg-light-primary-container"
             >
-              Create Your Invitation
+              Create Free Invitation
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </Link>
             <Link
               href="/templates"
               className="inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-xl py-4 font-label text-label-lg text-light-on-surface transition-colors duration-150 hover:bg-light-surface-container-low"
             >
-              Explore Templates
+              Browse Designs
             </Link>
           </div>
 
@@ -54,7 +53,7 @@ export default function Hero() {
         </div>
 
         <div className="lg:col-span-7">
-          <div className="relative flex min-h-[540px] items-center justify-center overflow-hidden rounded-xl border-2 border-champagne-gold/60 bg-light-secondary p-gutter-lg shadow-xl lg:p-12">
+          <div className="relative flex min-h-[340px] sm:min-h-[440px] lg:min-h-[540px] items-center justify-center overflow-hidden rounded-xl border-2 border-champagne-gold/60 bg-light-secondary p-4 shadow-xl sm:p-gutter-lg lg:p-12">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-3 z-0 rounded-lg border border-champagne-gold/30"
@@ -75,7 +74,7 @@ export default function Hero() {
                   Engagement
                 </span>
                 <h3 className="font-headline text-headline-sm text-light-on-surface">Kabir &amp; Meera</h3>
-                <p className="font-body text-body-sm text-light-on-surface-variant">22 Nov 2026 • Mumbai</p>
+                <p className="font-body text-body-sm text-light-on-surface-variant">22 February 2027 • Mumbai</p>
               </div>
             </article>
 
@@ -123,7 +122,7 @@ export default function Hero() {
                   width={112}
                   height={112}
                   priority
-                  className="h-28 w-28 rounded-full border-2 border-champagne-gold object-cover shadow-sm"
+                  className="h-20 w-20 sm:h-28 sm:w-28 rounded-full border-2 border-champagne-gold object-cover shadow-sm"
                 />
                 <span className="font-devanagari-serif text-title-lg text-light-tertiary">॥ शुभ विवाह ॥</span>
                 <div className="flex flex-col gap-gutter-xs">
@@ -133,10 +132,10 @@ export default function Hero() {
                   <p className="font-devanagari-sans text-body-md text-light-on-surface-variant">आरव एवं अनन्या</p>
                 </div>
                 <div className="my-gutter-xs w-16 border-t border-champagne-gold" />
-                <p className="font-title text-title-md text-light-on-surface">Saturday, 14 December 2026</p>
+                <p className="font-title text-title-md text-light-on-surface">14 February 2027</p>
                 <p className="font-body text-body-sm text-light-on-surface-variant">Taj Lake Palace, Udaipur</p>
               </div>
-              <div className="flex items-center justify-between px-gutter-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-gutter-xs">
                 <span className="font-label text-label-sm text-light-on-surface-variant">Royal Wedding Card</span>
                 <span className="font-mono text-mono-sm text-light-tertiary">PNG • PDF • Web</span>
               </div>
