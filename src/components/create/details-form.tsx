@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import DeviceDraftControls from "@/components/device-draft-controls";
 import { useState } from "react";
 import { toIndiaInput, fromIndiaInput, formatEvent } from "@/lib/event-time";
 import DraftLoading from "@/components/draft-loading";
@@ -85,6 +86,7 @@ export default function DetailsForm({ templateId,definition }: { templateId?: st
           <p className="font-body text-body-sm">Choose an exact date and time to enable the guest countdown and calendar. The display text above updates automatically. Editing that text clears the exact time to prevent mismatches.</p>
         </div>
         <CardDetails draft={draft} update={update}/>
+        <DeviceDraftControls mode="save"/>
         {validationError && <p role="alert" className="rounded-lg border border-light-error p-3 text-light-error">{validationError}</p>}
         <div className="flex flex-col gap-gutter-sm sm:flex-row">
           <Link
