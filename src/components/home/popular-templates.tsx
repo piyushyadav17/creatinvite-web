@@ -113,7 +113,7 @@ export default function PopularTemplates({templates}:{templates:Template[]}) {
                     >
                       <Heart className={cn("h-4 w-4", isFavorite && "fill-current text-light-error")} aria-hidden="true" />
                     </button>
-                    <InvitationCard draft={{...sampleDraftFromTemplate(t.id),message:"",rsvp:""}} compact className="w-full" />
+                    <InvitationCard draft={{...sampleDraftFromTemplate(t.id,t),message:"",rsvp:""}} compact className="w-full" />
                   </div>
                   <div className="flex flex-col gap-gutter-sm px-gutter-xs pb-gutter-xs">
                     <div>
@@ -131,7 +131,7 @@ export default function PopularTemplates({templates}:{templates:Template[]}) {
                       </Link>
                       <Link
                         href={`/create/details?template=${t.id}`}
-                        onClick={() => startFromTemplate(t.id)}
+                        onClick={() => startFromTemplate(t.id,t)}
                         className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-light-primary px-gutter-md py-2 text-center font-label text-label-md text-light-on-primary transition-colors hover:bg-light-primary-container"
                       >
                         Use Design
