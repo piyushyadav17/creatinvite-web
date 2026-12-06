@@ -38,7 +38,7 @@ export default function TemplateCard({ template }: { template: Template }) {
           aria-label={`${favorite ? "Remove favorite" : "Favorite"} ${template.name}`}
           aria-pressed={favorite}
           onClick={() => toggleFavorite(template.id)}
-          className="absolute right-gutter-md top-gutter-md flex h-9 w-9 items-center justify-center rounded-full bg-light-surface-container-lowest/90 text-light-on-surface shadow-sm transition-colors duration-150 hover:bg-light-surface-container-lowest"
+          className="absolute right-gutter-md top-gutter-md flex h-11 w-11 items-center justify-center rounded-full bg-light-surface-container-lowest/90 text-light-on-surface shadow-sm transition-colors duration-150 hover:bg-light-surface-container-lowest"
         >
           <Heart className={cn("h-4 w-4", favorite && "fill-light-error text-light-error")} aria-hidden="true" />
         </button>
@@ -52,16 +52,16 @@ export default function TemplateCard({ template }: { template: Template }) {
       <div className="flex gap-gutter-sm">
         <Link
           href={`/preview?template=${template.id}`}
-          className="flex-1 rounded-full border border-light-outline px-gutter-md py-2.5 text-center font-label text-label-md text-light-on-surface transition-colors duration-150 hover:bg-light-surface-container-low"
+          className="flex min-h-11 flex-1 items-center justify-center rounded-full border border-light-outline px-gutter-md py-2.5 text-center font-label text-label-md text-light-on-surface transition-colors duration-150 hover:bg-light-surface-container-low"
         >
           Preview
         </Link>
         <Link
           href={`/create/details?template=${template.id}`}
           onClick={() => startFromTemplate(template.id)}
-          className="flex-1 rounded-full bg-light-primary px-gutter-md py-2.5 text-center font-label text-label-md text-light-on-primary transition-colors duration-150 hover:bg-light-primary-container"
+          className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-light-primary px-gutter-md py-2.5 text-center font-label text-label-md text-light-on-primary transition-colors duration-150 hover:bg-light-primary-container"
         >
-          Customize
+          Use design
         </Link>
       </div>
     </article>
