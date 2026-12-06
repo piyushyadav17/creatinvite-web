@@ -35,7 +35,7 @@ export default async function FlowHeader({
             {step}
           </span>
         </div>
-        {actionHref ? <Link href={actionHref} className="font-label text-label-md text-light-on-surface hover:text-light-tertiary">{actionLabel || "Continue"}</Link> : canSave ? <FlowSaveButton initialStatus={status} /> : <Link href={status === "complete" || status === "incomplete" ? "/account" : "/login"} className="font-label text-label-md text-light-on-surface hover:text-light-tertiary">{status === "complete" || status === "incomplete" ? "My account" : status === "error" ? "Account" : "Sign in"}</Link>}
+        {actionHref ? <Link href={actionHref} className="font-label text-label-md text-light-on-surface hover:text-light-tertiary">{actionLabel || "Continue"}</Link> : canSave ? <FlowSaveButton initialStatus={status} enableAutosave={step === "Step 2 of 3" || step === "Step 3 of 3"} /> : <Link href={status === "complete" || status === "incomplete" ? "/account" : "/login"} className="font-label text-label-md text-light-on-surface hover:text-light-tertiary">{status === "complete" || status === "incomplete" ? "My account" : status === "error" ? "Account" : "Sign in"}</Link>}
       </div>
       <p className="pb-2 text-center font-label text-label-sm text-light-on-surface-variant sm:hidden" aria-label="Current step">{step}</p>
     </header>
