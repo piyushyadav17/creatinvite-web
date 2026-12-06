@@ -70,6 +70,8 @@ export default function GoogleAnalytics() {
       // Google tag expects commands to be queued as Arguments objects.
       w.gtag = function (...args: unknown[]) {
         void args;
+        // Google gtag queues Arguments objects (the documented snippet), not rest arrays.
+        // eslint-disable-next-line prefer-rest-params
         w.dataLayer?.push(arguments);
       };
       w.gtag("consent", "default", {
