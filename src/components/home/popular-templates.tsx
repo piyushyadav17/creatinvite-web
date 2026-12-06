@@ -5,6 +5,7 @@ import InvitationCard from "@/components/invitation-card";
 import { sampleDraftFromTemplate } from "@/lib/draft-store";
 import Link from "next/link";
 import { useState } from "react";
+import {useCloudFavorites} from "@/lib/use-cloud-favorites";
 import { Heart } from "lucide-react";
 import { THEME_STYLES, type Template, type EventId } from "@/lib/data";
 import { useDraftStore } from "@/lib/draft-store";
@@ -21,8 +22,7 @@ const FILTERS: { label: string; events: EventId[] | null }[] = [
 
 export default function PopularTemplates({templates}:{templates:Template[]}) {
   const [active, setActive] = useState(0);
-  const favorites = useDraftStore((state) => state.favoriteTemplateIds);
-  const toggleFavorite = useDraftStore((state) => state.toggleFavorite);
+  const {ids:favorites,toggle:toggleFavorite,busy:favoritesBusy}=useCloudFavorites();
   const startFromTemplate = useDraftStore((s) => s.startFromTemplate);
 
   const filter = FILTERS[active];
@@ -107,7 +107,8 @@ export default function PopularTemplates({templates}:{templates:Template[]}) {
                       type="button"
                       aria-label={`${isFavorite ? "Remove favorite" : "Favorite"} ${t.name}`}
                       aria-pressed={isFavorite}
-                      onClick={() => toggleFavorite(t.id)}
+                      disabled={favoritesBusy}
+                      onClick={() => void toggleFavorite(t.id)}
                       className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors hover:bg-blush-tint"
                     >
                       <Heart className={cn("h-4 w-4", isFavorite && "fill-current text-light-error")} aria-hidden="true" />
