@@ -1,0 +1,9 @@
+# Core release closeout
+## Delivered scope
+Device draft recovery (explicit 30-day recovery window, browser-local copy, clear on logout); optional published RSVP; administrator authenticator enrollment with MFA enforced once a verified TOTP factor exists; account support tickets and reversible link moderation; database-defined occasions with generic event fields; platform activity and retained-session summary.
+## Operations
+The production health workflow checks public HTTP routes every six hours. It checks reachability only, not editor interactions, authentication, or export quality. Enable GitHub Actions failure notifications in the repository/account settings; notification delivery has not been verified. Review Supabase usage and Vercel usage dashboards weekly; configure plan-specific quotas/alerts only after owner approval. Backups containing private invitations and account data must be encrypted and stored outside the public repository; verify a restore on an isolated project. No live backup restore or paid backup plan has been performed/activated.
+## Owner and QA gates
+Enroll the administrator authenticator personally and retain a backup factor; no MFA secret is generated on the owner's behalf. Verify credentials rotation, sender/domain email delivery, support contact and legal copy. Check customer UI on real devices, create/save/restore/publish/export, RSVP opt-out, moderation block/unblock, new category/template activation and owner isolation. Session activity is limited to retained provider session records; historical login events not retained by the provider cannot be reconstructed. Original artwork quality and new visual ideas require design review.
+## Next phases
+SEO and Razorpay are separate phases. Keep checkout disabled. Future server-verified Razorpay orders, webhook signatures and idempotent entitlements must be implemented together; do not activate payment collection until test-mode QA passes.
