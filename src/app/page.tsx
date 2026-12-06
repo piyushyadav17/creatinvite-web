@@ -25,7 +25,7 @@ export default async function HomePage() {
           <section id="templates" className="mx-auto max-w-7xl px-gutter-md py-12 text-center">
             <h2 className="font-display text-display-md-mobile">Featured invitation designs</h2>
             <p className="mt-3 font-body text-body-md text-light-on-surface-variant">Designs are temporarily unavailable. Please try again shortly.</p>
-            <a href="/" className="mt-5 inline-flex min-h-12 items-center rounded-full bg-light-primary px-6 font-label text-label-md text-light-on-primary">Try again</a>
+            <form action="/" method="get"><button type="submit" className="mt-5 inline-flex min-h-12 items-center rounded-full bg-light-primary px-6 font-label text-label-md text-light-on-primary">Try again</button></form>
           </section>
         )}
         <Steps />
