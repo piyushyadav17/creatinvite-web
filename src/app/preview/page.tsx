@@ -6,6 +6,7 @@ import {notFound} from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Preview invitation",
+  robots: { index: false, follow: false },
   description: "Preview, download or share your invitation.",
 };
 
