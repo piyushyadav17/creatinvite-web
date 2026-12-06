@@ -61,6 +61,7 @@ export default function SiteHeader() {
         </nav>
 
         <div className="hidden shrink-0 items-center gap-gutter-md lg:flex">
+          <Link href="/resume" className="font-label text-label-md text-light-on-surface-variant">Resume invitation</Link>
           <AccountLink className="px-gutter-sm py-2 font-label text-label-md text-light-on-surface transition-colors duration-150 hover:text-light-tertiary" />
           <Link
             href="/create"
@@ -94,6 +95,7 @@ export default function SiteHeader() {
                 {link.label}
               </Link>
             ))}
+            <Link href="/resume" onClick={()=>setOpen(false)} className="font-label text-label-lg">Resume invitation</Link>
             <div className="flex items-center gap-gutter-md border-t border-light-outline-variant pt-gutter-md">
               <AccountLink onClick={() => setOpen(false)} className="font-label text-label-lg text-light-on-surface" />
               <Link
