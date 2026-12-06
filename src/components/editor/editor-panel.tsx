@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import AdvancedControls from "@/components/editor/advanced-controls";
-import { AlignCenter, AlignLeft, AlignRight } from "lucide-react";
+import { AlignCenter, AlignLeft, AlignRight, Undo2, Redo2 } from "lucide-react";
 import DraftLoading from "@/components/draft-loading";
 import InvitationBook from "@/components/invitation/invitation-book";
 import { TEMPLATES } from "@/lib/data";
@@ -76,6 +76,11 @@ export default function EditorPanel() {
   const { draft, update, ready } = useTemplateDraft();
   const switchTemplate = useDraftStore((s) => s.switchTemplate);
 
+  const undo = useDraftStore(s => s.undo);
+  const redo = useDraftStore(s => s.redo);
+  const canUndo = useDraftStore(s => s.undoStack.length > 0);
+  const canRedo = useDraftStore(s => s.redoStack.length > 0);
+
   if (!ready) return <DraftLoading />;
 
   const paperIsFixed = TEMPLATES.find((t) => t.id === draft.templateId)?.theme === "night";
@@ -83,6 +88,10 @@ export default function EditorPanel() {
   return (
     <div className="mt-section-sm grid min-w-0 gap-section-sm lg:grid-cols-[1fr_1.1fr]">
       <div className="order-2 flex min-w-0 flex-col gap-gutter-xl lg:order-1">
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Design history">
+          <button type="button" disabled={!canUndo} onClick={undo} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-light-outline px-4 disabled:opacity-40"><Undo2 className="size-4" aria-hidden="true"/> Undo</button>
+          <button type="button" disabled={!canRedo} onClick={redo} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-light-outline px-4 disabled:opacity-40"><Redo2 className="size-4" aria-hidden="true"/> Redo</button>
+        </div>
         <Group title="Template" hint="Switching templates keeps the text you have written.">
           {TEMPLATES.filter((t) => t.event === draft.event || t.id === draft.templateId).map((t) => (
             <Option
