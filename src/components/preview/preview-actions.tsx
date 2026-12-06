@@ -1,5 +1,6 @@
 "use client";
 
+import {useConfirmation} from "@/components/confirmation-provider";
 import { useRef, useState } from "react";
 import OtpForm from "@/components/auth/otp-form";
 import PublicLinkActions from "@/components/invitation/public-link-actions";
@@ -73,6 +74,7 @@ function TemplateSample({ template }: { template: Template }) {
 }
 
 function DraftPreview() {
+  const confirm=useConfirmation();
   const { draft, ready } = useTemplateDraft();
   const saveLock=useRef(false);
   const pendingPublish=useRef(false);
@@ -157,7 +159,7 @@ function DraftPreview() {
 
   async function requestSave(publish=false) {
     if (checkingAuth || saving || saveLock.current) return;
-    if(publish&&!window.confirm("Publish this invitation? Anyone with the link can see the details, including RSVP contact text."))return;
+    if(publish&&!await confirm({title:"Publish invitation?",description:"Anyone with the link can view the invitation details, including RSVP contact text.",confirmLabel:"Publish invitation"}))return;
     pendingPublish.current=publish;
     setCheckingAuth(true);
     try { const status=await customerProfileStatus(); if(status==="complete") await save(publish); else if(status==="error") toast.error("Unable to check your account. Please try again."); else {setInitialProfile(status==="incomplete");setAuthOpen(true);} }
@@ -214,7 +216,7 @@ function DraftPreview() {
             <MessageCircle className="h-4 w-4" aria-hidden="true" /> Share text on WhatsApp
           </button>
         </section>
-        <div className="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-3"><h3 className="font-headline text-headline-sm">Public invitation link</h3><p className="font-body text-body-sm">Publish a snapshot so guests can open it without signing in. Changes remain private until you publish again.</p><button type="button" disabled={saving||checkingAuth} onClick={()=>void requestSave(true)} className="rounded-full bg-light-primary px-gutter-lg py-3 font-label text-label-lg text-light-on-primary disabled:opacity-60">{savedDraft?.status==="published"?"Publish latest changes":"Publish invitation"}</button>{savedDraft?.slug&&<><PublicLinkActions slug={savedDraft.slug}/><button type="button" disabled={saving||checkingAuth} className="rounded-full border px-4 py-2" onClick={async()=>{if(!activeDraftId||saveLock.current||!window.confirm("Unpublish this invitation?"))return;saveLock.current=true;setSaving(true);try{const result=await unpublishInvitation(activeDraftId);if(result.success){const item=useDraftStore.getState().cloudSaved;if(item)useDraftStore.getState().setCloudSaved({...item,status:"draft",slug:undefined});toast.success("Invitation unpublished.");}else toast.error(result.error||"Unable to unpublish.");}catch{toast.error("Unable to unpublish.");}finally{saveLock.current=false;setSaving(false);}}}>Unpublish</button></>}</div>
+        <div className="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-3"><h3 className="font-headline text-headline-sm">Public invitation link</h3><p className="font-body text-body-sm">Publish a snapshot so guests can open it without signing in. Changes remain private until you publish again.</p><button type="button" disabled={saving||checkingAuth} onClick={()=>void requestSave(true)} className="rounded-full bg-light-primary px-gutter-lg py-3 font-label text-label-lg text-light-on-primary disabled:opacity-60">{savedDraft?.status==="published"?"Publish latest changes":"Publish invitation"}</button>{savedDraft?.slug&&<><PublicLinkActions slug={savedDraft.slug}/><button type="button" disabled={saving||checkingAuth} className="rounded-full border px-4 py-2" onClick={async()=>{if(!activeDraftId||saveLock.current||!await confirm({title:"Unpublish invitation?",description:"Guests will no longer be able to open the public link. Your saved design will remain available.",confirmLabel:"Unpublish",danger:true}))return;if(saveLock.current)return;saveLock.current=true;setSaving(true);try{const result=await unpublishInvitation(activeDraftId);if(result.success){const item=useDraftStore.getState().cloudSaved;if(item)useDraftStore.getState().setCloudSaved({...item,status:"draft",slug:undefined});toast.success("Invitation unpublished.");}else toast.error(result.error||"Unable to unpublish.");}catch{toast.error("Unable to unpublish.");}finally{saveLock.current=false;setSaving(false);}}}>Unpublish</button></>}</div>
         <div className="flex flex-col gap-gutter-sm rounded-xl border border-light-outline-variant bg-gold-tint p-gutter-lg">
           <p className="font-body text-body-md leading-relaxed">
             Save this invitation to your account and continue editing it on any device.
