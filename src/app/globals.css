@@ -274,3 +274,6 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Keep the help button out of the optional consent dialog. */
+body:has(.createinvite-consent-banner) .createinvite-whatsapp { display: none; }

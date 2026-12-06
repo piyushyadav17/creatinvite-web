@@ -143,15 +143,23 @@ export const PRICING = [
     badge: "Coming Soon",
     cta: "Notify Me",
     featured: false,
-    features: ["All templates", "Advanced customization", "Animated invitations", "Premium designs", "RSVP management — Coming Soon"],
+    features: ["All templates", "Advanced customization", "Animated invitations", "Premium designs", "Future premium enhancements"],
   },
 ];
 
 export const FAQS = [
-  { q: "Can I start designing before signing up?", a: "Yes! You can pick a template and customize it immediately. Sign in only when you want to save a draft or manage invitations." },
-  { q: "How does RSVP work?", a: "Published invitations can collect guest responses. Sign in and open Guests, RSVP & analytics from My Invitations." },
-  { q: "Can I write my invitation in Hindi?", a: "Absolutely. You can enter English, हिन्दी (Devanagari) or bilingual text. Preview the design before downloading or publishing." },
-  { q: "How do I share my invitation?", a: "Download a PNG, JPG or PDF, or send your shareable invitation webpage straight to WhatsApp in one tap." },
+ {q:"Can I create an invitation for free?",a:"Yes. Start designing with available templates and preview your invitation without paying. Paid checkout is not available yet."},
+ {q:"Do I need an account?",a:"You can choose a design and personalize it without signing in. Sign in to save invitations to your account or publish and manage links."},
+ {q:"Can I write in Hindi?",a:"Yes. Enter English, हिन्दी or bilingual text and review the preview before sharing."},
+ {q:"Can guests open an invitation without an app?",a:"Yes. Published invitations open in a web browser without requiring a CreateInvite account."},
+ {q:"How do I download my invitation?",a:"Use Preview to download PNG, JPG or PDF. Downloaded files are static copies."},
+ {q:"How do I share on WhatsApp?",a:"Share your downloaded card or use the WhatsApp action on a published invitation link."},
+ {q:"Can I change details after sharing?",a:"Edit your saved invitation and publish the updated version. Previously downloaded images and PDFs remain unchanged."},
+ {q:"How does RSVP work?",a:"Sign in, manage guests and share individual RSVP links. Responses appear in My Invitations when RSVP collection is enabled."},
+ {q:"How long is an invitation link available?",a:"A published link is available while it remains active and has not expired. You can unpublish it from your account."},
+ {q:"Who can see my invitation?",a:"Drafts in your account are private. Anyone with an active published link can view the published details. Only publish information you are comfortable sharing."},
+ {q:"Can I resume on the same browser?",a:"Use Save on this device to keep a browser copy for up to 30 days, then open Resume invitation. Avoid using this on shared devices."},
+ {q:"How much do premium plans cost?",a:"Final Personal and Premium prices will be announced when paid checkout is ready."},
 ];
 
 export const FEATURES = [

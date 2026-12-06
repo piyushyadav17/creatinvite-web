@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 import PricingPlans from "@/components/pricing/pricing-plans";
-import { FAQS } from "@/lib/data";
+import FaqSection from "@/components/home/faq-section";
+import FeatureComparison from "@/components/pricing/feature-comparison";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -24,24 +25,8 @@ export default function PricingPage() {
           </p>
         </div>
         <PricingPlans />
-        <section aria-labelledby="faq-heading" className="mx-auto mt-section-lg max-w-3xl">
-          <h2 id="faq-heading" className="font-display text-display-md-mobile md:text-display-md">
-            Frequently asked questions
-          </h2>
-          <div className="mt-gutter-lg divide-y divide-light-outline-variant border-y border-light-outline-variant">
-            {FAQS.map((faq) => (
-              <details key={faq.q} className="group py-gutter-md">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-gutter-md font-title text-title-md">
-                  {faq.q}
-                  <span aria-hidden="true" className="text-light-tertiary transition-transform group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-                <p className="mt-gutter-sm font-body text-body-md text-light-on-surface-variant">{faq.a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <FeatureComparison />
+        <FaqSection />
       </main>
       <SiteFooter />
     </>

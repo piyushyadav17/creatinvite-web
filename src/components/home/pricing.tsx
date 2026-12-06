@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FeatureComparison from "@/components/pricing/feature-comparison";
 import { Check, Clock } from "lucide-react";
 import { PRICING } from "@/lib/data";
 import { cn } from "@/lib/utils";
@@ -115,6 +116,7 @@ export default function HomePricing() {
             );
           })}
         </ul>
+        <FeatureComparison />
       </div>
     </section>
   );

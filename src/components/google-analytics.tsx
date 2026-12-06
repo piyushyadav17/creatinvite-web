@@ -129,7 +129,7 @@ export default function GoogleAnalytics() {
     ) : null;
   }
   return (
-    <section aria-label="Optional website analytics" className="fixed inset-x-3 bottom-3 z-40 mx-auto max-w-2xl rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest p-4 text-light-on-surface shadow-xl sm:p-5">
+    <section aria-label="Optional website analytics" className="createinvite-consent-banner fixed inset-x-3 bottom-3 z-40 mx-auto max-w-2xl rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest p-4 text-light-on-surface shadow-xl sm:p-5">
       <p className="font-label text-label-lg">Help us improve CreateInvite</p>
       <p className="mt-1 font-body text-body-sm text-light-on-surface-variant">Allow optional Google Analytics cookies to help us understand how public pages are used. You can change this anytime in our <Link href="/privacy" className="underline">privacy policy</Link>.</p>
       <div className="mt-3 flex flex-wrap justify-end gap-2">

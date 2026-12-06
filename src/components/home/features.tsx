@@ -1,5 +1,3 @@
-import Link from "next/link";
-import Image from "next/image";
 import { Icon } from "@/components/icon";
 import { FEATURES } from "@/lib/data";
 import { cn } from "@/lib/utils";
@@ -65,30 +63,6 @@ export default function Features() {
         </div>
       </section>
 
-      <section className="px-gutter-md py-section-sm lg:px-gutter-xl lg:py-section-lg">
-        <div className="mx-auto mt-20 flex max-w-5xl flex-col items-center gap-gutter-lg rounded-xl bg-light-primary px-gutter-lg pb-section-sm text-center text-light-on-primary lg:mt-32">
-          <Image
-            src="/images/mascot/couple-card.png"
-            alt="Illustrated couple in sage and gold wedding wear holding a blank invitation card"
-            width={766}
-            height={693}
-            sizes="(min-width: 1024px) 360px, 280px"
-            className="pointer-events-none -mt-24 h-auto w-72 drop-shadow-xl lg:-mt-40 lg:w-[22rem]"
-          />
-          <h2 className="text-balance font-display text-display-md-mobile lg:text-display-md">
-            Ready to create your invitation?
-          </h2>
-          <p className="max-w-xl font-body text-body-lg text-light-on-primary-container">
-            Start designing in minutes. No signup needed to begin.
-          </p>
-          <Link
-            href="/create"
-            className="inline-flex rounded-full bg-champagne-gold px-gutter-xl py-3.5 font-label text-label-lg text-light-primary transition-opacity hover:opacity-90"
-          >
-            Create Free Invitation
-          </Link>
-        </div>
-      </section>
     </>
   );
 }

@@ -34,6 +34,7 @@ export default function Hero() {
               Browse Designs
             </Link>
           </div>
+          <Link href="/demo" className="self-start font-label text-label-md text-light-tertiary underline underline-offset-4">See a live invitation demo</Link>
           <Link href="/resume" className="self-start font-label text-label-md text-light-on-surface-variant underline underline-offset-4">Already saved a design? Resume invitation</Link>
           <ul className="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-sm border-t border-light-outline-variant pt-gutter-md text-light-on-surface-variant">
             {TRUST.map(({ icon: Icon, label }) => (

@@ -1,7 +1,9 @@
+"use client";
 import Link from "next/link";
+import type {EventId} from "@/lib/data";
 import { ArrowRight, Cake, Diamond, Flower2, Heart, House, PartyPopper, Baby, Sun } from "lucide-react";
 
-const OCCASIONS = [
+const OCCASIONS: {id:EventId;title:string;hindi:string;icon:typeof Heart;tone:string}[] = [
   { id: "wedding", title: "Wedding", hindi: "विवाह", icon: Heart, tone: "from-[#faede7] to-[#f1dcd7] text-[#84554f]" },
   { id: "birthday", title: "Birthday", hindi: "जन्मदिन", icon: Cake, tone: "from-[#fbf3dc] to-[#f2e4c1] text-[#85652e]" },
   { id: "engagement", title: "Engagement", hindi: "सगाई", icon: Diamond, tone: "from-[#edf1e8] to-[#dce5d6] text-[#526b51]" },
@@ -12,7 +14,7 @@ const OCCASIONS = [
   { id: "anniversary", title: "Anniversary", hindi: "सालगिरह", icon: PartyPopper, tone: "from-[#edf1e8] to-[#dce5d6] text-[#526b51]" },
 ];
 
-export default function EventGrid() {
+export default function EventGrid({available,onSelect}:{available?:EventId[];onSelect?:(event:EventId)=>void}={}) {
   return (
     <section id="categories" className="bg-light-primary py-12 text-light-on-primary lg:py-20">
       <div className="mx-auto max-w-7xl px-gutter-md lg:px-gutter-xl">
@@ -21,9 +23,9 @@ export default function EventGrid() {
           <p className="mt-3 font-body text-body-md text-light-on-primary-container">Choose your occasion to find the right invitation design.</p>
         </div>
         <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:gap-5">
-          {OCCASIONS.map(({ id, title, hindi, icon: Icon, tone }) => (
+          {OCCASIONS.filter(t=>!available||available.includes(t.id)).map(({ id, title, hindi, icon: Icon, tone }) => (
             <li key={id} className="min-w-0">
-              <Link href={`/templates?event=${id}`} className="group relative isolate flex h-full min-h-[190px] flex-col items-center justify-center overflow-hidden rounded-[24px] border border-[#d5c4a2] bg-gradient-to-br from-[#fffdf8] via-[#faf7f0] to-[#f2ebdd] px-3 py-6 text-center text-light-on-surface shadow-[0_4px_16px_rgba(0,0,0,0.10)] transition-[transform,box-shadow,border-color] duration-300 hover:border-champagne-gold hover:shadow-[0_12px_28px_rgba(0,0,0,0.18)] motion-safe:hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne-gold motion-reduce:transition-none sm:min-h-[204px] sm:px-5 sm:py-7">
+              <Link href={`/templates?event=${id}`} onClick={e=>{if(onSelect&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){e.preventDefault();onSelect(id)}}} className="group relative isolate flex h-full min-h-[190px] flex-col items-center justify-center overflow-hidden rounded-[24px] border border-[#d5c4a2] bg-gradient-to-br from-[#fffdf8] via-[#faf7f0] to-[#f2ebdd] px-3 py-6 text-center text-light-on-surface shadow-[0_4px_16px_rgba(0,0,0,0.10)] transition-[transform,box-shadow,border-color] duration-300 hover:border-champagne-gold hover:shadow-[0_12px_28px_rgba(0,0,0,0.18)] motion-safe:hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne-gold motion-reduce:transition-none sm:min-h-[204px] sm:px-5 sm:py-7">
                 <span aria-hidden="true" className="pointer-events-none absolute inset-[5px] -z-10 rounded-[19px] border border-[#b89a60]/25"/>
                 <span aria-hidden="true" className="pointer-events-none absolute -right-9 -top-9 -z-10 size-28 rounded-full border border-[#b89a60]/15"/>
                 <span aria-hidden="true" className="pointer-events-none absolute -bottom-12 -left-12 -z-10 size-32 rounded-full border border-[#b89a60]/15"/>
