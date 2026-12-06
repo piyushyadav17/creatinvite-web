@@ -38,6 +38,7 @@ export default async function AccountPage() {
         </aside>
         <div className="flex min-w-0 flex-col gap-gutter-md">
           <AccountProfileForm initial={initial} email={user.email||""} verified={Boolean(user.email_confirmed_at)}/>
+          <section className="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md"><h2 className="font-headline text-headline-md">Saved designs</h2><p className="mt-2 font-body text-body-sm">Your account favorites are available across devices.</p><Link href="/templates?favorites=1" className="mt-3 inline-flex min-h-11 items-center underline">Browse saved designs</Link></section>
           <section className="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md sm:p-gutter-lg"><div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="flex items-center gap-2 font-headline text-headline-md"><FileText className="size-5"/> My invitations</h2><p className="mt-2 font-body text-body-sm text-light-on-surface-variant">Access your saved invitations from any device.</p></div><Link href="/dashboard" className="inline-flex items-center gap-2 rounded-full bg-light-primary px-gutter-lg py-3 font-label text-label-md text-light-on-primary">View invitations <ArrowRight className="size-4"/></Link></div></section>
         </div>
       </div>
