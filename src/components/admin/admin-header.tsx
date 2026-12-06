@@ -24,6 +24,7 @@ export default function AdminHeader({ backHref, backLabel = "Back to users" }: A
           </Link>
           <Link href="/admin/templates" className="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">Templates</Link>
           <Link href="/account" className="hidden font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface sm:inline">My account</Link>
+          <Link href="/admin/support" className="font-label text-label-md text-light-on-surface-variant">Support</Link>
           <Link href="/admin/mfa" className="font-label text-label-md text-light-on-surface-variant">Security</Link>
           <LogoutButton redirectTo="/admin" />
         </nav>
