@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 import TemplateGallery from "@/components/templates/template-gallery";
-import { TEMPLATE_EVENT_FILTERS } from "@/lib/data";
+import { isEventId } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Invitation Templates",
@@ -19,7 +19,7 @@ export default async function TemplatesPage({
 }) {
   const { event, favorites } = await searchParams;
   const templates = await getActiveCatalog().catch(() => null);
-  const initialEvent = TEMPLATE_EVENT_FILTERS.find((filter) => filter.id === event)?.id ?? "all";
+  const initialEvent = typeof event==="string"&&isEventId(event)?event:"all";
 
   return (
     <>
