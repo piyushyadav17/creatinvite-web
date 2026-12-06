@@ -1,4 +1,5 @@
 "use client";
+import {useConfirmation} from "@/components/confirmation-provider";
 import {useRef,useState,useEffect} from "react";
 import {toast} from "sonner";
 import OtpForm from "@/components/auth/otp-form";
@@ -14,6 +15,7 @@ function stableValue(value:unknown):unknown {
 function sameDraft(a:unknown,b:unknown){return JSON.stringify(stableValue(a))===JSON.stringify(stableValue(b));}
 type Status=Awaited<ReturnType<typeof customerProfileStatus>>;
 export default function FlowSaveButton({initialStatus,enableAutosave=false}:{initialStatus:Status;enableAutosave?:boolean}){
+ const confirm=useConfirmation();
  const [status,setStatus]=useState(initialStatus),[busy,setBusy]=useState(false),[open,setOpen]=useState(false),[profile,setProfile]=useState(false);
  const [autoEnabled,setAutoEnabled]=useState(true),[autoMessage,setAutoMessage]=useState("");
  const lock=useRef(false);const router=useRouter();
@@ -53,7 +55,8 @@ export default function FlowSaveButton({initialStatus,enableAutosave=false}:{ini
  }
  async function run(verified=false){
   if(lock.current||!hydrated)return;
-  if(autoMessage&&!verified&&!window.confirm("Autosave was paused. Save your current version over the saved invitation?"))return;
+  if(autoMessage&&!verified&&!await confirm({title:"Replace saved version?",description:"Autosave is paused. Saving your current design may overwrite changes saved on another device.",confirmLabel:"Save current version",danger:true}))return;
+  if(lock.current)return;
   lock.current=true;setBusy(true);
   try{
    const current=await customerProfileStatus();setStatus(current);
