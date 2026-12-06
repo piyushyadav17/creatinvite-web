@@ -1,0 +1,116 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {pathToFileURL} from "node:url";
+import {templates} from "./customer-catalog-fixture.mjs";
+const {chromium}=await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href);
+const origin="http://127.0.0.1:3000";
+const browser=await chromium.launch({headless:true});
+const page=await browser.newPage({viewport:{width:390,height:844},acceptDownloads:true,reducedMotion:"reduce"});
+page.setDefaultTimeout(20000);
+let nativeDialogs=0;
+page.on("dialog",async dialog=>{nativeDialogs++;await dialog.dismiss();});
+async function open(path){
+ const response=await page.goto(origin+path,{waitUntil:"domcontentloaded"});
+ assert.equal(response?.status(),200,path+" HTTP status");
+ await page.locator("main").waitFor({state:"visible"});
+}
+async function noOverflow(label){
+ await page.evaluate(()=>document.fonts.ready);
+ const size=await page.evaluate(()=>({content:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
+ assert(size.content<=size.viewport+2,label+" overflows: "+JSON.stringify(size));
+}
+try{
+ for(const width of [320,375,390,768,1024,1440]){
+  await page.setViewportSize({width,height:900});
+  for(const path of ["/","/templates","/pricing","/demo","/login"]){
+   await open(path);await noOverflow(path+" @"+width);
+  }
+  console.log("Responsive overflow smoke passed:",width);
+ }
+ await page.setViewportSize({width:1440,height:900});await open("/");
+ await page.getByRole("button",{name:"Invitations",exact:true}).click();
+ await page.locator("#desktop-invitations-menu").waitFor({state:"visible"});
+ await page.keyboard.press("Escape");
+ await page.locator("#desktop-invitations-menu").waitFor({state:"hidden"});
+ await page.setViewportSize({width:390,height:844});await open("/");
+ await page.getByRole("button",{name:"Open menu"}).click();
+ await page.getByRole("button",{name:"Invitations",exact:true}).click();
+ await page.locator("#mobile-invitations-menu").waitFor({state:"visible"});
+ await page.keyboard.press("Escape");
+ await page.locator("#mobile-invitations-menu").waitFor({state:"hidden"});
+ await page.keyboard.press("Escape");
+ await page.locator("#mobile-site-menu").waitFor({state:"hidden"});
+ await page.locator('#categories a[href="/templates?event=wedding"]').click();
+ await page.locator("#templates button").filter({hasText:/^Wedding$/}).waitFor({state:"visible"});
+ assert.equal(await page.locator("#templates button").filter({hasText:/^Wedding$/}).getAttribute("aria-pressed"),"true");
+ await page.locator("#faq summary").first().click();
+ assert(await page.locator("#faq details").first().evaluate(e=>e.open));
+ console.log("Navigation, occasion filter and FAQ passed");
+ await open("/templates?event=wedding");
+ const search=page.getByRole("searchbox",{name:"Search invitation templates"});
+ await search.fill("royal");
+ await page.getByRole("link",{name:"Preview",exact:true}).first().click();
+ await page.waitForURL("**/preview?**");
+ await page.getByRole("link",{name:"Back to templates"}).click();
+ await page.waitForURL("**/templates?restore=1");
+ await page.waitForFunction(()=>document.querySelector('input[type=search]')?.value==="royal");
+ assert.equal(await search.inputValue(),"royal");
+ await page.getByRole("link",{name:"Use design",exact:true}).first().click();
+ await page.waitForURL("**/create/details?**");
+ await page.getByRole("button",{name:"Add event-specific details"}).click();
+ await page.getByRole("button",{name:"Use basic form"}).click();
+ await page.getByRole("dialog",{name:"Remove guided details?"}).waitFor({state:"visible"});
+ await page.getByRole("button",{name:"Remove details",exact:true}).click();
+ await page.getByRole("dialog",{name:"Remove guided details?"}).waitFor({state:"hidden"});
+ await page.getByLabel("Names or title",{exact:true}).fill("Aarav Sharma & Ananya वर्मा — विवाह समारोह");
+ await page.getByLabel("Venue",{exact:true}).fill("Sample garden venue, Jaipur — a long illustrative address for checking text wrapping on a small phone");
+ await page.getByRole("link",{name:"Continue to Design"}).click();
+ await page.waitForURL("**/editor");
+ await page.getByRole("button",{name:"Sans",exact:true}).click();
+ await page.getByRole("button",{name:"Undo",exact:true}).click();
+ await page.getByRole("button",{name:"Redo",exact:true}).click();
+ await noOverflow("Editor @390");
+ await page.getByRole("button",{name:"Save on this device",exact:true}).click();
+ await page.getByText("Saved on this device. Open Resume invitation from the homepage later.",{exact:true}).waitFor();
+ await page.getByRole("link",{name:"Preview Invitation"}).click();
+ await page.waitForURL("**/preview");
+ await noOverflow("Preview @390");
+ console.log("Gallery restore, design editing, custom modal and local save passed");
+ await open("/resume");
+ await page.getByRole("button",{name:"Restore saved copy"}).click();
+ await page.getByRole("dialog",{name:"Restore saved invitation?"}).waitFor({state:"visible"});
+ await page.getByRole("button",{name:"Restore invitation",exact:true}).click();
+ await page.getByText("Invitation restored.",{exact:true}).waitFor();
+ await page.getByRole("button",{name:"Clear device copy",exact:true}).click();
+ await page.getByRole("dialog",{name:"Clear saved invitation?"}).waitFor({state:"visible"});
+ await page.getByRole("button",{name:"Cancel",exact:true}).click();
+ await page.getByRole("dialog").waitFor({state:"hidden"});
+ await open("/demo");
+ await page.getByRole("button",{name:"Attending",exact:true}).click();
+ await page.getByText("Sample response selected: Attending. Nothing was submitted.").waitFor();
+ console.log("Draft recovery and demo RSVP passed");
+ for(const t of templates){
+  await open("/preview?template="+encodeURIComponent(t.id));
+  await page.getByRole("heading",{name:"Template preview",exact:true}).waitFor();
+  await page.getByRole("link",{name:"Customize this template"}).waitFor();
+  await page.locator("main img").first().scrollIntoViewIfNeeded();
+  await page.locator("main img").first().evaluate(img=>img.decode());
+  await noOverflow(t.id+" @390");
+ }
+ assert.equal(nativeDialogs,0,"Native browser dialogs must not open in tested flows");
+ console.log("All",templates.length,"built-in template preview routes, artwork and mobile overflow checks passed");
+ // Export test uses a fictional saved device draft only. No account or live DB writes.
+ await open("/resume");await page.getByRole("button",{name:"Restore saved copy"}).click();await page.getByRole("button",{name:"Restore invitation",exact:true}).click();
+ await page.getByRole("link",{name:"Continue editing"}).click();
+ await page.getByRole("link",{name:"Preview Invitation"}).click();
+ for(const format of ["PNG","PDF"]){
+  const pending=page.waitForEvent("download",{timeout:90000});
+  await page.getByRole("button",{name:"Download invitation as "+format}).click();
+  const file=await pending;const bytes=await readFile(await file.path());
+  assert(bytes.length>1000,format+" export appears empty");
+  if(format==="PNG")assert.equal(bytes.subarray(1,4).toString(),"PNG");
+  else assert.equal(bytes.subarray(0,4).toString(),"%PDF");
+  console.log(format,"export file generated and header verified");
+ }
+ console.log("Customer browser fixture smoke passed");
+}finally{await browser.close();}
