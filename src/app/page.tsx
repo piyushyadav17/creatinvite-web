@@ -37,4 +37,5 @@ export default async function HomePage() {
   );
 }
 
+export const metadata = { alternates: { canonical: "/" } };
 export const dynamic="force-dynamic";
