@@ -20,7 +20,7 @@ export function useCloudFavorites(){
   refresh();
   window.addEventListener("focus",refresh);
   window.addEventListener("createinvite-auth-changed",refresh);
-  return ()=>{mounted=false;version.current++;window.removeEventListener("focus",refresh);window.removeEventListener("createinvite-auth-changed",refresh);};
+  return ()=>{mounted=false;window.removeEventListener("focus",refresh);window.removeEventListener("createinvite-auth-changed",refresh);};
  },[]);
  const ids=cloud?.mode==="account"?cloud.ids:local;
  async function toggle(id:string){

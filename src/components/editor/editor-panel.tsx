@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import FunctionSchedule from "@/components/create/function-schedule";
 import DeviceDraftControls from "@/components/device-draft-controls";
 import AdvancedControls from "@/components/editor/advanced-controls";
 import { AlignCenter, AlignLeft, AlignRight, Undo2, Redo2 } from "lucide-react";
@@ -142,6 +143,7 @@ export default function EditorPanel({catalog}:{catalog:Template[]}) {
           ))}
         </Group>
         </div><details className="rounded-xl border border-light-outline-variant p-3"><summary className="min-h-11 cursor-pointer font-label text-label-lg">More design options & photos</summary><AdvancedControls draft={draft} update={update}/></details>
+        <FunctionSchedule draft={draft} update={update}/>
         <DeviceDraftControls mode="save"/>
         <div className="fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-light-outline-variant bg-light-surface px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-lg lg:static lg:border-0 lg:p-0 lg:shadow-none">
           <Link

@@ -23,7 +23,8 @@ export type InvitationDraft = {
   dressCode?: string;
   specialNote?: string;
   contactName?: string;
-  schedule?: {name:string;dateTime:string;venue:string}[];
+  scheduleLayout?: "combined" | "individual";
+  schedule?: {name:string;dateTime:string;venue:string;eventAt?:string;note?:string}[];
   venue: string;
   rsvp: string;
   rsvpEnabled?: boolean;

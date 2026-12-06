@@ -2,7 +2,7 @@
 import {useConfirmation} from "@/components/confirmation-provider";
 import Link from "next/link";
 import PublicLinkActions from "@/components/invitation/public-link-actions";
-import {useState,useEffect,useRef} from "react";
+import {useState,useEffect,useRef,useCallback} from "react";
 import {Sparkles} from "lucide-react";
 import {toast} from "sonner";
 import {useDraftStore,type SavedInvitation} from "@/lib/draft-store";
@@ -25,7 +25,7 @@ export default function DraftList(){
  const [error,setError]=useState("");
  const legacy=useDraftStore(s=>s.savedDrafts);
  const hydrated=useDraftStore(s=>s.hydrated);
- async function load(p=0,criteria=applied){
+ const load=useCallback(async(p:number,criteria:{query:string;filter:"all"|"draft"|"published"})=>{
   setState("loading");
   try{
    const status=await customerProfileStatus();
@@ -34,8 +34,8 @@ export default function DraftList(){
    if(!result.items){setError(result.error||"Unable to load invitations.");setState("error");return;}
    setItems(result.items);setApplied(criteria);setPage(p);setMore(Boolean(result.more));setState("ready");
   }catch{setState("error");}
- }
- useEffect(()=>{const timer=window.setTimeout(()=>void load(0,{query:"",filter:"all"}),0);return ()=>window.clearTimeout(timer);},[]);
+ },[]);
+ useEffect(()=>{const timer=window.setTimeout(()=>void load(0,{query:"",filter:"all"}),0);return ()=>window.clearTimeout(timer);},[load]);
  async function mutate(kind:"duplicate"|"remove"|"import"|"publish"|"unpublish",item:SavedInvitation){
   if(lock.current)return;
   if(kind==="remove"&&!await confirm({title:"Delete invitation?",description:"This permanently deletes the saved invitation. This action cannot be undone.",confirmLabel:"Delete invitation",danger:true}))return;
@@ -50,13 +50,13 @@ export default function DraftList(){
    if(kind==="remove"&&useDraftStore.getState().cloudSaved?.id===item.id)useDraftStore.setState({cloudSaved:null});
    if(kind==="unpublish"&&useDraftStore.getState().cloudSaved?.id===item.id)useDraftStore.setState({cloudSaved:null});
    toast.success(kind==="publish"?"Invitation published.":kind==="unpublish"?"Invitation unpublished.":kind==="remove"?"Invitation deleted.":kind==="duplicate"?"Invitation duplicated.":"Invitation saved to your account.");
-   await load(0);
+   await load(0,applied);
   }catch{toast.error("Unable to complete action. Try again.");}
   finally{lock.current=false;setBusy(false);}
  }
  if(state==="loading"||!hydrated)return <DraftLoading/>;
- if(state==="guest"||state==="incomplete")return <section className="mt-section-sm mx-auto max-w-md rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg"><h2 className="mb-4 font-headline text-headline-md">Sign in to view your invitations</h2><OtpForm initialProfile={state==="incomplete"} onVerified={()=>void load()}/></section>;
- if(state==="error")return <section className="mt-section-sm rounded-xl border p-gutter-lg"><p role="alert">{error||"Unable to load invitations."}</p><button className="mt-3 underline" onClick={()=>void load(page)}>Try again</button></section>;
+ if(state==="guest"||state==="incomplete")return <section className="mt-section-sm mx-auto max-w-md rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg"><h2 className="mb-4 font-headline text-headline-md">Sign in to view your invitations</h2><OtpForm initialProfile={state==="incomplete"} onVerified={()=>void load(0,applied)}/></section>;
+ if(state==="error")return <section className="mt-section-sm rounded-xl border p-gutter-lg"><p role="alert">{error||"Unable to load invitations."}</p><button className="mt-3 underline" onClick={()=>void load(page,applied)}>Try again</button></section>;
  const visible=items;
  const btn="min-h-11 rounded-full border border-light-outline px-gutter-md py-2.5 font-label text-label-md disabled:opacity-60";
  return <>
@@ -64,6 +64,6 @@ export default function DraftList(){
  <form onSubmit={e=>{e.preventDefault();void load(0,{query,filter});}} className="mt-6 flex flex-col gap-3 sm:flex-row"><input type="search" aria-label="Search invitation titles" placeholder="Search invitation titles" maxLength={120} value={query} onChange={e=>setQuery(e.target.value)} className="min-h-12 flex-1 rounded-lg border border-light-outline-variant px-4"/><select aria-label="Filter invitation status" value={filter} onChange={e=>setFilter(e.target.value as typeof filter)} className="min-h-12 rounded-lg border border-light-outline-variant px-4"><option value="all">All statuses</option><option value="draft">Drafts</option><option value="published">Published</option></select><button type="submit" disabled={busy} className={btn}>Search</button><button type="button" disabled={busy} className={btn} onClick={()=>{setQuery("");setFilter("all");void load(0,{query:"",filter:"all"});}}>Clear</button></form>
  
  {items.length===0&&(applied.query||applied.filter!=="all")?<p role="status" className="mt-6 rounded-xl border p-6 text-center">No invitations match your search.</p>:items.length===0?<section className="mt-section-sm flex flex-col items-center gap-gutter-md rounded-2xl border border-dashed border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-section-sm text-center"><div className="flex size-16 items-center justify-center rounded-full bg-gold-tint text-light-tertiary"><Sparkles className="size-7"/></div><h2 className="font-headline text-headline-md">Your invitation list is ready</h2><p className="font-body text-body-md">Start with a template and save it to your account.</p><Link href="/create" className="rounded-full bg-light-primary px-gutter-xl py-3 text-light-on-primary">Create an invitation</Link></section>:<div className="mt-section-sm grid gap-gutter-lg sm:grid-cols-2 lg:grid-cols-3">{visible.map(item=><article key={item.id} className="flex flex-col gap-gutter-md rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md shadow-paper"><InvitationCard draft={item.draft} compact className="mx-auto w-full max-w-xs"/><div><h2 className="font-headline text-headline-sm">{item.draft.names||"Untitled invitation"}</h2><p className="font-label text-label-sm">{item.status==="published"?"Published":"Draft"}</p><p className="font-body text-body-sm text-light-on-surface-variant">Updated {new Date(item.updatedAt).toLocaleString()}</p></div><div className="flex flex-wrap gap-2"><Link href="/editor" onClick={()=>useDraftStore.getState().openCloudDraft(item)} className="rounded-full bg-light-primary px-gutter-md py-2.5 font-label text-label-md text-light-on-primary">Continue editing</Link><button className={btn} disabled={busy} onClick={()=>void mutate("duplicate",item)}>Duplicate</button>{item.status==="published"?<><button className={btn} disabled={busy} onClick={()=>void mutate("unpublish",item)}>Unpublish</button><button className={btn} disabled={busy} onClick={()=>void mutate("publish",item)}>Publish latest</button></>:<><button className={btn} disabled={busy} onClick={()=>void mutate("publish",item)}>Publish</button><button className={btn} disabled={busy} onClick={()=>void mutate("remove",item)}>Remove</button></>}</div><Link href={"/dashboard/guests/"+item.id} className={btn}>Guests, RSVP & analytics</Link>{item.slug&&<PublicLinkActions slug={item.slug}/>}</article>)}</div>}
- <div className="mt-gutter-lg flex items-center justify-between"><button disabled={busy||page===0} className={btn} onClick={()=>void load(page-1)}>Previous</button><span>Page {page+1}</span><button disabled={busy||!more} className={btn} onClick={()=>void load(page+1)}>Next</button></div>
+ <div className="mt-gutter-lg flex items-center justify-between"><button disabled={busy||page===0} className={btn} onClick={()=>void load(page-1,applied)}>Previous</button><span>Page {page+1}</span><button disabled={busy||!more} className={btn} onClick={()=>void load(page+1,applied)}>Next</button></div>
  </>;
 }
