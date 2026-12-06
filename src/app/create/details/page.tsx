@@ -6,6 +6,7 @@ import DetailsForm from "@/components/create/details-form";
 
 export const metadata: Metadata = {
   title: "Invitation details",
+  robots: { index: false, follow: false },
   description: "Add names, date, venue and message in English or Hindi.",
 };
 
