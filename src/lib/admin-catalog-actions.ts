@@ -1,6 +1,7 @@
 "use server";
 import {createSupabaseServerClient} from "@/lib/supabase/server";
 import {templateUpdateSchema,categoryUpdateSchema} from "@/lib/catalog-meta";
+import {customTemplateInputSchema} from "@/lib/template-design";
 import {revalidatePath} from "next/cache";
 async function admin(){
  const client=await createSupabaseServerClient();if(!client)return null;
@@ -23,4 +24,27 @@ export async function updateCategory(input:unknown):Promise<{success?:boolean;er
  if(result.error||!result.data)return {error:"Unable to update category."};
  revalidatePath("/admin/templates");revalidatePath("/templates");revalidatePath("/");return {success:true};
  }catch{return {error:"Unable to update category."};}
+}
+
+export async function createTemplate(input:unknown):Promise<{id?:string;error?:string}>{
+ const parsed=customTemplateInputSchema.safeParse(input);if(!parsed.success)return {error:"Check the template design and sample details."};
+ try{
+ const client=await admin();if(!client)return {error:"Admin access required."};
+ const v=parsed.data,id="custom-"+crypto.randomUUID();
+ const result=await client.from("templates").insert({id,eventId:v.event,name:v.name,theme:v.theme,imageUrl:v.image,styles:v.styles,tier:v.tier,priceMinor:v.priceMinor,salePriceMinor:null,currency:"INR",isActive:false,isFeatured:false,sortOrder:0,popularity:0,sampleContent:{heading:v.heading,names:v.names,details:v.details,layout:v.layout,variant:v.variant,defaultPaper:v.defaultPaper}}).select("id").single();
+ if(result.error||!result.data)return {error:"Unable to create template."};
+ revalidatePath("/admin/templates");return {id:result.data.id};
+ }catch{return {error:"Unable to create template."};}
+}
+export async function uploadTemplateArtwork(form:FormData):Promise<{path?:string;error?:string}>{
+ const file=form.get("artwork");
+ if(!(file instanceof File)||file.type!=="image/webp"||file.size<12||file.size>512000)return {error:"Choose a valid compressed WebP image."};
+ try{
+ const client=await admin();if(!client)return {error:"Admin access required."};
+ const bytes=new Uint8Array(await file.arrayBuffer());
+ if(String.fromCharCode(...bytes.slice(0,4))!=="RIFF"||String.fromCharCode(...bytes.slice(8,12))!=="WEBP")return {error:"Invalid image."};
+ const name=crypto.randomUUID()+".webp";
+ const result=await client.storage.from("template-artwork").upload(name,file,{contentType:"image/webp",upsert:false,cacheControl:"31536000"});
+ return result.error?{error:"Unable to upload artwork."}:{path:"/api/template-artwork/"+name};
+ }catch{return {error:"Unable to upload artwork."};}
 }
