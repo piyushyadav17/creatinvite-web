@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import {useCloudFavorites} from "@/lib/use-cloud-favorites";
 import { Search, SlidersHorizontal } from "lucide-react";
 import TemplateCard from "@/components/template-card";
 import { STYLES, TEMPLATE_EVENT_FILTERS, type EventId, type Template } from "@/lib/data";
@@ -28,7 +29,9 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
   );
 }
 
-export default function TemplateGallery({ initialEvent, templates }: { initialEvent: EventId | "all"; templates:Template[] }) {
+export default function TemplateGallery({ initialEvent, templates, initialFavorites=false }: { initialEvent: EventId | "all"; templates:Template[];initialFavorites?:boolean }) {
+  const favorites=useCloudFavorites();
+  const [favoritesOnly,setFavoritesOnly]=useState(initialFavorites);
   const [showStyles, setShowStyles] = useState(false);
   const [limit, setLimit] = useState(12);
   const [query, setQuery] = useState("");
@@ -40,6 +43,7 @@ export default function TemplateGallery({ initialEvent, templates }: { initialEv
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = templates.filter((t) => {
+      if(favoritesOnly&&!favorites.ids.includes(t.id))return false;
       if (event !== "all" && t.event !== event) return false;
       if (tier !== "All" && t.tier !== tier) return false;
       if (style !== "All Styles" && !t.styles.includes(style)) return false;
@@ -49,12 +53,14 @@ export default function TemplateGallery({ initialEvent, templates }: { initialEv
     return list.sort((a, b) =>
       sort === "newest" ? (b.sortOrder||0)-(a.sortOrder||0) || Number(Boolean(b.layout)) - Number(Boolean(a.layout)) || b.popularity - a.popularity : b.popularity - a.popularity,
     );
-  }, [query, tier, sort, event, style,templates]);
+  }, [query, tier, sort, event, style,templates,favoritesOnly,favorites.ids]);
 
-  const clearFilters = () => { setQuery(""); setTier("All"); setEvent("all"); setStyle("All Styles"); setSort("newest"); setLimit(12); };
+  const clearFilters = () => { setQuery(""); setTier("All"); setEvent("all"); setStyle("All Styles"); setSort("newest"); setFavoritesOnly(false); setLimit(12); };
 
   return (
     <div className="mt-section-sm flex flex-col gap-gutter-lg">
+      <div className="flex flex-wrap items-center gap-3"><Chip active={favoritesOnly} onClick={()=>{setFavoritesOnly(v=>!v);setLimit(12);}}>Saved designs</Chip>{favorites.canImport&&<button disabled={favorites.busy} type="button" className="min-h-11 underline" onClick={()=>void favorites.importLocal()}>Import browser favorites</button>}{favorites.mode==="error"&&<span role="status" className="text-sm">Account favorites unavailable; refresh to retry.</span>}{favoritesOnly&&favorites.busy&&<span role="status" className="text-sm">Loading saved designs…</span>}</div>
+      <p className="font-body text-body-sm text-light-on-surface-variant">Premium prices are for reference; paid checkout is not available yet.</p>
       <div className="flex flex-col gap-gutter-md md:flex-row md:items-center">
         <div className="relative flex-1">
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-light-on-surface-variant" aria-hidden="true" />
@@ -109,7 +115,7 @@ export default function TemplateGallery({ initialEvent, templates }: { initialEv
       {results.length > 0 ? (
         <div className="grid gap-gutter-lg sm:grid-cols-2 lg:grid-cols-3">
           {results.slice(0,limit).map((template) => (
-            <TemplateCard key={template.id} template={template} />
+            <TemplateCard key={template.id} template={template} favorite={favorites.ids.includes(template.id)} favoriteBusy={favorites.busy} onFavorite={id=>void favorites.toggle(id)} />
           ))}
         </div>
       ) : (
