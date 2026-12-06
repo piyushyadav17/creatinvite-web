@@ -4,6 +4,7 @@ import EditorPanel from "@/components/editor/editor-panel";
 
 export const metadata: Metadata = {
   title: "Design editor",
+  robots: { index: false, follow: false },
   description: "Adjust typography, alignment and paper color for your invitation.",
 };
 
