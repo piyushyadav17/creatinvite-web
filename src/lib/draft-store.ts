@@ -1,10 +1,12 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { TEMPLATES, type EventId } from "@/lib/data";
+import {designFromTemplate,isCustomTemplate,type TemplateDesign} from "@/lib/template-design";
+import { TEMPLATES, type EventId, type Template } from "@/lib/data";
 
 export type InvitationDraft = {
   event: EventId;
   templateId: string;
+  templateDesign?: TemplateDesign;
   heading: string;
   names: string;
   message: string;
@@ -57,8 +59,8 @@ type DraftState = {
   undo: () => void;
   redo: () => void;
   update: (patch: Partial<InvitationDraft>) => void;
-  startFromTemplate: (templateId: string) => void;
-  switchTemplate: (templateId: string) => void;
+  startFromTemplate: (templateId: string, template?: Template) => void;
+  switchTemplate: (templateId: string, template?: Template) => void;
   cloudSaved: SavedInvitation | null;
   setCloudSaved: (item: SavedInvitation) => void;
   openCloudDraft: (item: SavedInvitation) => void;
@@ -86,8 +88,8 @@ export function isTemplateId(templateId: string | null | undefined): templateId 
   return Boolean(templateId) && TEMPLATES.some((t) => t.id === templateId);
 }
 
-export function draftFromTemplate(templateId: string): Partial<InvitationDraft> {
-  const template = TEMPLATES.find((t) => t.id === templateId);
+export function draftFromTemplate(templateId: string, definition?:Template): Partial<InvitationDraft> {
+  const template = definition?.id===templateId?definition:TEMPLATES.find((t) => t.id === templateId);
   if (!template) return {};
   const details = template.details.split(" • ");
   const venue = details.length > 1 ? details.pop()! : "";
@@ -95,6 +97,7 @@ export function draftFromTemplate(templateId: string): Partial<InvitationDraft> 
   return {
     event: template.event,
     templateId: template.id,
+    templateDesign: isCustomTemplate(template.id)?designFromTemplate(template):undefined,
     heading: template.heading,
     names: template.names,
     dateTime,
@@ -104,13 +107,13 @@ export function draftFromTemplate(templateId: string): Partial<InvitationDraft> 
 }
 
 /** A fresh invitation built from a template, without another person's contact details. */
-export function freshDraftFromTemplate(templateId: string): InvitationDraft {
-  return { ...DEFAULT_DRAFT, ...draftFromTemplate(templateId), rsvp: "" };
+export function freshDraftFromTemplate(templateId: string,definition?:Template): InvitationDraft {
+  return { ...DEFAULT_DRAFT, ...draftFromTemplate(templateId,definition), rsvp: "" };
 }
 
 /** Read-only sample used when previewing a template from the gallery. */
-export function sampleDraftFromTemplate(templateId: string): InvitationDraft {
-  return freshDraftFromTemplate(templateId);
+export function sampleDraftFromTemplate(templateId: string,definition?:Template): InvitationDraft {
+  return freshDraftFromTemplate(templateId,definition);
 }
 
 function createId() {
@@ -137,7 +140,7 @@ export const useDraftStore = create<DraftState>()(
       savedDrafts: [],
       favoriteTemplateIds: [],
       toggleFavorite: (templateId) => {
-        if (!isTemplateId(templateId)) return;
+        if (!isTemplateId(templateId)&&!isCustomTemplate(templateId)) return;
         set(({ favoriteTemplateIds }) => ({
           favoriteTemplateIds: favoriteTemplateIds.includes(templateId)
             ? favoriteTemplateIds.filter((id) => id !== templateId)
@@ -147,10 +150,10 @@ export const useDraftStore = create<DraftState>()(
 
       update: (patch) => set((state) => ({ draft: { ...state.draft, ...patch }, undoStack:[...state.undoStack,state.draft].slice(-30),redoStack:[] })),
 
-      startFromTemplate: (templateId) => {
-        if (!isTemplateId(templateId)) return;
+      startFromTemplate: (templateId,definition) => {
+        if (!isTemplateId(templateId)&&!(definition?.id===templateId&&isCustomTemplate(templateId))) return;
         set({
-          draft: freshDraftFromTemplate(templateId),
+          draft: freshDraftFromTemplate(templateId,definition),
           undoStack: [], redoStack: [],
           activeDraftId: null,
           cloudSaved: null,
@@ -160,12 +163,12 @@ export const useDraftStore = create<DraftState>()(
 
       // Changes the look only. Text the person typed, their font, alignment and
       // paper choice are kept; sample text is swapped only while it is untouched.
-      switchTemplate: (templateId) => {
-        if (!isTemplateId(templateId)) return;
+      switchTemplate: (templateId,definition) => {
+        if (!isTemplateId(templateId)&&!(definition?.id===templateId&&isCustomTemplate(templateId))) return;
         set((state) => {
           const previous = draftFromTemplate(state.draft.templateId);
-          const next = draftFromTemplate(templateId);
-          const patch: Partial<InvitationDraft> = { templateId, event: next.event, ...(next.event!==state.draft.event?{eventDetails:undefined}:{}) };
+          const next = draftFromTemplate(templateId,definition);
+          const patch: Partial<InvitationDraft> = { templateId, templateDesign:next.templateDesign, event: next.event, ...(next.event!==state.draft.event?{eventDetails:undefined}:{}) };
           for (const key of TEMPLATE_CONTENT_KEYS) {
             if (state.draft[key] === previous[key] && next[key] !== undefined && !(key === "dateTime" && state.draft.eventAt)) {
               patch[key] = next[key];
