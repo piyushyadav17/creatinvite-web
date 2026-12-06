@@ -18,7 +18,6 @@ const FILTERS: { label: string; events: EventId[] | null }[] = [
   { label: "Birthday & More", events: ["birthday", "anniversary", "baby-shower", "housewarming", "party", "festival", "other"] },
 ];
 
-const TILTS = ["md:-rotate-2", "md:rotate-1", "md:rotate-1", "md:-rotate-2"];
 
 export default function PopularTemplates({templates}:{templates:Template[]}) {
   const [active, setActive] = useState(0);
@@ -33,16 +32,15 @@ export default function PopularTemplates({templates}:{templates:Template[]}) {
     .slice(0, 4);
 
   return (
-    <section id="templates" className="relative overflow-hidden bg-light-secondary py-section-lg text-light-on-secondary lg:py-24">
+    <section id="templates" className="relative overflow-hidden bg-light-secondary py-12 text-light-on-secondary lg:py-20">
       <div className="relative z-10 mx-auto flex max-w-6xl flex-col gap-12 px-gutter-md lg:px-gutter-xl">
         <div className="flex flex-col justify-between gap-gutter-lg md:flex-row md:items-end">
           <h2 className="max-w-xl text-balance font-display text-display-md-mobile text-light-on-secondary lg:text-display-md">
-            Featured Invitation Templates
+            Find a Design You Love
           </h2>
           <div className="flex max-w-md flex-col gap-gutter-md sm:flex-row sm:items-center">
             <p className="text-pretty font-body text-body-md text-light-secondary-container">
-              Every card is crafted like real stationery—customize names, dates, venues, and Hindi or
-              English text in minutes.
+              Preview real invitation designs, then personalize your favorite.
             </p>
             <Link
               href="/templates"
@@ -61,7 +59,7 @@ export default function PopularTemplates({templates}:{templates:Template[]}) {
               aria-pressed={i === active}
               onClick={() => setActive(i)}
               className={cn(
-                "rounded-full border px-4 py-2 font-label text-label-sm transition-colors",
+                "rounded-full border min-h-11 px-4 py-2 font-label text-label-sm transition-colors",
                 i === active
                   ? "border-champagne-gold bg-light-surface text-light-on-surface"
                   : "border-light-on-secondary/25 bg-light-surface/10 text-light-on-secondary hover:bg-light-surface/20",
@@ -72,16 +70,21 @@ export default function PopularTemplates({templates}:{templates:Template[]}) {
           ))}
         </div>
 
-        <ul className="mx-auto grid w-full max-w-4xl items-stretch gap-10 md:grid-cols-2 lg:gap-12">
-          {visible.map((t, i) => {
+        {visible.length === 0 && (
+          <div role="status" className="rounded-xl border border-light-on-secondary/25 p-6 text-center">
+            <p>No featured designs for this occasion right now.</p>
+            <Link href="/templates" className="mt-3 inline-flex min-h-11 items-center underline underline-offset-4">Browse all designs</Link>
+          </div>
+        )}
+        <ul className="mx-auto grid w-full max-w-4xl items-stretch gap-5 sm:grid-cols-2 lg:gap-8">
+          {visible.map((t) => {
             const theme = THEME_STYLES[t.theme];
             const isFavorite = favorites.includes(t.id);
             return (
               <li key={t.id} className="flex">
                 <article
                   className={cn(
-                    "flex w-full flex-col justify-between gap-gutter-md rounded-sm border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md text-light-on-surface shadow-xl transition-transform duration-[240ms] ease-card-lift hover:rotate-0",
-                    TILTS[i % TILTS.length],
+                    "flex w-full flex-col justify-between gap-gutter-md rounded-sm border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md text-light-on-surface shadow-lg",
                   )}
                 >
                   <div
@@ -105,7 +108,7 @@ export default function PopularTemplates({templates}:{templates:Template[]}) {
                       aria-label={`${isFavorite ? "Remove favorite" : "Favorite"} ${t.name}`}
                       aria-pressed={isFavorite}
                       onClick={() => toggleFavorite(t.id)}
-                      className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors hover:bg-blush-tint"
+                      className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors hover:bg-blush-tint"
                     >
                       <Heart className={cn("h-4 w-4", isFavorite && "fill-current text-light-error")} aria-hidden="true" />
                     </button>
@@ -121,16 +124,16 @@ export default function PopularTemplates({templates}:{templates:Template[]}) {
                     <div className="flex items-center gap-gutter-sm">
                       <Link
                         href={`/preview?template=${t.id}`}
-                        className="flex-1 rounded-full border border-light-outline-variant px-gutter-md py-2 text-center font-label text-label-md text-light-on-surface transition-colors hover:bg-light-surface-container-low"
+                        className="flex min-h-11 flex-1 items-center justify-center rounded-full border border-light-outline-variant px-gutter-md py-2 text-center font-label text-label-md text-light-on-surface transition-colors hover:bg-light-surface-container-low"
                       >
                         Preview
                       </Link>
                       <Link
                         href={`/create/details?template=${t.id}`}
                         onClick={() => startFromTemplate(t.id)}
-                        className="flex-1 rounded-full bg-light-primary px-gutter-md py-2 text-center font-label text-label-md text-light-on-primary transition-colors hover:bg-light-primary-container"
+                        className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-light-primary px-gutter-md py-2 text-center font-label text-label-md text-light-on-primary transition-colors hover:bg-light-primary-container"
                       >
-                        Customize
+                        Use Design
                       </Link>
                     </div>
                   </div>
