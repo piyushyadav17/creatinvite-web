@@ -15,7 +15,8 @@ export default function FlowSaveButton({initialStatus}:{initialStatus:Status}){
  const saved=useDraftStore(s=>s.cloudSaved);
  const activeId=useDraftStore(s=>s.activeDraftId);
  const same=Boolean(saved&&saved.id===activeId&&JSON.stringify(saved.draft)===JSON.stringify(draft));
- useEffect(()=>setStatus(initialStatus),[initialStatus]);
+ const [previousInitialStatus,setPreviousInitialStatus]=useState(initialStatus);
+ if(previousInitialStatus!==initialStatus){setPreviousInitialStatus(initialStatus);setStatus(initialStatus);}
  useEffect(()=>{const refresh=()=>{void customerProfileStatus().then(setStatus);};window.addEventListener("focus",refresh);window.addEventListener("createinvite-auth-changed",refresh);return()=>{window.removeEventListener("focus",refresh);window.removeEventListener("createinvite-auth-changed",refresh);};},[]);
  async function save(){
   const s=useDraftStore.getState();
