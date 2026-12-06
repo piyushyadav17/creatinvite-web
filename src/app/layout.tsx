@@ -6,6 +6,7 @@ import "./globals.css";
 import ConfirmationProvider from "@/components/confirmation-provider";
 import SiteAnalytics from "@/components/site-analytics";
 import GoogleAnalytics from "@/components/google-analytics";
+import WhatsAppSupport from "@/components/whatsapp-support";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.createinvite.in"),
@@ -53,6 +54,7 @@ export default function RootLayout({
         <ConfirmationProvider>{children}</ConfirmationProvider>
         <Toaster position="bottom-center" />
         <SiteAnalytics />
+        <WhatsAppSupport />
         <Suspense fallback={null}><GoogleAnalytics /></Suspense>
       </body>
     </html>
