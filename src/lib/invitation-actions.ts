@@ -65,3 +65,17 @@ export async function unpublishInvitation(id:string):Promise<{success?:boolean;e
  if(!z.uuid().safeParse(id).success)return {error:"Invalid invitation."};
  try{const auth=await owner();if(!auth)return {error:"Sign in again."};const result=await auth.client.rpc("unpublishInvitation",{p_id:id});return result.error||result.data!==true?{error:"Unable to unpublish."}:{success:true};}catch{return {error:"Unable to unpublish."};}
 }
+
+/** Autosave only an existing owned draft, using a revision guard. Never creates or publishes. */
+export async function autosaveInvitation(id:string,draft:InvitationDraft,expectedUpdatedAt:string):Promise<Result>{
+ const parsed=schema.safeParse(draft);
+ if(!z.uuid().safeParse(id).success||!parsed.success||!Number.isFinite(Date.parse(expectedUpdatedAt)))return {error:"Check invitation details before saving."};
+ try{
+  const auth=await owner();if(!auth)return {error:"Sign in again to save changes."};
+  const v=parsed.data;
+  const result=await auth.client.from("invitations").update({eventId:v.event,templateId:v.templateId,title:(v.names.trim()||v.heading.trim()||"Untitled invitation").slice(0,200),content:v,eventAt:v.eventAt||null,eventTimezone:"Asia/Kolkata",schemaVersion:1}).eq("id",id).eq("userId",auth.id).eq("updatedAt",expectedUpdatedAt).in("status",["draft","published"]).select("id,content,updatedAt,status,invitationLinks(slug,isActive)").maybeSingle();
+  if(result.error)return {error:"Autosave unavailable. Your working changes are still here."};
+  if(!result.data)return {error:"This invitation may have changed on another device. Review the saved version before saving again."};
+  const item=rowToItem(result.data);return item?{item}:{error:"Unable to read the saved version."};
+ }catch{return {error:"Autosave unavailable. Your working changes are still here."};}
+}
