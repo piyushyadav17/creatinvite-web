@@ -6,6 +6,12 @@ import {customerProfileStatus} from "@/components/auth/otp-actions";
 import {saveInvitation,autosaveInvitation} from "@/lib/invitation-actions";
 import {useDraftStore} from "@/lib/draft-store";
 import {useRouter} from "next/navigation";
+function stableValue(value:unknown):unknown {
+ if(Array.isArray(value))return value.map(stableValue);
+ if(value&&typeof value==="object")return Object.fromEntries(Object.entries(value).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>[k,stableValue(v)]));
+ return value;
+}
+function sameDraft(a:unknown,b:unknown){return JSON.stringify(stableValue(a))===JSON.stringify(stableValue(b));}
 type Status=Awaited<ReturnType<typeof customerProfileStatus>>;
 export default function FlowSaveButton({initialStatus,enableAutosave=false}:{initialStatus:Status;enableAutosave?:boolean}){
  const [status,setStatus]=useState(initialStatus),[busy,setBusy]=useState(false),[open,setOpen]=useState(false),[profile,setProfile]=useState(false);
@@ -15,7 +21,7 @@ export default function FlowSaveButton({initialStatus,enableAutosave=false}:{ini
  const draft=useDraftStore(s=>s.draft);
  const saved=useDraftStore(s=>s.cloudSaved);
  const activeId=useDraftStore(s=>s.activeDraftId);
- const same=Boolean(saved&&saved.id===activeId&&JSON.stringify(saved.draft)===JSON.stringify(draft));
+ const same=Boolean(saved&&saved.id===activeId&&sameDraft(saved.draft,draft));
  const [previousInitialStatus,setPreviousInitialStatus]=useState(initialStatus);
  if(previousInitialStatus!==initialStatus){setPreviousInitialStatus(initialStatus);setStatus(initialStatus);}
  useEffect(()=>{const refresh=()=>{void customerProfileStatus().then(setStatus);};window.addEventListener("focus",refresh);window.addEventListener("createinvite-auth-changed",refresh);return()=>{window.removeEventListener("focus",refresh);window.removeEventListener("createinvite-auth-changed",refresh);};},[]);
@@ -46,7 +52,9 @@ export default function FlowSaveButton({initialStatus,enableAutosave=false}:{ini
   if(useDraftStore.getState().activeDraftId===id)useDraftStore.getState().setCloudSaved(result.item);setAutoMessage("");setAutoEnabled(true);toast.success("Invitation saved to your account.");
  }
  async function run(verified=false){
-  if(lock.current||!hydrated)return;lock.current=true;setBusy(true);
+  if(lock.current||!hydrated)return;
+  if(autoMessage&&!verified&&!window.confirm("Autosave was paused. Save your current version over the saved invitation?"))return;
+  lock.current=true;setBusy(true);
   try{
    const current=await customerProfileStatus();setStatus(current);
    if(current==="complete"){setOpen(false);await save();if(verified){window.dispatchEvent(new Event("createinvite-auth-changed"));router.refresh();}}
