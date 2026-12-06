@@ -40,6 +40,7 @@ export default function TemplateGallery({ initialEvent, templates, initialFavori
   const [event, setEvent] = useState<EventId | "all">(initialEvent);
   const [style, setStyle] = useState<string>("All Styles");
 
+  const eventFilters=[...TEMPLATE_EVENT_FILTERS,...Array.from(new Map(templates.filter(t=>!TEMPLATE_EVENT_FILTERS.some(f=>f.id===t.event)).map(t=>[t.event,{id:t.event,label:t.eventLabel}])).values())];
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = templates.filter((t) => {
@@ -92,7 +93,7 @@ export default function TemplateGallery({ initialEvent, templates, initialFavori
       </div>
 
       <div className="flex gap-gutter-sm overflow-x-auto pb-1" role="group" aria-label="Event filters">
-        {TEMPLATE_EVENT_FILTERS.filter(f=>f.id==="all"||templates.some(t=>t.event===f.id)).map((f) => (
+        {eventFilters.filter(f=>f.id==="all"||templates.some(t=>t.event===f.id)).map((f) => (
           <Chip key={f.id} active={event === f.id} onClick={() => {setEvent(f.id);setLimit(12);}}>
             {f.label}
           </Chip>
