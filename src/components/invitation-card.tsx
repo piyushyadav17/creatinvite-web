@@ -2,7 +2,8 @@ import Image from "next/image";
 import CollectionCard from "@/components/invitation/collection-card";
 import { cn } from "@/lib/utils";
 import type { InvitationDraft } from "@/lib/draft-store";
-import { TEMPLATES, THEME_STYLES } from "@/lib/data";
+import {resolveDraftTemplate} from "@/lib/template-design";
+import { THEME_STYLES } from "@/lib/data";
 
 const PAPER_CLASSES: Record<InvitationDraft["paper"], string> = {
   ivory: "bg-light-surface",
@@ -26,7 +27,7 @@ export default function InvitationCard({
   className?: string;
   compact?: boolean;
 }) {
-  const template = TEMPLATES.find((t) => t.id === draft.templateId) ?? TEMPLATES[0];
+  const template = resolveDraftTemplate(draft);
   if (template.layout) return <CollectionCard draft={draft} template={template} compact={compact} className={className}/>;
   const theme = THEME_STYLES[template.theme];
   const dark = template.theme === "night";
@@ -52,6 +53,7 @@ export default function InvitationCard({
       >
         <Image
           src={template.image}
+          unoptimized={template.image.startsWith("/api/template-artwork/")}
           alt=""
           width={160}
           height={160}
