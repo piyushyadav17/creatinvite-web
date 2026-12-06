@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Toaster } from "sonner";
+import { Analytics } from "@vercel/analytics/next";
 import DraftHydration from "@/components/draft-hydration";
 import "./globals.css";
 
@@ -48,6 +49,7 @@ export default function RootLayout({
         <DraftHydration />
         {children}
         <Toaster position="bottom-center" />
+        <Analytics />
       </body>
     </html>
   );
