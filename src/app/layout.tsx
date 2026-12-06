@@ -5,7 +5,7 @@ import DraftHydration from "@/components/draft-hydration";
 import "./globals.css";
 import ConfirmationProvider from "@/components/confirmation-provider";
 import SiteAnalytics from "@/components/site-analytics";
-import GoogleTagManager from "@/components/google-tag-manager";
+import GoogleAnalytics from "@/components/google-analytics";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.createinvite.in"),
@@ -53,7 +53,7 @@ export default function RootLayout({
         <ConfirmationProvider>{children}</ConfirmationProvider>
         <Toaster position="bottom-center" />
         <SiteAnalytics />
-        <Suspense fallback={null}><GoogleTagManager /></Suspense>
+        <Suspense fallback={null}><GoogleAnalytics /></Suspense>
       </body>
     </html>
   );
