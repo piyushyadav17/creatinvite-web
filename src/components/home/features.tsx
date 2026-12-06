@@ -13,7 +13,7 @@ const ICON_TINTS = [
 export default function Features() {
   return (
     <>
-      <section className="relative bg-light-secondary py-section-lg text-light-on-secondary lg:py-24">
+      <section className="relative bg-light-secondary py-12 text-light-on-secondary lg:py-20">
         <div className="mx-auto flex max-w-7xl flex-col gap-12 px-gutter-md lg:px-gutter-xl">
           <div className="flex flex-col justify-between gap-gutter-lg md:flex-row md:items-end">
             <div className="flex max-w-xl flex-col gap-gutter-xs">
@@ -30,7 +30,7 @@ export default function Features() {
           </div>
 
           <ul className="grid items-stretch gap-gutter-lg sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map((feature, i) => {
+            {FEATURES.filter((feature) => !feature.body.endsWith("Coming Soon.")).map((feature, i) => {
               const comingSoon = feature.body.endsWith("Coming Soon.");
               const body = comingSoon ? feature.body.replace(/\s*Coming Soon\.$/, "") : feature.body;
               return (
@@ -66,7 +66,7 @@ export default function Features() {
       </section>
 
       <section className="px-gutter-md py-section-sm lg:px-gutter-xl lg:py-section-lg">
-        <div className="mx-auto mt-24 flex max-w-5xl flex-col items-center gap-gutter-lg rounded-xl bg-light-primary px-gutter-lg pb-section-sm text-center text-light-on-primary lg:mt-40">
+        <div className="mx-auto mt-20 flex max-w-5xl flex-col items-center gap-gutter-lg rounded-xl bg-light-primary px-gutter-lg pb-section-sm text-center text-light-on-primary lg:mt-32">
           <Image
             src="/images/mascot/couple-card.png"
             alt="Illustrated couple in sage and gold wedding wear holding a blank invitation card"
@@ -76,7 +76,7 @@ export default function Features() {
             className="pointer-events-none -mt-24 h-auto w-72 drop-shadow-xl lg:-mt-40 lg:w-[22rem]"
           />
           <h2 className="text-balance font-display text-display-md-mobile lg:text-display-md">
-            Your celebration deserves a beautiful beginning.
+            Ready to create your invitation?
           </h2>
           <p className="max-w-xl font-body text-body-lg text-light-on-primary-container">
             Start designing in minutes. No signup needed to begin.
@@ -85,7 +85,7 @@ export default function Features() {
             href="/create"
             className="inline-flex rounded-full bg-champagne-gold px-gutter-xl py-3.5 font-label text-label-lg text-light-primary transition-opacity hover:opacity-90"
           >
-            Create Your Invitation
+            Create Free Invitation
           </Link>
         </div>
       </section>
