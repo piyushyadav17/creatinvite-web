@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Toaster } from "sonner";
 import DraftHydration from "@/components/draft-hydration";
 import "./globals.css";
+import ConfirmationProvider from "@/components/confirmation-provider";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.createinvite.in"),
@@ -46,7 +47,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <DraftHydration />
-        {children}
+        <ConfirmationProvider>{children}</ConfirmationProvider>
         <Toaster position="bottom-center" />
       </body>
     </html>
