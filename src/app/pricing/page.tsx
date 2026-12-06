@@ -6,6 +6,7 @@ import { FAQS } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Pricing",
+  alternates: { canonical: "/pricing" },
   description: "Start free today. Premium plans for HD downloads and animated invitations are coming soon.",
 };
 
