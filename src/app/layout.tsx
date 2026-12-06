@@ -3,6 +3,7 @@ import { Toaster } from "sonner";
 import DraftHydration from "@/components/draft-hydration";
 import "./globals.css";
 import ConfirmationProvider from "@/components/confirmation-provider";
+import SiteAnalytics from "@/components/site-analytics";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.createinvite.in"),
@@ -49,6 +50,7 @@ export default function RootLayout({
         <DraftHydration />
         <ConfirmationProvider>{children}</ConfirmationProvider>
         <Toaster position="bottom-center" />
+        <SiteAnalytics />
       </body>
     </html>
   );
