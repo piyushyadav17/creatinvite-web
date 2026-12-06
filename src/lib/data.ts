@@ -12,7 +12,8 @@ export type EventId =
   | "housewarming"
   | "party"
   | "festival"
-  | "other";
+  | "other"
+  | `custom-${string}`;
 
 export type EventCategory = {
   id: EventId;
@@ -37,6 +38,8 @@ export const EVENTS: EventCategory[] = [
   { id: "festival", label: "Festival & Puja", description: "Diwali, Holi, Eid & festive pujas", icon: "lamp" },
   { id: "other", label: "Other Special Event", description: "Graduation, naming & custom events", icon: "calendar" },
 ];
+
+export function isEventId(value:string):value is EventId {return EVENTS.some(e=>e.id===value)||/^custom-[a-z0-9-]{1,57}$/.test(value);}
 
 export const TEMPLATE_EVENT_FILTERS: { id: EventId | "all"; label: string }[] = [
   { id: "all", label: "All Events" },
