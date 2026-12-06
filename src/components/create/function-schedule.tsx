@@ -1,5 +1,6 @@
 "use client";
 
+import {useId} from "react";
 import {ArrowDown,ArrowUp,CalendarDays,Copy,Plus,Trash2} from "lucide-react";
 import {useConfirmation} from "@/components/confirmation-provider";
 import {CEREMONIES,WEDDING_EVENTS} from "@/lib/event-fields";
@@ -13,6 +14,7 @@ const button="inline-flex min-h-11 items-center justify-center gap-2 rounded-ful
 
 export default function FunctionSchedule({draft,update}:{draft:InvitationDraft;update:(patch:Partial<InvitationDraft>)=>void}){
  const confirm=useConfirmation();
+ const fieldId=useId();
  const entries=draft.schedule||[];
  const enabled=draft.cardMode==="multi";
  const wedding=WEDDING_EVENTS.includes(draft.event);
@@ -38,9 +40,9 @@ export default function FunctionSchedule({draft,update}:{draft:InvitationDraft;u
  <label className="block text-sm font-medium">Exact date &amp; time (IST, optional)<input type="datetime-local" min="1900-01-01T00:00" max="2199-12-31T23:59" className={input+" mt-1"} value={toIndiaInput(item.eventAt)} onChange={e=>{const eventAt=fromIndiaInput(e.target.value);edit(i,eventAt?{eventAt,dateTime:formatEvent(eventAt)}:{eventAt:undefined});}}/></label>
  <label className="block text-sm font-medium">Date &amp; time (display text)<input maxLength={200} className={input+" mt-1"} value={item.dateTime} onChange={e=>edit(i,{dateTime:e.target.value,eventAt:undefined})} placeholder="e.g. 14 February · 10 AM"/></label>
  <div className="flex flex-wrap gap-2">{draft.eventAt&&<button type="button" className={button} onClick={()=>edit(i,{eventAt:draft.eventAt,dateTime:formatEvent(draft.eventAt!)})}>Use main event time</button>}{i>0&&entries[i-1].eventAt&&<button type="button" className={button} onClick={()=>{const eventAt=entries[i-1].eventAt!;edit(i,{eventAt,dateTime:formatEvent(eventAt)});}}>Copy previous time</button>}</div>
- <label className="block text-sm font-medium">Venue / address<textarea rows={2} maxLength={500} className={input+" mt-1"} value={item.venue} onChange={e=>edit(i,{venue:e.target.value})}/></label>
+ <div><label htmlFor={fieldId+"-venue-"+i} className="block text-sm font-medium">Venue / address</label><textarea id={fieldId+"-venue-"+i} rows={2} maxLength={500} className={input+" mt-1"} value={item.venue} onChange={e=>edit(i,{venue:e.target.value})}/></div>
  {draft.venue&&<button type="button" className={button} onClick={()=>edit(i,{venue:draft.venue.slice(0,500)})}>Use main venue</button>}
- <label className="block text-sm font-medium">Dress code / special note<textarea rows={2} maxLength={500} className={input+" mt-1"} value={item.note||""} onChange={e=>edit(i,{note:e.target.value})} placeholder="e.g. Wear yellow"/></label>
+ <div><label htmlFor={fieldId+"-note-"+i} className="block text-sm font-medium">Dress code / special note</label><textarea id={fieldId+"-note-"+i} rows={2} maxLength={500} className={input+" mt-1"} value={item.note||""} onChange={e=>edit(i,{note:e.target.value})} placeholder="e.g. Wear yellow"/></div>
  </fieldset>)}
  <button type="button" disabled={entries.length>=MAX} onClick={()=>add(wedding?"Wedding function":"Celebration")} className={button+" self-start"}><Plus className="size-4" aria-hidden="true"/> Add custom function</button>
  <p className="text-sm text-light-on-surface-variant">Exact times enable the guest calendar and countdown. RSVP remains for the whole invitation, not each function.</p>
