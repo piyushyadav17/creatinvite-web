@@ -11,7 +11,7 @@ import { toast } from "sonner";
 import DraftLoading from "@/components/draft-loading";
 import InvitationCard from "@/components/invitation-card";
 import InvitationBook from "@/components/invitation/invitation-book";
-import { TEMPLATES } from "@/lib/data";
+import type {Template} from "@/lib/data";
 import { sampleDraftFromTemplate, useDraftStore } from "@/lib/draft-store";
 import { useTemplateDraft } from "@/lib/use-template-draft";
 
@@ -31,23 +31,21 @@ function fileNameFor(names: string, format: DownloadFormat) {
  * `sampleTemplateId` set: a read-only sample of a gallery template that never
  * touches the working draft. Otherwise: the working draft with export and save.
  */
-export default function PreviewActions({ sampleTemplateId }: { sampleTemplateId?: string }) {
-  return sampleTemplateId ? (
-    <TemplateSample templateId={sampleTemplateId} />
+export default function PreviewActions({ sampleTemplate }: { sampleTemplate?: Template }) {
+  return sampleTemplate ? (
+    <TemplateSample template={sampleTemplate} />
   ) : (
     <DraftPreview />
   );
 }
 
-function TemplateSample({ templateId }: { templateId: string }) {
+function TemplateSample({ template }: { template: Template }) {
   const startFromTemplate = useDraftStore((state) => state.startFromTemplate);
-  const template = TEMPLATES.find((t) => t.id === templateId);
-  if (!template) return null;
 
   return (
     <div className="mt-section-sm grid gap-section-sm lg:grid-cols-[1.1fr_1fr]">
       <div className="mx-auto w-full max-w-md">
-        <InvitationCard draft={sampleDraftFromTemplate(templateId)} />
+        <InvitationCard draft={sampleDraftFromTemplate(template.id,template)} />
       </div>
       <div className="flex flex-col gap-gutter-md self-center rounded-xl border border-light-outline-variant bg-gold-tint p-gutter-lg">
         <h2 className="font-headline text-headline-sm">{template.name}</h2>
@@ -57,7 +55,7 @@ function TemplateSample({ templateId }: { templateId: string }) {
         <div className="flex flex-wrap gap-gutter-sm">
           <Link
             href={`/create/details?template=${template.id}`}
-            onClick={() => startFromTemplate(template.id)}
+            onClick={() => startFromTemplate(template.id,template)}
             className="inline-flex items-center justify-center rounded-full bg-light-primary px-gutter-lg py-3 font-label text-label-lg text-light-on-primary transition-colors hover:bg-light-primary-container"
           >
             Customize this template
