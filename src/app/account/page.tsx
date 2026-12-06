@@ -34,7 +34,7 @@ export default async function AccountPage() {
             {user.email_confirmed_at&&<span className="mt-3 inline-flex items-center gap-2 font-label text-label-sm text-emerald-700"><MailCheck className="size-4"/> Email verified</span>}
             <div className="mt-gutter-md border-t border-light-outline-variant pt-gutter-md"><p className="flex items-center gap-2 font-body text-body-sm"><CalendarDays className="size-4"/> Member since {date(profile.createdAt)}</p><p className="mt-2 font-body text-body-sm text-light-on-surface-variant">Last updated: {date(profile.updatedAt)}</p></div>
           </section>
-          <section className="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md"><h2 className="flex items-center gap-2 font-headline text-headline-sm"><ShieldCheck className="size-5"/> Account security</h2><p className="my-3 font-body text-body-sm text-light-on-surface-variant">Keep your account secure. Sign out when using a shared device.</p><LogoutButton/></section>
+          <section className="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md"><h2 className="flex items-center gap-2 font-headline text-headline-sm"><ShieldCheck className="size-5"/> Account security</h2><p className="my-3 font-body text-body-sm text-light-on-surface-variant">Keep your account secure. Sign out when using a shared device.</p><LogoutButton/><Link href="/support" className="mt-4 block text-sm underline">Request account or data deletion</Link></section>
         </aside>
         <div className="flex min-w-0 flex-col gap-gutter-md">
           <AccountProfileForm initial={initial} email={user.email||""} verified={Boolean(user.email_confirmed_at)}/>
