@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { Check } from "lucide-react";
-import { toast } from "sonner";
 import { PRICING } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
@@ -49,10 +48,10 @@ export default function PricingPlans() {
             ) : (
               <button
                 type="button"
-                className={buttonClass}
-                onClick={() => toast.success(`We'll let you know when ${plan.name} launches.`)}
+                className={cn(buttonClass, "cursor-not-allowed opacity-60")}
+                disabled
               >
-                {plan.cta}
+                Coming soon — not available to purchase
               </button>
             )}
           </article>
