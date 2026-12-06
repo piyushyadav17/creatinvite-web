@@ -9,6 +9,7 @@ import EventFields from "@/components/create/event-fields";
 import {eventDetailsError} from "@/lib/event-fields";
 import CardDetails from "@/components/create/card-details";
 import { useTemplateDraft } from "@/lib/use-template-draft";
+import type {Template} from "@/lib/data";
 import type { InvitationDraft } from "@/lib/draft-store";
 
 type TextField = keyof Pick<InvitationDraft, "heading" | "names" | "message" | "dateTime" | "venue" | "rsvp">;
@@ -22,8 +23,8 @@ const FIELDS: { key: TextField; label: string; hint?: string; multiline?: boolea
   { key: "rsvp", label: "RSVP contact", hint: "+91 98765 43210" },
 ];
 
-export default function DetailsForm({ templateId }: { templateId?: string }) {
-  const { draft, update, ready } = useTemplateDraft(templateId);
+export default function DetailsForm({ templateId,definition }: { templateId?: string;definition?:Template }) {
+  const { draft, update, ready } = useTemplateDraft(templateId,definition);
 
   const [validationError, setValidationError] = useState("");
   function validate(e: React.MouseEvent<HTMLAnchorElement>) {
