@@ -1,0 +1,20 @@
+name: Production health checks
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-routes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check public customer routes
+        run: |
+          set -euo pipefail
+          for path in / /templates /create /pricing /support /login; do
+            code=$(curl --silent --show-error --location --max-time 30 --retry 2 --retry-delay 2 --output /dev/null --write-out '%{http_code}' "https://www.createinvite.in${path}")
+            echo "${path}: HTTP ${code}"
+            test "${code}" = "200"
+          done
