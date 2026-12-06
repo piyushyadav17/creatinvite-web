@@ -51,8 +51,8 @@ export default function TemplateCard({ template, favorite, onFavorite, favoriteB
         </button>
       </div>
       <div className="flex flex-col gap-1">
-        <h3 className="font-headline text-headline-sm text-light-on-surface">{template.name}</h3>
-        <p className="font-body text-body-sm text-light-on-surface-variant">
+        <h3 className="font-headline text-headline-sm break-words text-light-on-surface">{template.name}</h3>
+        <p className="font-body text-body-sm break-words text-light-on-surface-variant">
           {template.eventLabel} • {template.styles.slice(0, 2).join(", ")}
         </p>
       </div>

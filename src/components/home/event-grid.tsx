@@ -30,9 +30,9 @@ export default function EventGrid({available,onSelect}:{available?:EventId[];onS
                 <span aria-hidden="true" className="pointer-events-none absolute -right-9 -top-9 -z-10 size-28 rounded-full border border-[#b89a60]/15"/>
                 <span aria-hidden="true" className="pointer-events-none absolute -bottom-12 -left-12 -z-10 size-32 rounded-full border border-[#b89a60]/15"/>
                 <span className={`mb-3 flex size-14 items-center justify-center rounded-full border border-[#b89a60]/30 bg-gradient-to-br shadow-sm sm:size-16 ${tone}`}><Icon className="size-6 sm:size-7" strokeWidth={1.65} aria-hidden="true" /></span>
-                <h3 className="font-headline text-[1.35rem] font-semibold leading-tight tracking-tight text-[#302f29] sm:text-2xl">{title}</h3>
+                <h3 className="font-headline text-[1.35rem] max-w-full break-words font-semibold leading-tight tracking-tight text-[#302f29] sm:text-2xl">{title}</h3>
                 <span lang="hi" className="mt-1 font-devanagari-serif text-body-sm text-[#6b6254]">{hindi}</span>
-                <span className="mt-3 inline-flex items-center gap-1.5 font-label text-xs font-medium text-[#795d30]">Explore designs <ArrowRight className="size-3.5 transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true"/></span>
+                <span className="mt-3 inline-flex items-center gap-1.5 font-label text-[11px] sm:text-xs font-medium text-[#795d30]">Explore designs <ArrowRight className="size-3.5 transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true"/></span>
               </Link>
             </li>
           ))}

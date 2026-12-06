@@ -165,6 +165,7 @@ function DraftPreview() {
   async function requestSave(publish=false) {
     if (checkingAuth || saving || saveLock.current) return;
     if(publish&&!await confirm({title:"Publish invitation?",description:"Anyone with the link can view the invitation details, including RSVP contact text.",confirmLabel:"Publish invitation"}))return;
+    if(saveLock.current||checkingAuth||saving)return;
     pendingPublish.current=publish;
     setCheckingAuth(true);
     try { const status=await customerProfileStatus(); if(status==="complete") await save(publish); else if(status==="error") toast.error("Unable to check your account. Please try again."); else {setInitialProfile(status==="incomplete");setAuthOpen(true);} }

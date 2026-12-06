@@ -69,7 +69,7 @@ export default function HomePricing() {
                       )}
                     >
                       {plan.features.map((feature) => {
-                        const soon = feature.includes("Coming Soon");
+                        const soon = !available || feature.includes("Coming Soon");
                         const Icon = soon ? Clock : Check;
                         return (
                           <li key={feature} className="flex items-center gap-gutter-sm">

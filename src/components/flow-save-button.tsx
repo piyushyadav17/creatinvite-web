@@ -49,13 +49,14 @@ export default function FlowSaveButton({initialStatus,enableAutosave=false}:{ini
   const s=useDraftStore.getState();
   const id=s.activeDraftId&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s.activeDraftId)?s.activeDraftId:crypto.randomUUID();
   useDraftStore.setState({activeDraftId:id});
-  const result=await saveInvitation(id,s.draft);
-  if(!result.item){toast.error(result.error||"Unable to save invitation.");return;}
+  const revision=s.cloudSaved?.id===id?s.cloudSaved:null;
+  const result=revision?await autosaveInvitation(id,s.draft,revision.updatedAt):await saveInvitation(id,s.draft);
+  if(!result.item){setAutoEnabled(false);setAutoMessage(result.error||"Unable to save invitation. Your working design is safe.");toast.error(result.error||"Unable to save invitation.");return;}
   if(useDraftStore.getState().activeDraftId===id)useDraftStore.getState().setCloudSaved(result.item);setAutoMessage("");setAutoEnabled(true);toast.success("Invitation saved to your account.");
  }
  async function run(verified=false){
   if(lock.current||!hydrated)return;
-  if(autoMessage&&!verified&&!await confirm({title:"Replace saved version?",description:"Autosave is paused. Saving your current design may overwrite changes saved on another device.",confirmLabel:"Save current version",danger:true}))return;
+  if(autoMessage&&!verified&&!await confirm({title:"Retry saving?",description:"Your working design is safe. If a newer cloud version exists, it will not be overwritten. Save a device copy before reopening a newer account version.",confirmLabel:"Retry save"}))return;
   if(lock.current)return;
   lock.current=true;setBusy(true);
   try{

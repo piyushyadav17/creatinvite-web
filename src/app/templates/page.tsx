@@ -23,7 +23,7 @@ export default async function TemplatesPage({
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader availableEvents={templates?Array.from(new Map(templates.map(t=>[t.event,{id:t.event,label:t.eventLabel}])).values()):undefined} />
       <main className="mx-auto max-w-7xl px-gutter-md py-section-sm lg:px-gutter-xl">
         <h1 className="font-display text-display-md-mobile text-balance md:text-display-md">
           Find the Perfect Invitation

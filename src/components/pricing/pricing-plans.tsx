@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { Check, Clock } from "lucide-react";
 import { PRICING } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
@@ -36,7 +36,7 @@ export default function PricingPlans() {
             <ul className="flex flex-col gap-gutter-sm">
               {plan.features.map((feature) => (
                 <li key={feature} className="flex items-start gap-2 font-body text-body-md">
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-success" aria-hidden="true" />
+                  {free?<Check className="mt-1 h-4 w-4 shrink-0 text-success" aria-hidden="true"/>:<Clock className="mt-1 h-4 w-4 shrink-0 text-light-tertiary" aria-hidden="true"/>}
                   {feature}
                 </li>
               ))}

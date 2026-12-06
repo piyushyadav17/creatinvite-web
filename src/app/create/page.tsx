@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default async function CreatePage() {
-  const [status,events]=await Promise.all([customerProfileStatus(),getActiveEvents()]);
+  const [status,events]=await Promise.all([customerProfileStatus(),getActiveEvents().catch(()=>null)]);
   return (
     <>
       <FlowHeader backHref="/" step="Step 1 of 3" />
@@ -25,7 +25,7 @@ export default async function CreatePage() {
         <p className="mx-auto mt-gutter-sm max-w-xl text-center font-body text-body-lg text-light-on-surface-variant">
           Choose an occasion to browse tailored templates and event-specific details.
         </p>
-        <EventPicker events={events} />
+        {events?<EventPicker events={events}/>:<section role="alert" className="mt-8 rounded-xl border p-6 text-center"><p>Occasions could not be loaded. Please try again.</p><Link href="/templates" className="mt-4 inline-flex min-h-11 items-center rounded-full bg-light-primary px-5 text-light-on-primary">Browse templates</Link></section>}
         {status === "guest" && <p className="mt-gutter-lg text-center font-body text-body-sm text-light-on-surface-variant">
           Already have an account?{" "}
           <Link href="/login" className="text-light-tertiary underline underline-offset-4">
