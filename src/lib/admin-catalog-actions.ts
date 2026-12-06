@@ -48,3 +48,12 @@ export async function uploadTemplateArtwork(form:FormData):Promise<{path?:string
  return result.error?{error:"Unable to upload artwork."}:{path:"/api/template-artwork/"+name};
  }catch{return {error:"Unable to upload artwork."};}
 }
+
+export async function createCategory(input:unknown):Promise<{success?:boolean;error?:string}>{
+ const parsed=categoryUpdateSchema.safeParse(input);
+ if(!parsed.success||!/^custom-[a-z0-9-]{1,57}$/.test(parsed.data.id))return {error:"Use a unique category code with lowercase letters, numbers and hyphens."};
+ try{const client=await admin();if(!client)return {error:"Admin access required."};
+ const result=await client.from("eventCategories").insert({...parsed.data,icon:"calendar",isActive:false}).select("id").single();
+ if(result.error||!result.data)return {error:"Unable to create category. The code may already exist."};
+ revalidatePath("/admin/templates");return {success:true};}catch{return {error:"Unable to create category."};}
+}
