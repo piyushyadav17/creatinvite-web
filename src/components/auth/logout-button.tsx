@@ -13,7 +13,7 @@ export default function LogoutButton({ redirectTo = "/" }: { redirectTo?: "/" | 
     try {
       const result = await logout();
       if (result.error) { toast.error(result.error); return; }
-      useDraftStore.setState({ draft: { ...DEFAULT_DRAFT }, activeDraftId: null, seededTemplateId: null, savedDrafts: [], favoriteTemplateIds: [], cloudSaved: null });
+      useDraftStore.setState({ draft: { ...DEFAULT_DRAFT }, activeDraftId: null, seededTemplateId: null, savedDrafts: [], favoriteTemplateIds: [], cloudSaved: null, undoStack: [], redoStack: [] });
       useDraftStore.persist?.clearStorage();
       window.location.assign(redirectTo);
     } catch {
