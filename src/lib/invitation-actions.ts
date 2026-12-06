@@ -37,11 +37,15 @@ export async function saveInvitation(id:string,draft:InvitationDraft):Promise<Re
   return result.error||!item?{error:"Unable to save invitation. Your working draft is still available."}:{item};
  }catch{return {error:"Unable to save invitation. Please try again."};}
 }
-export async function listInvitations(page=0):Promise<{items?:SavedInvitation[];more?:boolean;error?:string}>{
+export async function listInvitations(page=0,search="",status:"all"|"draft"|"published"="all"):Promise<{items?:SavedInvitation[];more?:boolean;error?:string}>{
  try{
   const auth=await owner();if(!auth)return {error:"Please sign in to view invitations."};
   const offset=Number.isSafeInteger(page)&&page>=0&&page<100000?page*24:0;
-  const result=await auth.client.from("invitations").select("id,content,updatedAt,status,invitationLinks(slug,isActive)").eq("userId",auth.id).in("status",["draft","published"]).order("updatedAt",{ascending:false}).order("id",{ascending:false}).range(offset,offset+24);
+  const term=typeof search==="string"?search.trim().slice(0,120):"";
+  let query=auth.client.from("invitations").select("id,content,updatedAt,status,invitationLinks(slug,isActive)").eq("userId",auth.id).in("status",["draft","published"]);
+  if(status==="draft"||status==="published")query=query.eq("status",status);
+  if(term)query=query.ilike("title","%"+term.replace(/[\\%_]/g,"\\  const result=await auth.client.from("invitations").select("id,content,updatedAt,status,invitationLinks(slug,isActive)").eq("userId",auth.id).in("status",["draft","published"]).order("updatedAt",{ascending:false}).order("id",{ascending:false}).range(offset,offset+24);")+"%");
+  const result=await query.order("updatedAt",{ascending:false}).order("id",{ascending:false}).range(offset,offset+24);
   if(result.error)return {error:"Unable to load invitations."};
   const items=result.data.slice(0,24).map(rowToItem);
   if(items.some(x=>!x))return {error:"One or more invitations could not be read. Your records have not been changed."};
