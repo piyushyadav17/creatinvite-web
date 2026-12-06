@@ -52,6 +52,10 @@ type DraftState = {
   savedDrafts: SavedInvitation[];
   favoriteTemplateIds: string[];
   toggleFavorite: (templateId: string) => void;
+  undoStack: InvitationDraft[];
+  redoStack: InvitationDraft[];
+  undo: () => void;
+  redo: () => void;
   update: (patch: Partial<InvitationDraft>) => void;
   startFromTemplate: (templateId: string) => void;
   switchTemplate: (templateId: string) => void;
@@ -120,9 +124,13 @@ export const useDraftStore = create<DraftState>()(
   persist(
     (set, get) => ({
       hydrated: false,
+      undoStack: [],
+      redoStack: [],
+      undo: () => set(state => { const previous = state.undoStack.at(-1); return previous ? { draft: previous, undoStack: state.undoStack.slice(0,-1), redoStack: [state.draft,...state.redoStack].slice(0,30) } : state; }),
+      redo: () => set(state => { const next = state.redoStack[0]; return next ? { draft: next, undoStack: [...state.undoStack,state.draft].slice(-30), redoStack: state.redoStack.slice(1) } : state; }),
       cloudSaved: null,
       setCloudSaved: (item) => set({cloudSaved:item,activeDraftId:item.id}),
-      openCloudDraft: (item) => set({draft:{...item.draft},activeDraftId:item.id,seededTemplateId:item.draft.templateId,cloudSaved:item}),
+      openCloudDraft: (item) => set({undoStack:[],redoStack:[],draft:{...item.draft},activeDraftId:item.id,seededTemplateId:item.draft.templateId,cloudSaved:item}),
       draft: DEFAULT_DRAFT,
       activeDraftId: null,
       seededTemplateId: null,
@@ -137,12 +145,13 @@ export const useDraftStore = create<DraftState>()(
         }));
       },
 
-      update: (patch) => set((state) => ({ draft: { ...state.draft, ...patch } })),
+      update: (patch) => set((state) => ({ draft: { ...state.draft, ...patch }, undoStack:[...state.undoStack,state.draft].slice(-30),redoStack:[] })),
 
       startFromTemplate: (templateId) => {
         if (!isTemplateId(templateId)) return;
         set({
           draft: freshDraftFromTemplate(templateId),
+          undoStack: [], redoStack: [],
           activeDraftId: null,
           cloudSaved: null,
           seededTemplateId: templateId,
@@ -162,7 +171,7 @@ export const useDraftStore = create<DraftState>()(
               patch[key] = next[key];
             }
           }
-          return { draft: { ...state.draft, ...patch } };
+          return { draft: { ...state.draft, ...patch }, undoStack:[...state.undoStack,state.draft].slice(-30),redoStack:[] };
         });
       },
 
@@ -194,6 +203,7 @@ export const useDraftStore = create<DraftState>()(
         if (!saved) return;
         set({
           draft: { ...saved.draft },
+          undoStack: [], redoStack: [],
           activeDraftId: saved.id,
           cloudSaved: null,
           seededTemplateId: saved.draft.templateId,
