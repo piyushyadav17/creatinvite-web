@@ -61,7 +61,6 @@ export default function SiteHeader() {
         </nav>
 
         <div className="hidden shrink-0 items-center gap-gutter-md lg:flex">
-          <Link href="/resume" className="font-label text-label-md text-light-on-surface-variant">Resume invitation</Link>
           <AccountLink className="px-gutter-sm py-2 font-label text-label-md text-light-on-surface transition-colors duration-150 hover:text-light-tertiary" />
           <Link
             href="/create"
