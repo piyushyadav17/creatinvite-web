@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
+import { Search, SlidersHorizontal } from "lucide-react";
 import TemplateCard from "@/components/template-card";
 import { STYLES, TEMPLATE_EVENT_FILTERS, type EventId, type Template } from "@/lib/data";
 import { cn } from "@/lib/utils";
@@ -17,7 +17,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "shrink-0 rounded-full border px-gutter-md py-1.5 font-label text-label-md transition-colors duration-150",
+        "min-h-11 shrink-0 rounded-full border px-gutter-md py-1.5 font-label text-label-md transition-colors duration-150",
         active
           ? "border-light-primary bg-light-primary text-light-on-primary"
           : "border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:border-light-outline",
@@ -29,6 +29,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
 }
 
 export default function TemplateGallery({ initialEvent, templates }: { initialEvent: EventId | "all"; templates:Template[] }) {
+  const [showStyles, setShowStyles] = useState(false);
   const [limit, setLimit] = useState(12);
   const [query, setQuery] = useState("");
   const [tier, setTier] = useState<Tier>("All");
@@ -49,6 +50,8 @@ export default function TemplateGallery({ initialEvent, templates }: { initialEv
       sort === "newest" ? (b.sortOrder||0)-(a.sortOrder||0) || Number(Boolean(b.layout)) - Number(Boolean(a.layout)) || b.popularity - a.popularity : b.popularity - a.popularity,
     );
   }, [query, tier, sort, event, style,templates]);
+
+  const clearFilters = () => { setQuery(""); setTier("All"); setEvent("all"); setStyle("All Styles"); setSort("newest"); setLimit(12); };
 
   return (
     <div className="mt-section-sm flex flex-col gap-gutter-lg">
@@ -74,7 +77,7 @@ export default function TemplateGallery({ initialEvent, templates }: { initialEv
             aria-label="Sort templates"
             value={sort}
             onChange={(e) => setSort(e.target.value === "newest" ? "newest" : "popular")}
-            className="rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-1.5 font-label text-label-md"
+            className="min-h-11 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-1.5 font-label text-label-md"
           >
             <option value="newest">Sort by: Newest</option>
             <option value="popular">Sort by: Popular</option>
@@ -89,17 +92,18 @@ export default function TemplateGallery({ initialEvent, templates }: { initialEv
           </Chip>
         ))}
       </div>
-      <div className="flex items-center gap-gutter-sm overflow-x-auto pb-1" role="group" aria-label="Style filters">
+      <div className="flex items-center justify-between gap-3"><button type="button" aria-expanded={showStyles} onClick={() => setShowStyles(v => !v)} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-light-outline px-4 font-label text-label-md"><SlidersHorizontal className="size-4" aria-hidden="true" /> Style filters{style !== "All Styles" ? `: ${style}` : ""}</button><button type="button" onClick={clearFilters} className="min-h-11 px-3 text-light-tertiary underline">Clear filters</button></div>
+      {showStyles && <div className="flex items-center gap-gutter-sm overflow-x-auto pb-1" role="group" aria-label="Style filters">
         <span className="shrink-0 font-label text-label-md text-light-on-surface-variant">Style:</span>
         {["All Styles", ...STYLES].map((s) => (
           <Chip key={s} active={style === s} onClick={() => {setStyle(s);setLimit(12);}}>
             {s}
           </Chip>
         ))}
-      </div>
+      </div>}
 
       <p className="font-body text-body-sm text-light-on-surface-variant" aria-live="polite">
-        Showing {results.length} template{results.length === 1 ? "" : "s"}
+        Showing {Math.min(limit, results.length)} of {results.length} template{results.length === 1 ? "" : "s"}
       </p>
 
       {results.length > 0 ? (
@@ -110,7 +114,7 @@ export default function TemplateGallery({ initialEvent, templates }: { initialEv
         </div>
       ) : (
         <div className="rounded-xl border border-dashed border-light-outline-variant py-section-sm text-center font-body text-body-lg text-light-on-surface-variant">
-          No templates match these filters yet. Try clearing a filter.
+          <p>No designs match these filters.</p><button type="button" onClick={clearFilters} className="mt-3 min-h-11 rounded-full bg-light-primary px-5 text-light-on-primary">Show all designs</button>
         </div>
       )}
       {results.length>limit&&<button type="button" className="self-center rounded-full border border-light-outline px-gutter-xl py-3 font-label text-label-md" onClick={()=>setLimit(v=>v+12)}>Show more templates</button>}
