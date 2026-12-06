@@ -34,7 +34,7 @@ function Option<T extends string>({
       disabled={disabled}
       onClick={() => onSelect(value)}
       className={cn(
-        "flex items-center justify-center gap-2 rounded-full border px-gutter-md py-2 font-label text-label-md transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50",
+        "flex min-h-11 items-center justify-center gap-2 rounded-full border px-gutter-md py-2 font-label text-label-md transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50",
         active
           ? "border-light-primary bg-light-primary text-light-on-primary"
           : "border-light-outline-variant bg-light-surface-container-lowest hover:border-light-outline",
@@ -81,8 +81,8 @@ export default function EditorPanel() {
   const paperIsFixed = TEMPLATES.find((t) => t.id === draft.templateId)?.theme === "night";
 
   return (
-    <div className="mt-section-sm grid gap-section-sm lg:grid-cols-[1fr_1.1fr]">
-      <div className="flex flex-col gap-gutter-xl">
+    <div className="mt-section-sm grid min-w-0 gap-section-sm lg:grid-cols-[1fr_1.1fr]">
+      <div className="order-2 flex min-w-0 flex-col gap-gutter-xl lg:order-1">
         <Group title="Template" hint="Switching templates keeps the text you have written.">
           {TEMPLATES.filter((t) => t.event === draft.event || t.id === draft.templateId).map((t) => (
             <Option
@@ -127,7 +127,7 @@ export default function EditorPanel() {
             </Option>
           ))}
         </Group>
-        <AdvancedControls draft={draft} update={update}/>
+        <details className="rounded-xl border border-light-outline-variant p-3"><summary className="min-h-11 cursor-pointer font-label text-label-lg">More design options & photos</summary><AdvancedControls draft={draft} update={update}/></details>
         <div className="flex flex-col gap-gutter-sm sm:flex-row">
           <Link
             href="/preview"
@@ -143,7 +143,7 @@ export default function EditorPanel() {
           </Link>
         </div>
       </div>
-      <div className="lg:sticky lg:top-24 lg:self-start">
+      <div className="order-1 min-w-0 lg:order-2 lg:sticky lg:top-24 lg:self-start"><p className="mb-3 text-center font-label text-label-sm text-light-on-surface-variant">Live preview · Changes appear here</p>
         <InvitationBook draft={draft} className="mx-auto max-w-md" />
       </div>
     </div>
