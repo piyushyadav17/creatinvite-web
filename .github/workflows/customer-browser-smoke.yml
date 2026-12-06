@@ -1,13 +1,13 @@
 name: Customer browser smoke (isolated fixture)
 on:
   push:
-    branches: ["improve/customer-experience-final"]
+    branches: ["improve/customer-experience-final", "improve/multi-function-qa"]
 permissions:
   contents: read
 jobs:
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     env:
       NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54329
       NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_fixture_only

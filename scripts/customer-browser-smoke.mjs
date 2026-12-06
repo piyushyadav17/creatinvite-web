@@ -13,6 +13,7 @@ async function open(path){
  const response=await page.goto(origin+path,{waitUntil:"domcontentloaded"});
  assert.equal(response?.status(),200,path+" HTTP status");
  await page.locator("main").waitFor({state:"visible"});
+ assert.equal(await page.locator("main").count(),1,"Exactly one main landmark");
 }
 async function noOverflow(label){
  await page.evaluate(()=>document.fonts.ready);
@@ -20,7 +21,7 @@ async function noOverflow(label){
  assert(size.content<=size.viewport+2,label+" overflows: "+JSON.stringify(size));
 }
 try{
- for(const width of [320,375,390,768,1024,1440]){
+ for(const width of [320,375,390,430,768,1024,1440,1920]){
   await page.setViewportSize({width,height:900});
   for(const path of ["/","/templates","/pricing","/demo","/login"]){
    await open(path);await noOverflow(path+" @"+width);
@@ -66,6 +67,23 @@ try{
  await page.getByLabel("Venue",{exact:true}).fill("Sample garden venue, Jaipur — a long illustrative address for checking text wrapping on a small phone");
  await page.getByRole("link",{name:"Continue to Design"}).click();
  await page.waitForURL("**/editor");
+ const schedule=page.getByRole("region",{name:"Celebration functions"});
+ for(const name of ["Haldi","Mehendi","Sangeet"]) await schedule.getByRole("button",{name,exact:true}).click();
+ for(const [i,time] of ["2028-02-14T10:00","2028-02-14T14:00","2028-02-14T18:00"].entries()){
+  const group=schedule.getByRole("group",{name:"Function "+(i+1),exact:true});
+  await group.getByLabel("Exact date & time (IST, optional)",{exact:true}).fill(time);
+  await group.getByLabel("Venue / address",{exact:true}).fill("Sample venue "+(i+1)+", Jaipur");
+  await group.getByLabel("Dress code / special note",{exact:true}).fill("Fictional note "+(i+1));
+ }
+ await schedule.getByRole("button",{name:"One schedule page",exact:true}).click();
+ await page.getByRole("heading",{name:"Celebration schedule",exact:true}).waitFor();
+ await schedule.getByRole("button",{name:"Separate function pages",exact:true}).click();
+ await page.getByRole("heading",{name:"Haldi",exact:true}).waitFor();
+ await schedule.getByRole("button",{name:"Move function 3 up",exact:true}).click();
+ assert.equal(await schedule.getByRole("group",{name:"Function 2",exact:true}).getByLabel("Function name",{exact:true}).inputValue(),"Sangeet");
+ await schedule.getByRole("button",{name:"Move function 2 down",exact:true}).click();
+ await schedule.getByRole("button",{name:"One schedule page",exact:true}).click();
+ console.log("Three same-day functions, exact IST times, individual layout and reorder passed");
  await page.getByRole("button",{name:"Sans",exact:true}).click();
  await page.getByRole("button",{name:"Undo",exact:true}).click();
  await page.getByRole("button",{name:"Redo",exact:true}).click();
@@ -81,6 +99,10 @@ try{
  await page.getByRole("dialog",{name:"Restore saved invitation?"}).waitFor({state:"visible"});
  await page.getByRole("button",{name:"Restore invitation",exact:true}).click();
  await page.getByText("Invitation restored.",{exact:true}).waitFor();
+ await page.getByRole("link",{name:"Continue editing"}).click();
+ await page.getByRole("heading",{name:"Celebration schedule",exact:true}).waitFor();
+ assert.equal(await page.getByRole("region",{name:"Celebration functions"}).getByRole("group",{name:/^Function [123]$/}).count(),3);
+ await open("/resume");
  await page.getByRole("button",{name:"Clear device copy",exact:true}).click();
  await page.getByRole("dialog",{name:"Clear saved invitation?"}).waitFor({state:"visible"});
  await page.getByRole("button",{name:"Cancel",exact:true}).click();
@@ -103,12 +125,13 @@ try{
  await open("/resume");await page.getByRole("button",{name:"Restore saved copy"}).click();await page.getByRole("button",{name:"Restore invitation",exact:true}).click();
  await page.getByRole("link",{name:"Continue editing"}).click();
  await page.getByRole("link",{name:"Preview Invitation"}).click();
- for(const format of ["PNG","PDF"]){
+ for(const format of ["PNG","JPG","PDF"]){
   const pending=page.waitForEvent("download",{timeout:90000});
   await page.getByRole("button",{name:"Download invitation as "+format}).click();
   const file=await pending;const bytes=await readFile(await file.path());
   assert(bytes.length>1000,format+" export appears empty");
   if(format==="PNG")assert.equal(bytes.subarray(1,4).toString(),"PNG");
+  else if(format==="JPG")assert.equal(bytes.subarray(0,2).toString("hex"),"ffd8");
   else assert.equal(bytes.subarray(0,4).toString(),"%PDF");
   console.log(format,"export file generated and header verified");
  }

@@ -148,6 +148,7 @@ export default function EditorPanel({catalog}:{catalog:Template[]}) {
         <div className="fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-light-outline-variant bg-light-surface px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-lg lg:static lg:border-0 lg:p-0 lg:shadow-none">
           <Link
             href="/preview"
+            onClick={e=>{if(draft.cardMode==="multi"&&draft.schedule?.some(item=>!item.name.trim())){e.preventDefault();const invalid=document.querySelector<HTMLInputElement>('input[required]:invalid');invalid?.focus();invalid?.reportValidity();}}}
             className="inline-flex flex-1 items-center justify-center rounded-full bg-light-primary min-h-11 px-3 py-3 text-center font-label text-label-md text-light-on-primary transition-colors hover:bg-light-primary-container"
           >
             Preview Invitation

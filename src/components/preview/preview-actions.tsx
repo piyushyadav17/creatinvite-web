@@ -2,6 +2,7 @@
 
 import {useRouter} from "next/navigation";
 import {hasWorkingChanges} from "@/lib/confirm-new-design";
+import {formatEvent} from "@/lib/event-time";
 import {useConfirmation} from "@/components/confirmation-provider";
 import { useRef, useState } from "react";
 import OtpForm from "@/components/auth/otp-form";
@@ -98,7 +99,7 @@ function DraftPreview() {
       draft.message,
       draft.dateTime && `Date & time: ${draft.dateTime}`,
       draft.venue && `Venue: ${draft.venue}`,
-      draft.cardMode==="multi"&&draft.schedule?.length ? ["Celebration schedule:",...draft.schedule.map(item=>[item.name,item.dateTime,item.venue,item.note].filter(Boolean).join(" · "))].join("\n"):"",
+      draft.cardMode==="multi"&&draft.schedule?.length ? ["Celebration schedule:",...draft.schedule.map(item=>[item.name,item.eventAt?formatEvent(item.eventAt):item.dateTime,item.venue,item.note].filter(Boolean).join(" · "))].join("\n"):"",
       draft.rsvp && `RSVP: ${draft.rsvp}`,
     ].filter(Boolean).join("\n\n"));
     window.open(`https://wa.me/?text=${text}`, "_blank", "noopener,noreferrer");
