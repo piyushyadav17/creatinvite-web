@@ -1,5 +1,5 @@
 import {z} from "zod";
-import {EVENTS,TEMPLATES,type Template} from "@/lib/data";
+import {EVENTS,TEMPLATES,isEventId,type Template} from "@/lib/data";
 import {catalogMetaSchema} from "@/lib/catalog-meta";
 
 export const BUILTIN_ARTWORK=[...new Set(TEMPLATES.map(t=>t.image))];
@@ -37,13 +37,13 @@ export function catalogRowToTemplate(row:unknown):Template|null{
  if(legacy)return {...legacy,...meta.data};
  const parsed=customRowSchema.safeParse(row);
  if(!parsed.success||!isCustomTemplate(parsed.data.id))return null;
- const v=parsed.data,event=EVENTS.find(e=>e.id===v.eventId);
+ const v=parsed.data; if(!isEventId(v.eventId))return null; const event=EVENTS.find(e=>e.id===v.eventId);
  const design=templateDesignSchema.safeParse({theme:v.theme,image:v.imageUrl,layout:v.sampleContent.layout,variant:v.sampleContent.variant,defaultPaper:v.sampleContent.defaultPaper});
- if(!event||!design.success)return null;
- return {...meta.data,...design.data,event:event.id,eventLabel:event.label,styles:v.styles,popularity:v.popularity,heading:v.sampleContent.heading,names:v.sampleContent.names,details:v.sampleContent.details};
+ if(!design.success)return null;
+ return {...meta.data,...design.data,event:v.eventId,eventLabel:event?.label||v.eventId.replace(/^custom-/,"").replaceAll("-"," "),styles:v.styles,popularity:v.popularity,heading:v.sampleContent.heading,names:v.sampleContent.names,details:v.sampleContent.details};
 }
 export const customTemplateInputSchema=templateDesignSchema.extend({
- name:z.string().trim().min(1).max(120),event:z.string().refine(v=>EVENTS.some(e=>e.id===v)),
+ name:z.string().trim().min(1).max(120),event:z.string().refine(isEventId),
  styles:z.array(z.string().trim().min(1).max(80)).min(1).max(12),
  heading:z.string().trim().min(1).max(500),names:z.string().trim().min(1).max(500),details:z.string().trim().max(1000),
  tier:z.enum(["Free","Premium"]),priceMinor:z.number().int().min(0).max(100000000)
