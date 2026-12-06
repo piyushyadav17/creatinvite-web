@@ -44,7 +44,7 @@ export async function listInvitations(page=0,search="",status:"all"|"draft"|"pub
   const term=typeof search==="string"?search.trim().slice(0,120):"";
   let query=auth.client.from("invitations").select("id,content,updatedAt,status,invitationLinks(slug,isActive)").eq("userId",auth.id).in("status",["draft","published"]);
   if(status==="draft"||status==="published")query=query.eq("status",status);
-  if(term)query=query.ilike("title","%"+term.replace(/[\\%_]/g,"\\  const result=await auth.client.from("invitations").select("id,content,updatedAt,status,invitationLinks(slug,isActive)").eq("userId",auth.id).in("status",["draft","published"]).order("updatedAt",{ascending:false}).order("id",{ascending:false}).range(offset,offset+24);")+"%");
+  if(term)query=query.ilike("title","%"+term.replace(/[\\%_]/g,match=>"\\"+match)+"%");
   const result=await query.order("updatedAt",{ascending:false}).order("id",{ascending:false}).range(offset,offset+24);
   if(result.error)return {error:"Unable to load invitations."};
   const items=result.data.slice(0,24).map(rowToItem);
