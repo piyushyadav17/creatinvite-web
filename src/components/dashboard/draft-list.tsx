@@ -32,7 +32,7 @@ export default function DraftList(){
    setItems(result.items);setPage(p);setMore(Boolean(result.more));setState("ready");
   }catch{setState("error");}
  }
- useEffect(()=>{void load();},[]);
+ useEffect(()=>{const timer=window.setTimeout(()=>void load(),0);return ()=>window.clearTimeout(timer);},[]);
  async function mutate(kind:"duplicate"|"remove"|"import"|"publish"|"unpublish",item:SavedInvitation){
   if(lock.current)return;
   if(kind==="remove"&&!window.confirm("Permanently delete this invitation? This cannot be undone."))return;
