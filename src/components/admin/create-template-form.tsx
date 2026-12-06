@@ -14,7 +14,7 @@ export default function CreateTemplateForm({source,onClose,categories}:Props){
  const router=useRouter(),lock=useRef(false);
  const [busy,setBusy]=useState(false),[uploading,setUploading]=useState(false);
  const [name,setName]=useState(source?source.name+" copy":"");
- const [event,setEvent]=useState<Template["event"]>(source?.event||categories.find(c=>isEventId(c.id))?.id as Template["event"]||"wedding");
+ const [event,setEvent]=useState<Template["event"]>(source?.event||((categories.find(c=>isEventId(c.id))?.id||"wedding") as Template["event"]));
  const [theme,setTheme]=useState<Template["theme"]>(source?.theme||"royal");
  const [layout,setLayout]=useState<Template["layout"]>(source?.layout||"royal");
  const [variant,setVariant]=useState(source?.variant||0);
