@@ -26,6 +26,7 @@ export type InvitationDraft = {
   schedule?: {name:string;dateTime:string;venue:string}[];
   venue: string;
   rsvp: string;
+  rsvpEnabled?: boolean;
   font: "serif" | "sans";
   align: "left" | "center" | "right";
   paper: "ivory" | "blush" | "sage" | "gold";
