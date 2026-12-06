@@ -16,7 +16,8 @@ export default async function DetailsPage({
   searchParams: Promise<{ template?: string }>;
 }) {
   const { template } = await searchParams;
-  if(template&&!(await getActiveCatalog()).some(t=>t.id===template))redirect("/templates");
+  const definition=template?(await getActiveCatalog()).find(t=>t.id===template):undefined;
+  if(template&&!definition)redirect("/templates");
   return (
     <>
       <FlowHeader backHref="/templates?flow=1" step="Step 2 of 3" />
@@ -27,7 +28,7 @@ export default async function DetailsPage({
         <p className="mt-gutter-sm font-body text-body-lg text-light-on-surface-variant">
           Type in English, हिन्दी or both. The preview updates as you type.
         </p>
-        <DetailsForm templateId={template} />
+        <DetailsForm templateId={template} definition={definition} />
       </main>
     </>
   );
