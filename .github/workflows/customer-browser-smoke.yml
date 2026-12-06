@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54329
@@ -22,6 +22,10 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
+      - name: Report production dependency advisories (no automatic upgrades)
+        run: |
+          npm audit --omit=dev --json > /tmp/createinvite-audit.json || true
+          node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync("/tmp/createinvite-audit.json","utf8")); console.log(JSON.stringify({totals:r.metadata?.vulnerabilities,criticalHigh:Object.entries(r.vulnerabilities||{}).filter(([,v])=>["high","critical"].includes(v.severity)).map(([name,v])=>({name,severity:v.severity,isDirect:v.isDirect,range:v.range,fixAvailable:v.fixAvailable}))},null,2));'
       - name: Install isolated browser test dependency
         run: |
           npm install --prefix "$RUNNER_TEMP/createinvite-browser" --no-save --no-package-lock playwright@1.56.1
