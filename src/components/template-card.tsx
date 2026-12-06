@@ -15,7 +15,7 @@ export default function TemplateCard({ template, favorite, onFavorite, favoriteB
   const startFromTemplate = useDraftStore((s) => s.startFromTemplate);
   const draft = {
     ...DEFAULT_DRAFT,
-    ...draftFromTemplate(template.id),
+    ...draftFromTemplate(template.id,template),
     message: "",
     rsvp: "",
   };
@@ -60,7 +60,7 @@ export default function TemplateCard({ template, favorite, onFavorite, favoriteB
         </Link>
         <Link
           href={`/create/details?template=${template.id}`}
-          onClick={() => startFromTemplate(template.id)}
+          onClick={() => startFromTemplate(template.id,template)}
           className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-light-primary px-gutter-md py-2.5 text-center font-label text-label-md text-light-on-primary transition-colors duration-150 hover:bg-light-primary-container"
         >
           Use design
