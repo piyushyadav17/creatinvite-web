@@ -8,8 +8,9 @@ import { DEFAULT_DRAFT, draftFromTemplate, useDraftStore } from "@/lib/draft-sto
 import type { Template } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
-export default function TemplateCard({ template }: { template: Template }) {
-  const favorite = useDraftStore((state) => state.favoriteTemplateIds.includes(template.id));
+export default function TemplateCard({ template, favorite, onFavorite, favoriteBusy=false }: { template: Template; favorite?: boolean; onFavorite?: (id:string)=>void; favoriteBusy?:boolean }) {
+  const localFavorite = useDraftStore((state) => state.favoriteTemplateIds.includes(template.id));
+  const selected = favorite ?? localFavorite;
   const toggleFavorite = useDraftStore((state) => state.toggleFavorite);
   const startFromTemplate = useDraftStore((s) => s.startFromTemplate);
   const draft = {
@@ -35,12 +36,13 @@ export default function TemplateCard({ template }: { template: Template }) {
         </span>
         <button
           type="button"
-          aria-label={`${favorite ? "Remove favorite" : "Favorite"} ${template.name}`}
-          aria-pressed={favorite}
-          onClick={() => toggleFavorite(template.id)}
+          aria-label={`${selected ? "Remove favorite" : "Favorite"} ${template.name}`}
+          aria-pressed={selected}
+          disabled={favoriteBusy}
+          onClick={() => onFavorite ? onFavorite(template.id) : toggleFavorite(template.id)}
           className="absolute right-gutter-md top-gutter-md flex h-11 w-11 items-center justify-center rounded-full bg-light-surface-container-lowest/90 text-light-on-surface shadow-sm transition-colors duration-150 hover:bg-light-surface-container-lowest"
         >
-          <Heart className={cn("h-4 w-4", favorite && "fill-light-error text-light-error")} aria-hidden="true" />
+          <Heart className={cn("h-4 w-4", selected && "fill-light-error text-light-error")} aria-hidden="true" />
         </button>
       </div>
       <div className="flex flex-col gap-1">
