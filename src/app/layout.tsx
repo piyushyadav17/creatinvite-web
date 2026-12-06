@@ -4,7 +4,7 @@ import DraftHydration from "@/components/draft-hydration";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://createinvite.in"),
+  metadataBase: new URL("https://www.createinvite.in"),
   openGraph: { type: "website", siteName: "CreateInvite", title: "Create beautiful digital invitations", description: "Personalize invitations in English or Hindi and share on WhatsApp.", images: ["/images/createinvite-icon.png"] },
   title: {
     default: "CreateInvite | Beautiful digital invitations for every celebration",
