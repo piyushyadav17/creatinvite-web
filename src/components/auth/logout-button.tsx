@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { toast } from "sonner";
+import {clearDeviceDraft} from "@/lib/device-draft";
 import { logout } from "./auth-actions";
 import { useDraftStore, DEFAULT_DRAFT } from "@/lib/draft-store";
 
@@ -15,6 +16,7 @@ export default function LogoutButton({ redirectTo = "/" }: { redirectTo?: "/" | 
       if (result.error) { toast.error(result.error); return; }
       useDraftStore.setState({ draft: { ...DEFAULT_DRAFT }, activeDraftId: null, seededTemplateId: null, savedDrafts: [], favoriteTemplateIds: [], cloudSaved: null, undoStack: [], redoStack: [] });
       useDraftStore.persist?.clearStorage();
+      clearDeviceDraft();
       window.location.assign(redirectTo);
     } catch {
       toast.error("Unable to sign out. Try again.");
