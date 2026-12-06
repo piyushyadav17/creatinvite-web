@@ -20,14 +20,14 @@ const QUICK_LINKS = [
 ];
 
 const INVITATION_LINKS = [
-  { href: "/templates?event=wedding", label: "Wedding Invitations" },
-  { href: "/templates?event=engagement", label: "Engagement Invitations" },
-  { href: "/templates?event=haldi", label: "Haldi Invitations" },
-  { href: "/templates?event=birthday", label: "Birthday Invitations" },
-  { href: "/templates?event=anniversary", label: "Anniversary Invitations" },
-  { href: "/templates?event=baby-shower", label: "Baby Shower" },
-  { href: "/templates?event=housewarming", label: "Housewarming" },
-  { href: "/templates?event=mehendi", label: "Mehendi Invitations" },
+  { href: "/occasions/wedding", label: "Wedding Invitations" },
+  { href: "/occasions/engagement", label: "Engagement Invitations" },
+  { href: "/occasions/haldi", label: "Haldi Invitations" },
+  { href: "/occasions/birthday", label: "Birthday Invitations" },
+  { href: "/occasions/anniversary", label: "Anniversary Invitations" },
+  { href: "/occasions/baby-shower", label: "Baby Shower" },
+  { href: "/occasions/housewarming", label: "Housewarming" },
+  { href: "/occasions/mehendi", label: "Mehendi Invitations" },
   { href: "/create", label: "Personalized Invitations" },
 ];
 
