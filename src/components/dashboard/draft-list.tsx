@@ -1,4 +1,5 @@
 "use client";
+import {useConfirmation} from "@/components/confirmation-provider";
 import Link from "next/link";
 import PublicLinkActions from "@/components/invitation/public-link-actions";
 import {useState,useEffect,useRef} from "react";
@@ -11,6 +12,7 @@ import InvitationCard from "@/components/invitation-card";
 import OtpForm from "@/components/auth/otp-form";
 import {customerProfileStatus} from "@/components/auth/otp-actions";
 export default function DraftList(){
+ const confirm=useConfirmation();
  const [items,setItems]=useState<SavedInvitation[]>([]);
  const [query,setQuery]=useState("");
  const [filter,setFilter]=useState<"all"|"draft"|"published">("all");
@@ -36,9 +38,10 @@ export default function DraftList(){
  useEffect(()=>{const timer=window.setTimeout(()=>void load(0,{query:"",filter:"all"}),0);return ()=>window.clearTimeout(timer);},[]);
  async function mutate(kind:"duplicate"|"remove"|"import"|"publish"|"unpublish",item:SavedInvitation){
   if(lock.current)return;
-  if(kind==="remove"&&!window.confirm("Permanently delete this invitation? This cannot be undone."))return;
-  if(kind==="publish"&&!window.confirm("Publish this saved invitation? Anyone with the link can view the details, including RSVP contact text."))return;
-  if(kind==="unpublish"&&!window.confirm("Disable the public invitation link?"))return;
+  if(kind==="remove"&&!await confirm({title:"Delete invitation?",description:"This permanently deletes the saved invitation. This action cannot be undone.",confirmLabel:"Delete invitation",danger:true}))return;
+  if(kind==="publish"&&!await confirm({title:"Publish invitation?",description:"Anyone with the link can view the saved invitation details, including RSVP contact text.",confirmLabel:"Publish invitation"}))return;
+  if(kind==="unpublish"&&!await confirm({title:"Unpublish invitation?",description:"Guests will no longer be able to open the public link. Your saved design will remain in your account.",confirmLabel:"Unpublish",danger:true}))return;
+  if(lock.current)return;
   lock.current=true;setBusy(true);
   try{
    const result=kind==="publish"?await publishInvitation(item.id):kind==="unpublish"?await unpublishInvitation(item.id):kind==="remove"?await removeInvitation(item.id):await saveInvitation(kind==="import"&&/^[0-9a-f-]{36}$/i.test(item.id)?item.id:crypto.randomUUID(),item.draft);
