@@ -42,6 +42,7 @@ export default function Hero() {
             </Link>
           </div>
 
+          <Link href="/resume" className="self-start font-label text-label-md text-light-on-surface-variant underline underline-offset-4">Already saved a design? Resume invitation</Link>
           <ul className="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-sm border-t border-light-outline-variant pt-gutter-md text-light-on-surface-variant">
             {TRUST.map(({ icon: Icon, label }) => (
               <li key={label} className="flex items-center gap-gutter-xs font-body text-body-sm">
