@@ -146,8 +146,8 @@ export const PRICING = [
 
 export const FAQS = [
   { q: "Can I start designing before signing up?", a: "Yes! You can pick a template and customize it immediately. Sign in only when you want to save a draft or manage invitations." },
-  { q: "When will RSVP management be available?", a: "RSVP management is currently marked Coming Soon and will be introduced alongside our Premium plan." },
-  { q: "Can I write my invitation in Hindi?", a: "Absolutely. Every template supports English, हिन्दी (Devanagari) and bilingual text with balanced spacing." },
+  { q: "How does RSVP work?", a: "Published invitations can collect guest responses. Sign in and open Guests, RSVP & analytics from My Invitations." },
+  { q: "Can I write my invitation in Hindi?", a: "Absolutely. You can enter English, हिन्दी (Devanagari) or bilingual text. Preview the design before downloading or publishing." },
   { q: "How do I share my invitation?", a: "Download a PNG, JPG or PDF, or send your shareable invitation webpage straight to WhatsApp in one tap." },
 ];
 
@@ -160,7 +160,7 @@ export const FEATURES = [
   { icon: "globe", title: "Shareable digital webpages", body: "Include event schedules, Google Maps directions, photos, and countdowns." },
   { icon: "save", title: "Save drafts and continue later", body: "Start designing right away and sign in only when you want to save." },
   { icon: "wand", title: "No design skills needed", body: "Smart typography and spacing keep long names balanced automatically." },
-  { icon: "users", title: "RSVP functionality", body: "Track guest attendance and meal preferences directly from your invitation link. Coming Soon." },
+  { icon: "users", title: "RSVP functionality", body: "Collect guest attendance responses and manage them from My Invitations." },
 ];
 
 export const NAV_LINKS = [
