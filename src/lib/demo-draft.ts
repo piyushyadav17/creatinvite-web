@@ -1,0 +1,2 @@
+import type {InvitationDraft} from "@/lib/draft-store";
+export const DEMO_DRAFT:InvitationDraft={event:"wedding",templateId:"udaipur-heritage-vivah",heading:"Together with our families",names:"Aarav & Ananya",message:"Join us as we celebrate a beautiful new beginning.",dateTime:"14 February 2028 · 6:00 PM IST",eventAt:"2028-02-14T12:30:00.000Z",venue:"Sample garden venue, Jaipur",rsvp:"",font:"serif",align:"center",paper:"ivory"};

@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import {rememberGallery,restoreGallery} from "@/lib/gallery-return";
+import { useEffect,useMemo, useState } from "react";
 import {useCloudFavorites} from "@/lib/use-cloud-favorites";
 import { Search, SlidersHorizontal } from "lucide-react";
 import TemplateCard from "@/components/template-card";
@@ -29,7 +30,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
   );
 }
 
-export default function TemplateGallery({ initialEvent, templates, initialFavorites=false }: { initialEvent: EventId | "all"; templates:Template[];initialFavorites?:boolean }) {
+export default function TemplateGallery({ initialEvent, templates, initialFavorites=false,restore=false }: { initialEvent: EventId | "all"; templates:Template[];initialFavorites?:boolean;restore?:boolean }) {
   const favorites=useCloudFavorites();
   const [favoritesOnly,setFavoritesOnly]=useState(initialFavorites);
   const [showStyles, setShowStyles] = useState(false);
@@ -40,6 +41,7 @@ export default function TemplateGallery({ initialEvent, templates, initialFavori
   const [event, setEvent] = useState<EventId | "all">(initialEvent);
   const [style, setStyle] = useState<string>("All Styles");
 
+  useEffect(()=>{if(!restore)return;const timer=window.setTimeout(()=>{const saved=restoreGallery();if(!saved)return;setEvent(saved.event);setQuery(saved.query);setTier(saved.tier);setSort(saved.sort);setStyle(saved.style);setFavoritesOnly(saved.favoritesOnly);setLimit(saved.limit);setShowStyles(saved.style!=="All Styles");},0);return()=>window.clearTimeout(timer)},[restore]);
   const eventFilters=[...TEMPLATE_EVENT_FILTERS,...Array.from(new Map(templates.filter(t=>!TEMPLATE_EVENT_FILTERS.some(f=>f.id===t.event)).map(t=>[t.event,{id:t.event,label:t.eventLabel}])).values())];
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -67,6 +69,7 @@ export default function TemplateGallery({ initialEvent, templates, initialFavori
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-light-on-surface-variant" aria-hidden="true" />
           <input
             type="search"
+            maxLength={120}
             value={query}
             onChange={(e) => {setQuery(e.target.value);setLimit(12);}}
             placeholder="Search wedding, haldi, floral, minimal, Hindi..."
@@ -114,9 +117,9 @@ export default function TemplateGallery({ initialEvent, templates, initialFavori
       </p>
 
       {results.length > 0 ? (
-        <div className="grid gap-gutter-lg sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 lg:grid-cols-3">
           {results.slice(0,limit).map((template) => (
-            <TemplateCard key={template.id} template={template} favorite={favorites.ids.includes(template.id)} favoriteBusy={favorites.busy} onFavorite={id=>void favorites.toggle(id)} />
+            <TemplateCard key={template.id} template={template} onPreview={()=>rememberGallery({event,query,tier,sort,style,favoritesOnly,limit})} favorite={favorites.ids.includes(template.id)} favoriteBusy={favorites.busy} onFavorite={id=>void favorites.toggle(id)} />
           ))}
         </div>
       ) : (

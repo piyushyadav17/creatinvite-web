@@ -91,13 +91,13 @@ export default function EditorPanel({catalog}:{catalog:Template[]}) {
   const paperIsFixed = current.theme === "night";
 
   return (
-    <div className="mt-section-sm grid min-w-0 gap-section-sm lg:grid-cols-[1fr_1.1fr]">
+    <div className="mt-section-sm grid min-w-0 gap-section-sm pb-24 lg:pb-0 lg:grid-cols-[1fr_1.1fr]">
       <div className="order-2 flex min-w-0 flex-col gap-gutter-xl lg:order-1">
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Design history">
           <button type="button" disabled={!canUndo} onClick={undo} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-light-outline px-4 disabled:opacity-40"><Undo2 className="size-4" aria-hidden="true"/> Undo</button>
           <button type="button" disabled={!canRedo} onClick={redo} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-light-outline px-4 disabled:opacity-40"><Redo2 className="size-4" aria-hidden="true"/> Redo</button>
         </div>
-        <Group title="Template" hint="Switching templates keeps the text you have written.">
+        <div className="rounded-xl border border-light-outline-variant bg-white p-4"><p className="mb-3 font-headline text-headline-md">Design</p><Group title="Template" hint="Switching templates keeps the text you have written.">
           {options.map((t) => (
             <Option
               key={t.id}
@@ -108,7 +108,7 @@ export default function EditorPanel({catalog}:{catalog:Template[]}) {
             />
           ))}
         </Group>
-        <Group title="Typography">
+        </div><div className="rounded-xl border border-light-outline-variant bg-white p-4"><p className="mb-3 font-headline text-headline-md">Text styling</p><Group title="Typography">
           <Option value="serif" current={draft.font} label="Serif" onSelect={(font) => update({ font })} />
           <Option value="sans" current={draft.font} label="Sans" onSelect={(font) => update({ font })} />
         </Group>
@@ -123,7 +123,7 @@ export default function EditorPanel({catalog}:{catalog:Template[]}) {
             <AlignRight className="h-4 w-4" /> Right
           </Option>
         </Group>
-        <Group
+        </div><div className="rounded-xl border border-light-outline-variant bg-white p-4"><p className="mb-3 font-headline text-headline-md">Colors</p><Group
           title="Paper color"
           hint={paperIsFixed ? "This template uses a fixed deep-night paper. Pick another template to change it." : undefined}
         >
@@ -141,12 +141,12 @@ export default function EditorPanel({catalog}:{catalog:Template[]}) {
             </Option>
           ))}
         </Group>
-        <details className="rounded-xl border border-light-outline-variant p-3"><summary className="min-h-11 cursor-pointer font-label text-label-lg">More design options & photos</summary><AdvancedControls draft={draft} update={update}/></details>
+        </div><details className="rounded-xl border border-light-outline-variant p-3"><summary className="min-h-11 cursor-pointer font-label text-label-lg">More design options & photos</summary><AdvancedControls draft={draft} update={update}/></details>
         <DeviceDraftControls mode="save"/>
-        <div className="flex flex-col gap-gutter-sm sm:flex-row">
+        <div className="fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-light-outline-variant bg-light-surface px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-lg lg:static lg:border-0 lg:p-0 lg:shadow-none">
           <Link
             href="/preview"
-            className="inline-flex flex-1 items-center justify-center rounded-full bg-light-primary px-gutter-xl py-3 font-label text-label-lg text-light-on-primary transition-colors hover:bg-light-primary-container"
+            className="inline-flex flex-1 items-center justify-center rounded-full bg-light-primary min-h-11 px-3 py-3 text-center font-label text-label-md text-light-on-primary transition-colors hover:bg-light-primary-container"
           >
             Preview Invitation
           </Link>

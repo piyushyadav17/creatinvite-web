@@ -173,6 +173,8 @@ export default function SiteHeader() {
             </button>
             {mobileInvitationsOpen && <div id="mobile-invitations-menu" className="rounded-xl border border-light-outline-variant bg-light-surface p-2"><InvitationLinks onSelect={closeMenus}/></div>}
             {LINKS.map(link => <Link key={link.href} href={link.href} onClick={closeMenus} className="flex min-h-11 items-center font-label text-label-lg text-light-on-surface">{link.label}</Link>)}
+            <Link href="/dashboard" onClick={closeMenus} className="flex min-h-11 items-center font-label text-label-lg">My Invitations</Link>
+            <Link href="/demo" onClick={closeMenus} className="flex min-h-11 items-center font-label text-label-lg">Live Demo</Link>
             <Link href="/resume" onClick={closeMenus} className="flex min-h-11 items-center font-label text-label-lg">Resume invitation</Link>
             <div className="mt-2 flex items-center gap-gutter-md border-t border-light-outline-variant pt-gutter-md">
               <AccountLink onClick={closeMenus} className="font-label text-label-lg text-light-on-surface"/>

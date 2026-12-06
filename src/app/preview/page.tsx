@@ -13,16 +13,16 @@ export const metadata: Metadata = {
 export default async function PreviewPage({
   searchParams,
 }: {
-  searchParams: Promise<{ template?: string }>;
+  searchParams: Promise<{ template?: string; return?:string }>;
 }) {
-  const { template } = await searchParams;
+  const { template, return:returnFrom } = await searchParams;
   const sampleTemplate = template?(await getActiveCatalog()).find(t=>t.id===template):undefined;
   if(template&&!sampleTemplate)notFound();
 
   return (
     <>
       {sampleTemplate ? (
-        <FlowHeader backHref="/templates" backLabel="Back to templates" step="Template preview" />
+        <FlowHeader backHref={returnFrom==="gallery"?"/templates?restore=1":"/templates"} backLabel="Back to templates" step="Template preview" />
       ) : (
         <FlowHeader backHref="/editor" backLabel="Back to editor" step="Preview" />
       )}
@@ -30,7 +30,7 @@ export default async function PreviewPage({
         <h1 className="text-center font-display text-display-md-mobile text-balance md:text-display-md">
           {sampleTemplate ? "Template preview" : "Your invitation is ready"}
         </h1>
-        <PreviewActions sampleTemplate={sampleTemplate} />
+        <PreviewActions sampleTemplate={sampleTemplate} galleryReturn={returnFrom==="gallery"?"/templates?restore=1":"/templates"} />
       </main>
     </>
   );

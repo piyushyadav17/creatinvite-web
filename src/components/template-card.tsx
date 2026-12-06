@@ -1,6 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import {useRouter} from "next/navigation";
+import {useConfirmation} from "@/components/confirmation-provider";
+import {hasWorkingChanges} from "@/lib/confirm-new-design";
+import {trackPublicFunnel} from "@/lib/customer-funnel";
 import {priceLabel} from "@/lib/catalog-meta";
 import { Heart } from "lucide-react";
 import InvitationCard from "@/components/invitation-card";
@@ -8,7 +12,8 @@ import { DEFAULT_DRAFT, draftFromTemplate, useDraftStore } from "@/lib/draft-sto
 import type { Template } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
-export default function TemplateCard({ template, favorite, onFavorite, favoriteBusy=false }: { template: Template; favorite?: boolean; onFavorite?: (id:string)=>void; favoriteBusy?:boolean }) {
+export default function TemplateCard({ template, favorite, onFavorite, favoriteBusy=false,onPreview }: { template: Template; favorite?: boolean; onFavorite?: (id:string)=>void; favoriteBusy?:boolean;onPreview?:()=>void }) {
+  const confirm=useConfirmation();const router=useRouter();
   const localFavorite = useDraftStore((state) => state.favoriteTemplateIds.includes(template.id));
   const selected = favorite ?? localFavorite;
   const toggleFavorite = useDraftStore((state) => state.toggleFavorite);
@@ -21,9 +26,9 @@ export default function TemplateCard({ template, favorite, onFavorite, favoriteB
   };
 
   return (
-    <article className="group flex flex-col gap-gutter-md rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md shadow-paper transition-all duration-250 ease-card-lift hover:-translate-y-1 hover:shadow-paper-lift">
+    <article className="group flex h-full min-w-0 flex-col gap-3 rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-3 shadow-paper transition-shadow duration-200 motion-safe:hover:-translate-y-1 hover:shadow-paper-lift sm:p-gutter-md">
       <div className="relative">
-        <InvitationCard draft={draft} compact className="aspect-[4/5] [&>div]:justify-center" />
+        <InvitationCard draft={draft} compact className="min-h-[260px] [&>div]:justify-center" />
         <span
           className={cn(
             "absolute left-gutter-md top-gutter-md rounded-full px-3 py-1 font-label text-label-sm uppercase tracking-wider",
@@ -51,16 +56,16 @@ export default function TemplateCard({ template, favorite, onFavorite, favoriteB
           {template.eventLabel} • {template.styles.slice(0, 2).join(", ")}
         </p>
       </div>
-      <div className="flex gap-gutter-sm">
+      <div className="mt-auto grid grid-cols-1 gap-2 sm:grid-cols-2">
         <Link
-          href={`/preview?template=${template.id}`}
+          href={`/preview?template=${template.id}${onPreview?"&return=gallery":""}`} onClick={()=>{onPreview?.();trackPublicFunnel("template_preview")}}
           className="flex min-h-11 flex-1 items-center justify-center rounded-full border border-light-outline px-gutter-md py-2.5 text-center font-label text-label-md text-light-on-surface transition-colors duration-150 hover:bg-light-surface-container-low"
         >
           Preview
         </Link>
         <Link
           href={`/create/details?template=${template.id}`}
-          onClick={() => startFromTemplate(template.id,template)}
+          onClick={async e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(hasWorkingChanges()&&!await confirm({title:"Start a new invitation?",description:"Your current working design will be replaced. Saved account and device copies will stay available.",confirmLabel:"Start new design"}))return;trackPublicFunnel("invitation_create");startFromTemplate(template.id,template);router.push("/create/details?template="+encodeURIComponent(template.id));}}
           className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-light-primary px-gutter-md py-2.5 text-center font-label text-label-md text-light-on-primary transition-colors duration-150 hover:bg-light-primary-container"
         >
           Use design

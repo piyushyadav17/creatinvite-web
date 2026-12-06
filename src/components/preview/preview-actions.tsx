@@ -1,10 +1,12 @@
 "use client";
 
+import {useRouter} from "next/navigation";
+import {hasWorkingChanges} from "@/lib/confirm-new-design";
 import {useConfirmation} from "@/components/confirmation-provider";
 import { useRef, useState } from "react";
 import OtpForm from "@/components/auth/otp-form";
 import PublicLinkActions from "@/components/invitation/public-link-actions";
-import { saveInvitation, publishInvitation, unpublishInvitation } from "@/lib/invitation-actions";
+import { saveInvitation, autosaveInvitation, publishInvitation, unpublishInvitation } from "@/lib/invitation-actions";
 import { customerProfileStatus } from "@/components/auth/otp-actions";
 import Link from "next/link";
 import { Download, MessageCircle, Save } from "lucide-react";
@@ -32,15 +34,16 @@ function fileNameFor(names: string, format: DownloadFormat) {
  * `sampleTemplateId` set: a read-only sample of a gallery template that never
  * touches the working draft. Otherwise: the working draft with export and save.
  */
-export default function PreviewActions({ sampleTemplate }: { sampleTemplate?: Template }) {
+export default function PreviewActions({ sampleTemplate,galleryReturn="/templates" }: { sampleTemplate?: Template;galleryReturn?:string }) {
   return sampleTemplate ? (
-    <TemplateSample template={sampleTemplate} />
+    <TemplateSample template={sampleTemplate} galleryReturn={galleryReturn} />
   ) : (
     <DraftPreview />
   );
 }
 
-function TemplateSample({ template }: { template: Template }) {
+function TemplateSample({ template,galleryReturn }: { template: Template;galleryReturn:string }) {
+  const confirm=useConfirmation();const router=useRouter();
   const startFromTemplate = useDraftStore((state) => state.startFromTemplate);
 
   return (
@@ -56,13 +59,13 @@ function TemplateSample({ template }: { template: Template }) {
         <div className="flex flex-wrap gap-gutter-sm">
           <Link
             href={`/create/details?template=${template.id}`}
-            onClick={() => startFromTemplate(template.id,template)}
+            onClick={async e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(hasWorkingChanges()&&!await confirm({title:"Start a new invitation?",description:"Your current working design will be replaced. Your saved copies remain available.",confirmLabel:"Start new design"}))return;startFromTemplate(template.id,template);router.push("/create/details?template="+encodeURIComponent(template.id));}}
             className="inline-flex items-center justify-center rounded-full bg-light-primary px-gutter-lg py-3 font-label text-label-lg text-light-on-primary transition-colors hover:bg-light-primary-container"
           >
             Customize this template
           </Link>
           <Link
-            href="/templates"
+            href={galleryReturn}
             className="inline-flex items-center justify-center rounded-full border border-light-outline px-gutter-lg py-3 font-label text-label-lg transition-colors hover:bg-light-surface-container-low"
           >
             Browse templates
@@ -112,6 +115,7 @@ function DraftPreview() {
       await document.fonts.ready;
       await Promise.all(Array.from(element.querySelectorAll("img"), (image) => image.decode()));
       const pages=Array.from(element.querySelectorAll<HTMLElement>("[data-card-page]"));
+      if(!pages.length)throw new Error("No invitation pages");
       const imageOptions={pixelRatio:3,cacheBust:true,backgroundColor:"#ffffff"};
       if(format==="PDF"){
         const {jsPDF}=await import("jspdf");
@@ -148,7 +152,8 @@ function DraftPreview() {
       const state=useDraftStore.getState();
       const id=state.activeDraftId && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(state.activeDraftId)?state.activeDraftId:crypto.randomUUID();
       useDraftStore.setState({activeDraftId:id});
-      const result=await saveInvitation(id,state.draft);
+      const saved=state.cloudSaved?.id===id?state.cloudSaved:null;
+      const result=saved?await autosaveInvitation(id,state.draft,saved.updatedAt):await saveInvitation(id,state.draft);
       if(!result.item){toast.error(result.error||"Unable to save.");return;}
       useDraftStore.getState().setCloudSaved(result.item);
       if(publish){const published=await publishInvitation(id);if(!published.slug){toast.error(published.error||"Unable to publish.");return;}useDraftStore.getState().setCloudSaved({...result.item,status:"published",slug:published.slug});toast.success("Invitation published.");}
@@ -186,7 +191,7 @@ function DraftPreview() {
             Download your invitation
           </h2>
           <p className="font-body text-body-sm leading-relaxed text-light-on-surface-variant">
-            Export a crisp image for sharing or a print-ready page.
+            Download a static copy for WhatsApp or printing. Changes you make later will not update previously downloaded files.
           </p>
           <div className="flex flex-wrap gap-gutter-sm">
             {DOWNLOADS.map((format) => (

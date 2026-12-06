@@ -35,6 +35,7 @@ export default function DetailsForm({ templateId,definition }: { templateId?: st
       e.preventDefault();
       setValidationError(error || "Please complete the required event details.");
       form?.reportValidity();
+      const invalid=form?.querySelector<HTMLElement>(":invalid");if(invalid){invalid.scrollIntoView({block:"center"});invalid.focus();}
     } else setValidationError("");
   }
 
@@ -106,7 +107,7 @@ export default function DetailsForm({ templateId,definition }: { templateId?: st
         </div>
       </form>
 
-      <div className="lg:sticky lg:top-24 lg:self-start">
+      <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
         <InvitationBook draft={draft} className="mx-auto max-w-md" />
       </div>
     </div>
