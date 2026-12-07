@@ -155,7 +155,7 @@ export const useDraftStore = create<DraftState>()(
       savedDrafts: [],
       favoriteTemplateIds: [],
       toggleFavorite: (templateId) => {
-        if (!isTemplateId(templateId)&&!isCustomTemplate(templateId)) return;
+        if (!/^[a-z0-9-]{1,100}$/.test(templateId)) return;
         set(({ favoriteTemplateIds }) => {
           const ids = readBrowserFavorites(favoriteTemplateIds);
           const next = ids.includes(templateId) ? ids.filter(id => id !== templateId) : [...ids, templateId];

@@ -73,6 +73,17 @@ export async function removeInvitation(id:string):Promise<{success?:boolean;erro
  }catch{return {error:"Unable to remove invitation."};}
 }
 
+/** Published invitations must be unpublished before the existing draft-only delete policy allows removal. */
+export async function deleteSavedInvitation(id:string,wasPublished:boolean=false):Promise<{success?:boolean;error?:string;unpublished?:boolean}>{
+ if(wasPublished){
+  const result=await unpublishInvitation(id);
+  if(!result.success)return {error:result.error||"Unable to unpublish the invitation."};
+  const deleted=await removeInvitation(id);
+  return deleted.success?deleted:{unpublished:true,error:"Invitation unpublished, but deletion failed. You can retry deleting the draft."};
+ }
+ return removeInvitation(id);
+}
+
 export async function publishInvitation(id:string):Promise<{slug?:string;error?:string}>{
  if(!z.uuid().safeParse(id).success)return {error:"Invalid invitation."};
  try{const auth=await owner();if(!auth)return {error:"Sign in and complete your profile first."};const result=await auth.client.rpc("publishInvitation",{p_id:id});return result.error||typeof result.data!=="string"||!/^[a-f0-9]{32}$/.test(result.data)?{error:"Unable to publish. Check your invitation details."}:{slug:result.data};}catch{return {error:"Unable to publish. Try again."};}

@@ -28,7 +28,7 @@ export default async function TemplatesPage({
         <p className="mt-gutter-sm font-body text-body-lg text-light-on-surface-variant">
           Discover beautiful designs for every celebration.
         </p>
-        {templates ? <TemplateGallery key={initialEvent+":"+String(restore==="1")} initialEvent={initialEvent} templates={templates} initialFavorites={favorites==="1"} restore={restore==="1"} /> : <div role="alert" className="mt-8 rounded-xl border border-light-outline-variant p-6 text-center"><p>We could not load invitation designs right now. Your saved invitations are safe.</p><Link href="/templates" className="mt-4 inline-flex min-h-12 items-center rounded-full bg-light-primary px-6 text-light-on-primary">Try again</Link></div>}
+        {templates ? <TemplateGallery key={initialEvent+":"+String(favorites==="1")+":"+String(restore==="1")} initialEvent={initialEvent} templates={templates} initialFavorites={favorites==="1"} restore={restore==="1"} /> : <div role="alert" className="mt-8 rounded-xl border border-light-outline-variant p-6 text-center"><p>We could not load invitation designs right now. Your saved invitations are safe.</p><Link href="/templates" className="mt-4 inline-flex min-h-12 items-center rounded-full bg-light-primary px-6 text-light-on-primary">Try again</Link></div>}
       </main>
       <SiteFooter />
     </>

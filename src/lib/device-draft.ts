@@ -8,4 +8,4 @@ export function saveDeviceDraft(draft:InvitationDraft){
  const parsed=invitationSchema.safeParse(draft);if(!parsed.success)return false;
  try{localStorage.setItem(KEY,JSON.stringify({savedAt:Date.now(),draft:parsed.data}));return true;}catch{return false;}
 }
-export function clearDeviceDraft(){try{localStorage.removeItem(KEY);}catch{}}
+export function clearDeviceDraft(){try{localStorage.removeItem(KEY);return true;}catch{return false;}}
