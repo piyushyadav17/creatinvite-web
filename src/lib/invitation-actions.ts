@@ -53,6 +53,17 @@ export async function listInvitations(page=0,search="",status:"all"|"draft"|"pub
   return {items:items.filter((x):x is SavedInvitation=>x!==null),more:result.data.length>24};
  }catch{return {error:"Unable to load invitations. Please try again."};}
 }
+/** Small owner-scoped homepage list; invalid legacy rows do not hide readable invitations. */
+export async function listRecentInvitations():Promise<{items?:SavedInvitation[];error?:string}>{
+ try{
+  const auth=await owner();if(!auth)return {error:"Please sign in to view invitations."};
+  const result=await auth.client.from("invitations").select("id,content,updatedAt,status,invitationLinks(slug,isActive)").eq("userId",auth.id).in("status",["draft","published"]).order("updatedAt",{ascending:false}).order("id",{ascending:false}).limit(6);
+  if(result.error)return {error:"Unable to load invitations."};
+  const items=result.data.map(rowToItem).filter((item):item is SavedInvitation=>item!==null).slice(0,3);
+  if(result.data.length&&!items.length)return {error:"Open your invitations to review saved records."};
+  return {items};
+ }catch{return {error:"Unable to load invitations."};}
+}
 export async function removeInvitation(id:string):Promise<{success?:boolean;error?:string}>{
  if(!z.uuid().safeParse(id).success)return {error:"Invalid invitation."};
  try{

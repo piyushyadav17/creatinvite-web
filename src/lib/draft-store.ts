@@ -118,6 +118,19 @@ export function sampleDraftFromTemplate(templateId: string,definition?:Template)
   return freshDraftFromTemplate(templateId,definition);
 }
 
+const FAVORITES_STORAGE_KEY = "createinvite-browser-favorites-v1";
+function readBrowserFavorites(fallback: string[]): string[] {
+  try {
+    const raw = localStorage.getItem(FAVORITES_STORAGE_KEY);
+    if (raw === null) return fallback;
+    const value: unknown = JSON.parse(raw);
+    return Array.isArray(value) ? [...new Set(value.filter((id): id is string => typeof id === "string" && /^[a-z0-9-]{1,100}$/.test(id)))] : fallback;
+  } catch { return fallback; }
+}
+function persistBrowserFavorites(ids: string[]) {
+  try { localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(ids)); } catch { /* Session storage remains a fallback. */ }
+}
+
 function createId() {
   return (
     globalThis.crypto?.randomUUID?.() ??
@@ -143,11 +156,12 @@ export const useDraftStore = create<DraftState>()(
       favoriteTemplateIds: [],
       toggleFavorite: (templateId) => {
         if (!isTemplateId(templateId)&&!isCustomTemplate(templateId)) return;
-        set(({ favoriteTemplateIds }) => ({
-          favoriteTemplateIds: favoriteTemplateIds.includes(templateId)
-            ? favoriteTemplateIds.filter((id) => id !== templateId)
-            : [...favoriteTemplateIds, templateId],
-        }));
+        set(({ favoriteTemplateIds }) => {
+          const ids = readBrowserFavorites(favoriteTemplateIds);
+          const next = ids.includes(templateId) ? ids.filter(id => id !== templateId) : [...ids, templateId];
+          persistBrowserFavorites(next);
+          return { favoriteTemplateIds: next };
+        });
       },
 
       update: (patch) => set((state) => ({ draft: { ...state.draft, ...patch }, undoStack:[...state.undoStack,state.draft].slice(-30),redoStack:[] })),
@@ -233,7 +247,9 @@ export const useDraftStore = create<DraftState>()(
         favoriteTemplateIds,
       }),
       onRehydrateStorage: () => () => {
-        useDraftStore.setState({ hydrated: true });
+        const favorites = readBrowserFavorites(useDraftStore.getState().favoriteTemplateIds);
+        persistBrowserFavorites(favorites);
+        useDraftStore.setState({ hydrated: true, favoriteTemplateIds: favorites });
       },
     },
   ),
