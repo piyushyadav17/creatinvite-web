@@ -276,4 +276,4 @@ body {
 }
 
 /* Keep the help button out of the optional consent dialog. */
-body:has(.createinvite-consent-banner) .createinvite-whatsapp { display: none; }
+body:has(.createinvite-consent-banner) .createinvite-whatsapp[data-whatsapp-placement="floating"] { display: none; }

@@ -28,6 +28,28 @@ try{
   }
   console.log("Responsive overflow smoke passed:",width);
  }
+ // Check that the fixed support button docks into normal footer layout.
+ for (const width of [320,390,768,1024,1440,1920]) {
+  await page.setViewportSize({width,height:844});
+  await open("/");
+  const floating=page.locator('[data-whatsapp-placement="floating"]');
+  const docked=page.locator('[data-whatsapp-placement="footer"]');
+  await floating.waitFor({state:"visible"});
+  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+  await floating.waitFor({state:"hidden"});
+  await docked.waitFor({state:"visible"});
+  await docked.scrollIntoViewIfNeeded();
+  assert.equal(await docked.evaluate(el=>getComputedStyle(el).position),"static");
+  const chat=await docked.boundingBox();
+  const tagline=await page.getByText("Made with care for celebrations everywhere.",{exact:true}).boundingBox();
+  assert(chat&&tagline);
+  assert(chat.x>=tagline.x+tagline.width||chat.y>=tagline.y+tagline.height||tagline.x>=chat.x+chat.width||tagline.y>=chat.y+chat.height,"Footer chat overlaps tagline at "+width);
+  assert(await docked.evaluate(el=>{const r=el.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest("a")===el;}),"Footer WhatsApp link is covered at "+width);
+  await noOverflow("Footer @"+width);
+  await page.evaluate(()=>window.scrollTo(0,0));
+  await floating.waitFor({state:"visible"});
+ }
+ console.log("WhatsApp footer overlap and scroll restoration passed at six widths");
  await page.setViewportSize({width:390,height:844});
  for (const path of ["/", "/pricing"]) {
   await open(path);

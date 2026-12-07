@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
 import { Logo } from "@/components/site-header";
+import WhatsAppSupport from "@/components/whatsapp-support";
 
 const CONTACT = {phone:"+91 99102 22330",email:"createinvite.support@gmail.com"};
 
@@ -54,7 +55,7 @@ function FooterColumn({
 
 export default function SiteFooter() {
   return (
-    <footer className="border-t border-light-outline-variant bg-light-surface-container-lowest">
+    <footer data-site-footer className="border-t border-light-outline-variant bg-light-surface-container-lowest">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-section-sm px-gutter-md pt-section-sm pb-gutter-xl sm:grid-cols-2 lg:grid-cols-4 lg:gap-gutter-xl lg:px-gutter-xl">
         <div className="flex flex-col items-start gap-gutter-lg">
           <Logo />
@@ -95,7 +96,7 @@ export default function SiteFooter() {
       </div>
 
       <div className="mx-auto max-w-7xl px-gutter-md lg:px-gutter-xl">
-        <div className="flex flex-col gap-gutter-sm border-t border-light-outline-variant py-gutter-lg font-body text-body-sm text-light-on-surface-variant sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-gutter-md border-t border-light-outline-variant py-gutter-lg font-body text-body-sm text-light-on-surface-variant xl:flex-row xl:items-center xl:justify-between">
           <p className="flex flex-wrap items-center gap-x-gutter-sm">
             <span>© {new Date().getFullYear()} CreateInvite.in. All Rights Reserved</span>
             <span aria-hidden="true">•</span>
@@ -107,7 +108,10 @@ export default function SiteFooter() {
               Terms of Use
             </Link>
           </p>
-          <p>Made with care for celebrations everywhere.</p>
+          <div className="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-md">
+            <p>Made with care for celebrations everywhere.</p>
+            <WhatsAppSupport placement="footer" />
+          </div>
         </div>
       </div>
     </footer>
