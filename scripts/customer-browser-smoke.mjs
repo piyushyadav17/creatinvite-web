@@ -62,6 +62,27 @@ try{
   assert.equal(await page.getByText("Paid plan checkout",{exact:true}).count(),1);
  }
  console.log("Free feature availability and paid-plan messaging passed");
+ // Public browsing should not repeat the same artwork/layout/palette family.
+ await page.setViewportSize({width:1440,height:900});await open("/");
+ async function uniqueFamilies(scope,label){
+  const families=await scope.locator("[data-template-family]").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("data-template-family")));
+  assert(families.length>0,label+" has designs");
+  assert.equal(new Set(families).size,families.length,label+" repeats a visual family");
+ }
+ await uniqueFamilies(page.locator("#templates"),"Homepage");
+ await open("/templates");
+ const more=page.getByRole("button",{name:"Show more templates"});
+ while(await more.count())await more.click();
+ await uniqueFamilies(page.locator("main"),"All occasions");
+ for(const label of ["Wedding","Birthday","Haldi","Mehendi","Engagement","Anniversary","Baby Shower","Housewarming","Festivals","Party","Sangeet","Reception","Other Events"]){
+  await page.getByRole("group",{name:"Event filters"}).getByRole("button",{name:label,exact:true}).click();
+  while(await more.count())await more.click();
+  await uniqueFamilies(page.locator("main"),label);
+ }
+ await page.getByRole("group",{name:"Event filters"}).getByRole("button",{name:"Wedding",exact:true}).click();
+ await page.getByRole("searchbox",{name:"Search invitation templates"}).fill("Royal Heritage Celebration");
+ assert(await page.locator('[data-template-id="wedding-royal-7"]').count(),"Previously listed template remains searchable");
+ console.log("Curated template families, all 13 occasions and legacy search passed");
  await page.setViewportSize({width:1440,height:900});await open("/");
  await page.getByRole("button",{name:"Invitations",exact:true}).click();
  await page.locator("#desktop-invitations-menu").waitFor({state:"visible"});

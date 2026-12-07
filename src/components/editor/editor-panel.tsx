@@ -14,6 +14,7 @@ import {resolveDraftTemplate} from "@/lib/template-design";
 import { useDraftStore, type InvitationDraft } from "@/lib/draft-store";
 import { useTemplateDraft } from "@/lib/use-template-draft";
 import { cn } from "@/lib/utils";
+import { curateTemplates } from "@/lib/template-curation";
 
 function Option<T extends string>({
   value,
@@ -89,8 +90,9 @@ export default function EditorPanel({catalog}:{catalog:Template[]}) {
   if (!ready) return <DraftLoading />;
 
   const current=resolveDraftTemplate(draft);
-  const options=catalog.filter(t=>t.event===draft.event||t.id===draft.templateId);
-  if(!options.some(t=>t.id===draft.templateId))options.unshift(current);
+  const matching=catalog.filter(t=>t.event===draft.event||t.id===draft.templateId);
+  if(!matching.some(t=>t.id===draft.templateId))matching.unshift(current);
+  const options=curateTemplates(matching,draft.templateId);
   const paperIsFixed = current.theme === "night";
 
   return (

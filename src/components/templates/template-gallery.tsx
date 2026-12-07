@@ -5,6 +5,7 @@ import { useEffect,useMemo, useState } from "react";
 import {useCloudFavorites} from "@/lib/use-cloud-favorites";
 import { Search, SlidersHorizontal } from "lucide-react";
 import TemplateCard from "@/components/template-card";
+import { curateTemplates } from "@/lib/template-curation";
 import { STYLES, TEMPLATE_EVENT_FILTERS, type EventId, type Template } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
@@ -53,9 +54,12 @@ export default function TemplateGallery({ initialEvent, templates, initialFavori
       if (!q) return true;
       return [t.name, t.eventLabel, t.heading, t.names, ...t.styles].join(" ").toLowerCase().includes(q);
     });
-    return list.sort((a, b) =>
+    const sorted = list.sort((a, b) =>
       sort === "newest" ? (b.sortOrder||0)-(a.sortOrder||0) || Number(Boolean(b.layout)) - Number(Boolean(a.layout)) || b.popularity - a.popularity : b.popularity - a.popularity,
     );
+    // Filter first so an exact design-name search still finds a hidden variation.
+    // Saved favorites always retain their original entries.
+    return favoritesOnly ? sorted : curateTemplates(sorted);
   }, [query, tier, sort, event, style,templates,favoritesOnly,favorites.ids]);
 
   const clearFilters = () => { setQuery(""); setTier("All"); setEvent("all"); setStyle("All Styles"); setSort("newest"); setFavoritesOnly(false); setLimit(12); };
@@ -64,6 +68,7 @@ export default function TemplateGallery({ initialEvent, templates, initialFavori
     <div className="mt-section-sm flex flex-col gap-gutter-lg">
       <div className="flex flex-wrap items-center gap-3"><Chip active={favoritesOnly} onClick={()=>{setFavoritesOnly(v=>!v);setLimit(12);}}>Saved designs</Chip>{favorites.canImport&&<button disabled={favorites.busy} type="button" className="min-h-11 underline" onClick={()=>void favorites.importLocal()}>Import browser favorites</button>}{favorites.mode==="error"&&<span role="status" className="text-sm">Account favorites unavailable; refresh to retry.</span>}{favoritesOnly&&favorites.busy&&<span role="status" className="text-sm">Loading saved designs…</span>}</div>
       <p className="font-body text-body-sm text-light-on-surface-variant">Premium prices are for reference; paid checkout is not available yet.</p>
+      {!favoritesOnly && !query.trim() && <p className="font-body text-body-sm text-light-on-surface-variant">Explore a curated selection of distinct styles. Choose an occasion or search for a specific design.</p>}
       <div className="flex flex-col gap-gutter-md md:flex-row md:items-center">
         <div className="relative flex-1">
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-light-on-surface-variant" aria-hidden="true" />

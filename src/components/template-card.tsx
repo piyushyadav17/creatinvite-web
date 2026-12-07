@@ -10,6 +10,7 @@ import { Heart } from "lucide-react";
 import InvitationCard from "@/components/invitation-card";
 import { DEFAULT_DRAFT, draftFromTemplate, useDraftStore } from "@/lib/draft-store";
 import type { Template } from "@/lib/data";
+import { templateVisualFamily } from "@/lib/template-curation";
 import { cn } from "@/lib/utils";
 
 export default function TemplateCard({ template, favorite, onFavorite, favoriteBusy=false,onPreview }: { template: Template; favorite?: boolean; onFavorite?: (id:string)=>void; favoriteBusy?:boolean;onPreview?:()=>void }) {
@@ -26,7 +27,7 @@ export default function TemplateCard({ template, favorite, onFavorite, favoriteB
   };
 
   return (
-    <article className="group flex h-full min-w-0 flex-col gap-3 rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-3 shadow-paper transition-shadow duration-200 motion-safe:hover:-translate-y-1 hover:shadow-paper-lift sm:p-gutter-md">
+    <article data-template-family={templateVisualFamily(template)} data-template-id={template.id} className="group flex h-full min-w-0 flex-col gap-3 rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-3 shadow-paper transition-shadow duration-200 motion-safe:hover:-translate-y-1 hover:shadow-paper-lift sm:p-gutter-md">
       <div className="relative">
         <InvitationCard draft={draft} compact className="min-h-[260px] [&>div]:justify-center" />
         <span
