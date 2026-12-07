@@ -7,12 +7,12 @@ import { cn } from "@/lib/utils";
 const SUPPORT_NUMBER = "919910222330";
 const SUPPORT_MESSAGE = "Hi CreateInvite! I would like some help with creating a digital invitation.";
 const SUPPORT_URL = `https://wa.me/${SUPPORT_NUMBER}?text=${encodeURIComponent(SUPPORT_MESSAGE)}`;
-const PUBLIC_PAGES = new Set(["/", "/templates", "/pricing", "/support", "/privacy", "/terms"]);
+const PUBLIC_PAGES = new Set(["/", "/templates", "/pricing", "/support", "/privacy", "/terms", "/about", "/contact", "/faq", "/how-it-works", "/blog"]);
 
 export default function WhatsAppSupport({ placement = "floating" }: { placement?: "floating" | "footer" }) {
   const pathname = usePathname();
   const path = pathname?.replace(/\/$/, "") || "/";
-  const enabled = PUBLIC_PAGES.has(path) || /^\/occasions\/[a-z0-9-]+$/.test(path);
+  const enabled = PUBLIC_PAGES.has(path) || /^\/(occasions|blog|templates)\/[a-z0-9-]+$/.test(path);
   const [visibleFooterPath, setVisibleFooterPath] = useState<string | null>(null);
 
   useEffect(() => {

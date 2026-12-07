@@ -11,7 +11,9 @@ const QUICK_LINKS = [
   { href: "/pricing", label: "Pricing" },
   { href: "/create", label: "Create Invitation" },
   { href: "/demo", label: "Live Demo" },
-  { href: "/#how-it-works", label: "How It Works" },
+  { href: "/how-it-works", label: "How It Works" },
+  { href: "/blog", label: "Invitation Guides" },
+  { href: "/about", label: "About CreateInvite" },
 ];
 
 const INVITATION_LINKS = [
@@ -23,7 +25,11 @@ const INVITATION_LINKS = [
   { href: "/occasions/baby-shower", label: "Baby Shower" },
   { href: "/occasions/housewarming", label: "Housewarming" },
   { href: "/occasions/mehendi", label: "Mehendi Invitations" },
-  { href: "/create", label: "Personalized Invitations" },
+  { href: "/occasions/sangeet", label: "Sangeet Invitations" },
+  { href: "/occasions/reception", label: "Reception Invitations" },
+  { href: "/occasions/festival", label: "Festivals & Puja" },
+  { href: "/occasions/party", label: "Party Invitations" },
+  { href: "/occasions/other", label: "Other Special Events" },
 ];
 
 
@@ -92,7 +98,7 @@ export default function SiteFooter() {
         <FooterColumn title="Product" links={QUICK_LINKS} />
         <FooterColumn title="Invitations" links={INVITATION_LINKS} />
 
-        <div className="space-y-8"><FooterColumn title="Help & Support" links={[{href:"/dashboard",label:"My Invitations"},{href:"/resume",label:"Resume Invitation"},{href:"/#faq",label:"FAQs"},{href:"/support",label:"Support Centre"}]}/><FooterColumn title="Legal" links={[{href:"/privacy",label:"Privacy Policy"},{href:"/terms",label:"Terms of Use"}]}/></div>
+        <div className="space-y-8"><FooterColumn title="Help & Support" links={[{href:"/dashboard",label:"My Invitations"},{href:"/resume",label:"Resume Invitation"},{href:"/faq",label:"FAQs"},{href:"/contact",label:"Contact Us"},{href:"/support",label:"Support Centre"}]}/><FooterColumn title="Legal" links={[{href:"/privacy",label:"Privacy Policy"},{href:"/terms",label:"Terms of Use"}]}/></div>
       </div>
 
       <div className="mx-auto max-w-7xl px-gutter-md lg:px-gutter-xl">

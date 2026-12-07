@@ -47,3 +47,4 @@ jobs:
           for i in $(seq 1 60); do curl -fs http://127.0.0.1:3000/demo >/dev/null && break; sleep 1; done
           curl -fs http://127.0.0.1:3000/demo >/dev/null
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/createinvite-browser/node_modules/playwright/index.mjs" node scripts/customer-browser-smoke.mjs
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/createinvite-browser/node_modules/playwright/index.mjs" node scripts/seo-smoke.mjs

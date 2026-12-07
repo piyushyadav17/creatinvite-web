@@ -5,7 +5,7 @@ import FlowHeader from "@/components/flow-header";
 import { customerProfileStatus } from "@/components/auth/otp-actions";
 import EventPicker from "@/components/create/event-picker";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { robots: { index: false, follow: false },
   title: "Choose an occasion",
   description: "Pick the celebration you are inviting guests to and browse tailored templates.",
 };

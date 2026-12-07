@@ -1,4 +1,11 @@
 import type { MetadataRoute } from "next";
-export default function sitemap(): MetadataRoute.Sitemap {
-  return ["/", "/templates", "/pricing", "/privacy", "/terms", "/support", "/occasions/wedding", "/occasions/birthday", "/occasions/engagement", "/occasions/haldi", "/occasions/mehendi", "/occasions/housewarming", "/occasions/baby-shower", "/occasions/anniversary", "/occasions/festival"].map(path => ({url: "https://www.createinvite.in" + path}));
+import { ARTICLES } from "@/lib/blog-content";
+import { OCCASION_CONTENT,isOccasionSlug } from "@/lib/occasion-content";
+import { getActiveCatalog } from "@/lib/catalog-server";
+import { absolute,indexableTemplates } from "@/lib/seo";
+export const dynamic="force-dynamic";
+export default async function sitemap():Promise<MetadataRoute.Sitemap>{
+ const catalog=await getActiveCatalog().catch(()=>[]);
+ const pages=["/","/templates","/pricing","/about","/contact","/faq","/how-it-works","/privacy","/terms","/blog",...Object.keys(OCCASION_CONTENT).map(event=>"/occasions/"+event),...indexableTemplates(catalog).filter(t=>isOccasionSlug(t.event)).map(t=>"/templates/"+t.id)];
+ return [...new Set(pages)].map(path=>({url:absolute(path)})).concat(ARTICLES.map(a=>({url:absolute("/blog/"+a.slug),lastModified:a.updated})));
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import InvitationView from "@/components/invitation/invitation-view";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { robots: { index: false, follow: false },
   title: "You're invited",
   description: "A shareable digital invitation.",
 };

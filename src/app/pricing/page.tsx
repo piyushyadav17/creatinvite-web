@@ -1,3 +1,4 @@
+import { publicMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
@@ -5,11 +6,7 @@ import PricingPlans from "@/components/pricing/pricing-plans";
 import FaqSection from "@/components/home/faq-section";
 import FeatureComparison from "@/components/pricing/feature-comparison";
 
-export const metadata: Metadata = {
-  title: "Pricing",
-  alternates: { canonical: "/pricing" },
-  description: "Create and download invitations for free, or sign in to publish links and collect RSVPs. Paid plans are not available yet.",
-};
+export const metadata: Metadata = publicMetadata("Free Invitation Maker Pricing", "Create and download invitations for free, or sign in to publish links and collect RSVPs. Paid Personal and Premium plans are not available yet.", "/pricing");
 
 export default function PricingPage() {
   return (

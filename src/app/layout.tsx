@@ -7,16 +7,17 @@ import ConfirmationProvider from "@/components/confirmation-provider";
 import SiteAnalytics from "@/components/site-analytics";
 import GoogleAnalytics from "@/components/google-analytics";
 import WhatsAppSupport from "@/components/whatsapp-support";
+import { SITE, HOME_TITLE, HOME_DESCRIPTION } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.createinvite.in"),
-  openGraph: { type: "website", siteName: "CreateInvite", title: "Create beautiful digital invitations", description: "Personalize invitations in English or Hindi and share on WhatsApp.", images: ["/images/createinvite-icon.png"] },
+  metadataBase: new URL(SITE),
+  openGraph: { type: "website", siteName: "CreateInvite", locale: "en_IN", title: HOME_TITLE, description: HOME_DESCRIPTION, images: [{url:"/og",width:1200,height:630,alt:"CreateInvite digital invitation maker"}] },
+  twitter: { card: "summary_large_image", title: HOME_TITLE, description: HOME_DESCRIPTION, images: ["/og"] },
   title: {
-    default: "CreateInvite | Beautiful digital invitations for every celebration",
+    default: HOME_TITLE,
     template: "%s | CreateInvite",
   },
-  description:
-    "Create stunning wedding, birthday and festival invitations in English and Hindi. Personalize, download and share on WhatsApp in minutes.",
+  description: HOME_DESCRIPTION,
   verification: {
     google: "UxP09mm_sT4YD4y4VNdZ_nESbwimPxWAgnRgcXvnvp4",
   },
@@ -40,7 +41,7 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className="bg-light-surface"
     >
       <head>

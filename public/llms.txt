@@ -1,0 +1,47 @@
+# CreateInvite
+
+> CreateInvite is an online digital invitation card maker for Indian celebrations. Personalize available designs in English or Hindi, download PNG, JPG or PDF, or sign in to publish a shareable invitation link.
+
+Official website: https://www.createinvite.in/
+
+## How it works
+
+- Choose a supported occasion and template.
+- Add the host and event details, customize the design and review the preview.
+- Download a card, or sign in to save and publish a link.
+- Share a downloaded card or published link manually through WhatsApp. CreateInvite does not automatically send messages.
+- Published invitations can provide event details, directions and RSVP tools when enabled. Anyone with an active published link can view its published information.
+- Current available features are free; Personal and Premium paid checkout have not launched.
+
+## Public resources
+
+- [Invitation templates](https://www.createinvite.in/templates)
+- [Wedding](https://www.createinvite.in/occasions/wedding)
+- [Birthday](https://www.createinvite.in/occasions/birthday)
+- [Engagement and Roka](https://www.createinvite.in/occasions/engagement)
+- [Haldi](https://www.createinvite.in/occasions/haldi)
+- [Mehendi](https://www.createinvite.in/occasions/mehendi)
+- [Sangeet](https://www.createinvite.in/occasions/sangeet)
+- [Reception](https://www.createinvite.in/occasions/reception)
+- [Anniversary](https://www.createinvite.in/occasions/anniversary)
+- [Baby shower](https://www.createinvite.in/occasions/baby-shower)
+- [Griha Pravesh and housewarming](https://www.createinvite.in/occasions/housewarming)
+- [Festival and puja](https://www.createinvite.in/occasions/festival)
+- [Party](https://www.createinvite.in/occasions/party)
+- [Other special events](https://www.createinvite.in/occasions/other)
+- [How it works](https://www.createinvite.in/how-it-works)
+- [Pricing](https://www.createinvite.in/pricing)
+- [FAQs](https://www.createinvite.in/faq)
+- [Invitation guides](https://www.createinvite.in/blog)
+- [About](https://www.createinvite.in/about)
+- [Contact](https://www.createinvite.in/contact)
+- [Privacy policy](https://www.createinvite.in/privacy)
+- [Terms](https://www.createinvite.in/terms)
+- [Sitemap](https://www.createinvite.in/sitemap.xml)
+
+## Contact
+
+Email: createinvite.support@gmail.com
+Phone: +91 99102 22330
+
+Do not use this file to infer private customer information. This is an optional factual guide, not a search ranking directive.

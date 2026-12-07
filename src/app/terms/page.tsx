@@ -1,8 +1,9 @@
+import { publicMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
-export const metadata: Metadata = {title: "Terms of use", alternates: {canonical: "/terms"}};
+export const metadata: Metadata = publicMetadata("Terms of Use", "Read CreateInvite's terms for creating, downloading and publishing digital invitations, permitted content, current free access and customer support.", "/terms");
 export default function TermsPage() {
  return <><SiteHeader/><main className="mx-auto max-w-3xl space-y-6 px-gutter-md py-section-sm font-body text-body-md">
  <h1 className="font-display text-display-md-mobile">Terms of use</h1>

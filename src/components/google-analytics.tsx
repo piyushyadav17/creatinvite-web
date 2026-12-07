@@ -3,12 +3,11 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { isMarketingPath } from "@/lib/public-seo-paths";
 
 const ID = "G-N84RE1RESM";
 const CONSENT_KEY = "createinvite-google-analytics-consent-v1";
 const CONSENT_EVENT = "createinvite-google-analytics-consent";
-const PUBLIC_PAGES = new Set(["/", "/templates", "/pricing", "/privacy", "/terms"]);
-const OCCASION_PAGE = /^\/occasions\/(wedding|birthday|engagement|haldi|mehendi|housewarming|baby-shower|anniversary|festival)$/;
 
 type Consent = "granted" | "denied" | null;
 type GoogleWindow = Window & {
@@ -54,7 +53,7 @@ export default function GoogleAnalytics() {
     () => false,
   );
   const path = pathname?.replace(/\/$/, "") || "/";
-  const publicPage = (PUBLIC_PAGES.has(path) || OCCASION_PAGE.test(path)) && !query;
+  const publicPage = isMarketingPath(path) && !query;
   const lastPage = useRef<string | null>(null);
 
   useEffect(() => {

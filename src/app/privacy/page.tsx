@@ -1,8 +1,9 @@
+import { publicMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
-export const metadata: Metadata = {title: "Privacy policy", alternates: {canonical: "/privacy"}};
+export const metadata: Metadata = publicMetadata("Privacy Policy", "Learn how CreateInvite handles account information, invitation details, guest responses, browser drafts, optional analytics and published invitation links.", "/privacy");
 export default function PrivacyPage() {
  return <><SiteHeader/><main className="mx-auto max-w-3xl space-y-6 px-gutter-md py-section-sm font-body text-body-md">
  <h1 className="font-display text-display-md-mobile">Privacy policy</h1>

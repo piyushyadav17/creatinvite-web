@@ -4,7 +4,7 @@ import {createSupabaseServerClient} from "@/lib/supabase/server";
 import type { Metadata } from "next";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
-export const metadata: Metadata = {title: "Help & support", alternates: {canonical: "/support"}};
+export const metadata: Metadata = { robots: { index: false, follow: false },title: "Help & support", alternates: {canonical: "/support"}};
 const CONTACT = "createinvite.support@gmail.com";
 const topics = [{title:"Invitation or download problem",subject:"Invitation support"},{title:"Account access or data deletion",subject:"Account or data deletion request"},{title:"Report an invitation",subject:"Invitation abuse report"},{title:"Share feedback",subject:"CreateInvite feedback"}];
 export const dynamic="force-dynamic";

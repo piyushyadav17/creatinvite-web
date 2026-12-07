@@ -30,6 +30,7 @@ const GROUPS = [
 const LINKS = [
   { href: "/templates", label: "Templates" },
   { href: "/pricing", label: "Pricing" },
+  { href: "/blog", label: "Guides" },
   { href: "/support", label: "Support" },
 ];
 

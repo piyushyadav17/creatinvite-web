@@ -7,23 +7,11 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.join(__dirname),
   },
-  async redirects() {
+  async headers() {
+    const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
     return [
-      {
-        source: "/stories-list",
-        destination: "/stories",
-        permanent: true,
-      },
-      {
-        source: "/stories-nav",
-        destination: "/stories",
-        permanent: true,
-      },
-      {
-        source: "/testimonial-nav",
-        destination: "/testimonials",
-        permanent: true,
-      },
+      ...["admin","account","dashboard","login","register","forgot-password","reset-password","auth","create","editor","preview","resume","invitation","i","support"].map(route=>({source:"/"+route+"/:path*",headers:noindex})),
+      ...(process.env.VERCEL_ENV === "preview" ? [{source:"/:path*",headers:noindex}] : []),
     ];
   },
 };
