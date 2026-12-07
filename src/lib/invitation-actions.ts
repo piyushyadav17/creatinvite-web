@@ -2,7 +2,7 @@
 import {z} from "zod";
 import {createSupabaseServerClient} from "@/lib/supabase/server";
 import type {InvitationDraft,SavedInvitation} from "@/lib/draft-store";
-import {invitationSchema as schema} from "@/lib/invitation-schema";
+import {invitationSchema as schema, invitationWriteSchema} from "@/lib/invitation-schema";
 type Result={error?:string;item?:SavedInvitation};
 async function owner(){
  const client=await createSupabaseServerClient();
@@ -20,8 +20,9 @@ function rowToItem(row:{id:string;content:unknown;updatedAt:string;status?:strin
  return parsed.success?{id:row.id,draft:parsed.data as InvitationDraft,updatedAt:row.updatedAt,status:row.status==="published"?"published":"draft",slug}:null;
 }
 export async function saveInvitation(id:string,draft:InvitationDraft):Promise<Result>{
- const parsed=schema.safeParse(draft);
- if(!z.uuid().safeParse(id).success||!parsed.success)return {error:"Invalid invitation details. Please check your text and template."};
+ const parsed=invitationWriteSchema.safeParse(draft);
+ if(!z.uuid().safeParse(id).success)return {error:"Invalid invitation."};
+ if(!parsed.success)return {error:parsed.error.issues.find(issue=>issue.code==="custom"&&issue.message.endsWith("characters or fewer."))?.message||"Invalid invitation details. Please check your text and template."};
  try{
   const auth=await owner();if(!auth)return {error:"Please sign in and complete your profile."};
   const {client,id:userId}=auth;
@@ -72,8 +73,9 @@ export async function unpublishInvitation(id:string):Promise<{success?:boolean;e
 
 /** Autosave only an existing owned draft, using a revision guard. Never creates or publishes. */
 export async function autosaveInvitation(id:string,draft:InvitationDraft,expectedUpdatedAt:string):Promise<Result>{
- const parsed=schema.safeParse(draft);
- if(!z.uuid().safeParse(id).success||!parsed.success||!Number.isFinite(Date.parse(expectedUpdatedAt)))return {error:"Check invitation details before saving."};
+ const parsed=invitationWriteSchema.safeParse(draft);
+ if(!z.uuid().safeParse(id).success||!Number.isFinite(Date.parse(expectedUpdatedAt)))return {error:"Check invitation details before saving."};
+ if(!parsed.success)return {error:parsed.error.issues.find(issue=>issue.code==="custom"&&issue.message.endsWith("characters or fewer."))?.message||"Check invitation details before saving."};
  try{
   const auth=await owner();if(!auth)return {error:"Sign in again to save changes."};
   const v=parsed.data;

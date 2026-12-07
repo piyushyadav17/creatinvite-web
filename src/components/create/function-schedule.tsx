@@ -1,5 +1,7 @@
 "use client";
 
+import FieldLimit from "@/components/field-limit";
+import {SCHEDULE_LIMITS} from "@/lib/invitation-limits";
 import {useId} from "react";
 import {ArrowDown,ArrowUp,CalendarDays,Copy,Plus,Trash2} from "lucide-react";
 import {useConfirmation} from "@/components/confirmation-provider";
@@ -22,7 +24,7 @@ export default function FunctionSchedule({draft,update}:{draft:InvitationDraft;u
  const write=(schedule:Entry[])=>update({cardMode:"multi",scheduleLayout:layout,schedule});
  function add(name:string){
   if(entries.length>=MAX)return;
-  write([...entries,{name,dateTime:"",venue:draft.venue.slice(0,500)}]);
+  write([...entries,{name,dateTime:"",venue:draft.venue.slice(0,SCHEDULE_LIMITS.venue)}]);
  }
  function edit(i:number,patch:Partial<Entry>){write(entries.map((entry,j)=>i===j?{...entry,...patch}:entry));}
  function move(i:number,delta:number){const j=i+delta;if(j<0||j>=entries.length)return;const next=[...entries];[next[i],next[j]]=[next[j],next[i]];write(next);}
@@ -36,13 +38,13 @@ export default function FunctionSchedule({draft,update}:{draft:InvitationDraft;u
  {entries.map((item,i)=><fieldset key={i} className="min-w-0 space-y-3 rounded-xl border border-light-outline-variant bg-light-surface p-3">
  <legend className="px-2 font-label text-label-md">Function {i+1}</legend>
  <div className="flex flex-wrap gap-2"><button type="button" aria-label={"Move function "+(i+1)+" up"} disabled={i===0} onClick={()=>move(i,-1)} className={button}><ArrowUp className="size-4" aria-hidden="true"/></button><button type="button" aria-label={"Move function "+(i+1)+" down"} disabled={i===entries.length-1} onClick={()=>move(i,1)} className={button}><ArrowDown className="size-4" aria-hidden="true"/></button><button type="button" aria-label={"Duplicate function "+(i+1)} disabled={entries.length>=MAX} onClick={()=>write([...entries.slice(0,i+1),{...item},...entries.slice(i+1)])} className={button}><Copy className="size-4" aria-hidden="true"/> Duplicate</button><button type="button" aria-label={"Remove function "+(i+1)} onClick={()=>void remove(i)} className={button+" text-light-error"}><Trash2 className="size-4" aria-hidden="true"/></button></div>
- <label className="block text-sm font-medium">Function name<input required pattern=".*\\S.*" maxLength={120} className={input+" mt-1"} value={item.name} onChange={e=>edit(i,{name:e.target.value})} placeholder="e.g. Mehendi / मेहंदी"/></label>
+ <label className="block text-sm font-medium">Function name<input aria-label="Function name" required pattern=".*\\S.*" maxLength={SCHEDULE_LIMITS.name} aria-invalid={item.name.length>SCHEDULE_LIMITS.name} className={input+" mt-1"} value={item.name} onChange={e=>edit(i,{name:e.target.value})} placeholder="e.g. Mehendi / मेहंदी"/><FieldLimit value={item.name} limit={SCHEDULE_LIMITS.name}/></label>
  <label className="block text-sm font-medium">Exact date &amp; time (IST, optional)<input type="datetime-local" min="1900-01-01T00:00" max="2199-12-31T23:59" className={input+" mt-1"} value={toIndiaInput(item.eventAt)} onChange={e=>{const eventAt=fromIndiaInput(e.target.value);edit(i,eventAt?{eventAt,dateTime:formatEvent(eventAt)}:{eventAt:undefined});}}/></label>
- <label className="block text-sm font-medium">Date &amp; time (display text)<input maxLength={200} className={input+" mt-1"} value={item.dateTime} onChange={e=>edit(i,{dateTime:e.target.value,eventAt:undefined})} placeholder="e.g. 14 February · 10 AM"/></label>
+ <label className="block text-sm font-medium">Date &amp; time (display text)<input aria-label="Date & time (display text)" maxLength={SCHEDULE_LIMITS.dateTime} aria-invalid={item.dateTime.length>SCHEDULE_LIMITS.dateTime} className={input+" mt-1"} value={item.dateTime} onChange={e=>edit(i,{dateTime:e.target.value,eventAt:undefined})} placeholder="e.g. 14 February · 10 AM"/><FieldLimit value={item.dateTime} limit={SCHEDULE_LIMITS.dateTime}/></label>
  <div className="flex flex-wrap gap-2">{draft.eventAt&&<button type="button" className={button} onClick={()=>edit(i,{eventAt:draft.eventAt,dateTime:formatEvent(draft.eventAt!)})}>Use main event time</button>}{i>0&&entries[i-1].eventAt&&<button type="button" className={button} onClick={()=>{const eventAt=entries[i-1].eventAt!;edit(i,{eventAt,dateTime:formatEvent(eventAt)});}}>Copy previous time</button>}</div>
- <div><label htmlFor={fieldId+"-venue-"+i} className="block text-sm font-medium">Venue / address</label><textarea id={fieldId+"-venue-"+i} rows={2} maxLength={500} className={input+" mt-1"} value={item.venue} onChange={e=>edit(i,{venue:e.target.value})}/></div>
- {draft.venue&&<button type="button" className={button} onClick={()=>edit(i,{venue:draft.venue.slice(0,500)})}>Use main venue</button>}
- <div><label htmlFor={fieldId+"-note-"+i} className="block text-sm font-medium">Dress code / special note</label><textarea id={fieldId+"-note-"+i} rows={2} maxLength={500} className={input+" mt-1"} value={item.note||""} onChange={e=>edit(i,{note:e.target.value})} placeholder="e.g. Wear yellow"/></div>
+ <div><label htmlFor={fieldId+"-venue-"+i} className="block text-sm font-medium">Venue / address</label><textarea id={fieldId+"-venue-"+i} rows={2} maxLength={SCHEDULE_LIMITS.venue} aria-invalid={item.venue.length>SCHEDULE_LIMITS.venue} className={input+" mt-1"} value={item.venue} onChange={e=>edit(i,{venue:e.target.value})}/><FieldLimit value={item.venue} limit={SCHEDULE_LIMITS.venue}/></div>
+ {draft.venue&&<button type="button" className={button} onClick={()=>edit(i,{venue:draft.venue.slice(0,SCHEDULE_LIMITS.venue)})}>Use main venue</button>}
+ <div><label htmlFor={fieldId+"-note-"+i} className="block text-sm font-medium">Dress code / special note</label><textarea id={fieldId+"-note-"+i} rows={2} maxLength={SCHEDULE_LIMITS.note} aria-invalid={(item.note||"").length>SCHEDULE_LIMITS.note} className={input+" mt-1"} value={item.note||""} onChange={e=>edit(i,{note:e.target.value})} placeholder="e.g. Wear yellow"/><FieldLimit value={item.note||""} limit={SCHEDULE_LIMITS.note}/></div>
  </fieldset>)}
  <button type="button" disabled={entries.length>=MAX} onClick={()=>add(wedding?"Wedding function":"Celebration")} className={button+" self-start"}><Plus className="size-4" aria-hidden="true"/> Add custom function</button>
  <p className="text-sm text-light-on-surface-variant">Exact times enable the guest calendar and countdown. RSVP remains for the whole invitation, not each function.</p>

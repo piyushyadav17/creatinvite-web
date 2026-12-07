@@ -1,4 +1,6 @@
 "use client";
+import FieldLimit from "@/components/field-limit";
+import {INVITATION_LIMITS} from "@/lib/invitation-limits";
 import FunctionSchedule from "@/components/create/function-schedule";
 import {WEDDING_EVENTS} from "@/lib/event-fields";
 import type {InvitationDraft} from "@/lib/draft-store";
@@ -9,7 +11,7 @@ export default function CardDetails({draft,update}:{draft:InvitationDraft;update
  {draft.cardMode!=="multi"&&!!draft.schedule?.length&&<p role="status" className="text-sm text-light-on-surface-variant">Your saved functions are hidden in single-card mode. Choose multi-page card to show them again.</p>}
  <div className="rounded-lg border border-light-outline-variant p-3"><label className="flex items-start gap-3"><input className="mt-1 size-5" type="checkbox" checked={draft.rsvpEnabled!==false} onChange={e=>update({rsvpEnabled:e.target.checked})}/><span><strong className="block font-label text-label-md">Collect guest RSVP responses</strong><span className="mt-1 block text-sm text-light-on-surface-variant">Guests with a personal RSVP link can respond after you publish. Turn off to stop new responses; previous responses remain.</span></span></label></div>
  {draft.cardMode==="multi"&&<><p className="font-body text-body-sm">Add the details you want guests to see. Empty sections are omitted.</p>
- {([["hosts",wedding?"Hosted by / parents":"Hosted by"],["familyDetails",wedding?"Bride & groom family details":"About the celebration"],["dressCode","Dress code"],["specialNote","Special message / guest instructions"],["contactName","RSVP contact name"]] as const).map(([key,label])=><label key={key} className="flex flex-col gap-2 font-label text-label-md">{label}<textarea rows={2} className={input} maxLength={2000} value={draft[key]||""} onChange={e=>update({[key]:e.target.value})}/></label>)}
+ {([["hosts",wedding?"Hosted by / parents":"Hosted by"],["familyDetails",wedding?"Bride & groom family details":"About the celebration"],["dressCode","Dress code"],["specialNote","Special message / guest instructions"],["contactName","RSVP contact name"]] as const).map(([key,label])=><label key={key} className="flex flex-col gap-2 font-label text-label-md">{label}<textarea aria-label={label} rows={2} className={input} maxLength={INVITATION_LIMITS[key]} aria-invalid={(draft[key]||"").length>INVITATION_LIMITS[key]} value={draft[key]||""} onChange={e=>update({[key]:e.target.value})}/><FieldLimit value={draft[key]||""} limit={INVITATION_LIMITS[key]}/></label>)}
  </>}
  </section><FunctionSchedule draft={draft} update={update}/></>;
 }

@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import FieldLimit from "@/components/field-limit";
+import { INVITATION_LIMITS, invitationLimitIssue } from "@/lib/invitation-limits";
 import DeviceDraftControls from "@/components/device-draft-controls";
 import { useState } from "react";
 import { toIndiaInput, fromIndiaInput, formatEvent } from "@/lib/event-time";
@@ -30,12 +32,12 @@ export default function DetailsForm({ templateId,definition }: { templateId?: st
   const [validationError, setValidationError] = useState("");
   function validate(e: React.MouseEvent<HTMLAnchorElement>) {
     const form = e.currentTarget.closest("form");
-    const error = !draft.names.trim() ? "Enter the name or title of your invitation." : draft.eventDetails ? eventDetailsError(draft.event, draft.eventDetails) : null;
+    const error = !draft.names.trim() ? "Enter the name or title of your invitation." : (draft.eventDetails ? eventDetailsError(draft.event, draft.eventDetails) : null) || invitationLimitIssue(draft)?.message || (draft.schedule?.some(item => !item.name.trim()) ? "Enter a name for every celebration function." : null);
     if (error || (form && !form.checkValidity())) {
       e.preventDefault();
       setValidationError(error || "Please complete the required event details.");
       form?.reportValidity();
-      const invalid=form?.querySelector<HTMLElement>(":invalid");if(invalid){invalid.scrollIntoView({block:"center"});invalid.focus();}
+      const invalid=form?.querySelector<HTMLElement>('[aria-invalid="true"], :invalid');if(invalid){invalid.scrollIntoView({block:"center"});invalid.focus();}
     } else setValidationError("");
   }
 
@@ -62,7 +64,8 @@ export default function DetailsForm({ templateId,definition }: { templateId?: st
                 <textarea
                   id={id}
                   rows={3}
-                  maxLength={10000}
+                  maxLength={INVITATION_LIMITS[field.key]}
+                  aria-invalid={draft[field.key].length > INVITATION_LIMITS[field.key]}
                   value={draft[field.key]}
                   onChange={(e) => update({ [field.key]: e.target.value, ...(field.key==="dateTime"?{eventAt:undefined}:{}) })}
                   className={shared}
@@ -71,13 +74,15 @@ export default function DetailsForm({ templateId,definition }: { templateId?: st
                 <input
                   id={id}
                   required={field.key === "names"}
-                  maxLength={field.key === "venue" || field.key === "rsvp" ? 2000 : 500}
+                  maxLength={INVITATION_LIMITS[field.key]}
+                  aria-invalid={draft[field.key].length > INVITATION_LIMITS[field.key]}
                   value={draft[field.key]}
                   placeholder={field.hint}
                   onChange={(e) => update({ [field.key]: e.target.value, ...(field.key==="dateTime"?{eventAt:undefined}:{}) })}
                   className={shared}
                 />
               )}
+              <FieldLimit value={draft[field.key]} limit={INVITATION_LIMITS[field.key]} />
             </div>
           );
         })}

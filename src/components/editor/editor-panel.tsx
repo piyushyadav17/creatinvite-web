@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import {toast} from "sonner";
+import {invitationLimitIssue} from "@/lib/invitation-limits";
 import FunctionSchedule from "@/components/create/function-schedule";
 import DeviceDraftControls from "@/components/device-draft-controls";
 import AdvancedControls from "@/components/editor/advanced-controls";
@@ -148,7 +150,7 @@ export default function EditorPanel({catalog}:{catalog:Template[]}) {
         <div className="fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-light-outline-variant bg-light-surface px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-lg lg:static lg:border-0 lg:p-0 lg:shadow-none">
           <Link
             href="/preview"
-            onClick={e=>{if(draft.cardMode==="multi"&&draft.schedule?.some(item=>!item.name.trim())){e.preventDefault();const invalid=document.querySelector<HTMLInputElement>('input[required]:invalid');invalid?.focus();invalid?.reportValidity();}}}
+            onClick={e=>{const issue=invitationLimitIssue(draft);const error=issue?.message||(!draft.names.trim()?"Enter the name or title of your invitation.":draft.schedule?.some(item=>!item.name.trim())?"Enter a name for every celebration function.":draft.customPages?.some(page=>!page.title.trim())?"Enter a title for every extra page.":null);if(error){e.preventDefault();toast.error(error);const invalid=document.querySelector<HTMLElement>('[aria-invalid="true"], input[required]:invalid');invalid?.focus();invalid?.scrollIntoView({block:"center"});}}}
             className="inline-flex flex-1 items-center justify-center rounded-full bg-light-primary min-h-11 px-3 py-3 text-center font-label text-label-md text-light-on-primary transition-colors hover:bg-light-primary-container"
           >
             Preview Invitation

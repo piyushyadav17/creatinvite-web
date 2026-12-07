@@ -7,6 +7,7 @@ import {customerProfileStatus} from "@/components/auth/otp-actions";
 import {saveInvitation,autosaveInvitation} from "@/lib/invitation-actions";
 import {useDraftStore} from "@/lib/draft-store";
 import {useRouter} from "next/navigation";
+import {invitationLimitIssue} from "@/lib/invitation-limits";
 function stableValue(value:unknown):unknown {
  if(Array.isArray(value))return value.map(stableValue);
  if(value&&typeof value==="object")return Object.fromEntries(Object.entries(value).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>[k,stableValue(v)]));
@@ -56,6 +57,7 @@ export default function FlowSaveButton({initialStatus,enableAutosave=false}:{ini
  }
  async function run(verified=false){
   if(lock.current||!hydrated)return;
+  const limitIssue=invitationLimitIssue(useDraftStore.getState().draft);if(limitIssue){toast.error(limitIssue.message);return;}
   if(autoMessage&&!verified&&!await confirm({title:"Retry saving?",description:"Your working design is safe. If a newer cloud version exists, it will not be overwritten. Save a device copy before reopening a newer account version.",confirmLabel:"Retry save"}))return;
   if(lock.current)return;
   lock.current=true;setBusy(true);

@@ -23,6 +23,8 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
+      - name: Verify invitation validation boundaries
+        run: node scripts/invitation-validation.mjs
       - name: Report production dependency advisories (no automatic upgrades)
         run: |
           npm audit --omit=dev --json > /tmp/createinvite-audit.json || true

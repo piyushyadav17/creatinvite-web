@@ -12,6 +12,7 @@ import { customerProfileStatus } from "@/components/auth/otp-actions";
 import Link from "next/link";
 import { Download, MessageCircle, Save } from "lucide-react";
 import { toast } from "sonner";
+import {invitationLimitIssue} from "@/lib/invitation-limits";
 import DraftLoading from "@/components/draft-loading";
 import InvitationCard from "@/components/invitation-card";
 import InvitationBook from "@/components/invitation/invitation-book";
@@ -92,7 +93,14 @@ function DraftPreview() {
   const [checkingAuth, setCheckingAuth] = useState(false);
   const [exporting, setExporting] = useState<DownloadFormat | null>(null);
 
+  const checkLimits = () => {
+    const error = invitationLimitIssue(draft)?.message || (!draft.names.trim() ? "Enter the name or title of your invitation." : null);
+    if (error) { toast.error(error); return false; }
+    return true;
+  };
+
   const share = () => {
+    if (!checkLimits()) return;
     const text = encodeURIComponent([
       draft.heading,
       draft.names,
@@ -107,7 +115,7 @@ function DraftPreview() {
 
   const download = async (format: DownloadFormat) => {
     const element = previewRef.current;
-    if (!element || exportLock.current) return;
+    if (!element || exportLock.current || !checkLimits()) return;
 
     exportLock.current = true;
 
@@ -165,7 +173,7 @@ function DraftPreview() {
   };
 
   async function requestSave(publish=false) {
-    if (checkingAuth || saving || saveLock.current) return;
+    if (checkingAuth || saving || saveLock.current || !checkLimits()) return;
     if(publish&&!await confirm({title:"Publish invitation?",description:"Anyone with the link can view the invitation details, including RSVP contact text.",confirmLabel:"Publish invitation"}))return;
     if(saveLock.current||checkingAuth||saving)return;
     pendingPublish.current=publish;

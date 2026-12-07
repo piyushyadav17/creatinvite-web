@@ -75,6 +75,16 @@ try{
  await page.getByRole("dialog",{name:"Remove guided details?"}).waitFor({state:"visible"});
  await page.getByRole("button",{name:"Remove details",exact:true}).click();
  await page.getByRole("dialog",{name:"Remove guided details?"}).waitFor({state:"hidden"});
+ const limits = [["Heading / blessing",80],["Names or title",180],["Invitation message",500],["Date & time (display text)",120],["Venue",300],["RSVP contact",120]];
+ for (const [label, limit] of limits) {
+  const field=page.getByLabel(label,{exact:true});
+  assert.equal(await field.getAttribute("maxlength"),String(limit),label+" maxLength");
+  const original=await field.inputValue();
+  await field.fill("x".repeat(limit+20));
+  assert.equal((await field.inputValue()).length,limit,label+" input capped");
+  await field.fill(original);
+ }
+ console.log("Invitation text input limits passed");
  await page.getByLabel("Names or title",{exact:true}).fill("Aarav Sharma & Ananya वर्मा — विवाह समारोह");
  await page.getByLabel("Venue",{exact:true}).fill("Sample garden venue, Jaipur — a long illustrative address for checking text wrapping on a small phone");
  await page.getByRole("link",{name:"Continue to Design"}).click();
@@ -87,6 +97,8 @@ try{
   await group.getByLabel("Venue / address",{exact:true}).fill("Sample venue "+(i+1)+", Jaipur");
   await group.getByLabel("Dress code / special note",{exact:true}).fill("Fictional note "+(i+1));
  }
+ assert.equal(await schedule.getByRole("group",{name:"Function 1",exact:true}).getByLabel("Function name",{exact:true}).getAttribute("maxlength"),"80");
+ assert.equal(await schedule.getByRole("group",{name:"Function 1",exact:true}).getByLabel("Venue / address",{exact:true}).getAttribute("maxlength"),"300");
  await schedule.getByRole("button",{name:"One schedule page",exact:true}).click();
  await page.getByRole("heading",{name:"Celebration schedule",exact:true}).waitFor();
  await schedule.getByRole("button",{name:"Separate function pages",exact:true}).click();
