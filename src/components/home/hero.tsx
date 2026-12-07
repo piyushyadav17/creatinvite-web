@@ -20,10 +20,10 @@ export default function Hero() {
               Free to start · No design skills needed
             </span>
             <h1 className="text-balance font-display text-display-lg-mobile text-light-on-surface lg:text-display-lg">
-              Create Beautiful Digital Invitations for Every Occasion
+              Create Beautiful Invitations &amp; Share on WhatsApp
             </h1>
             <p className="max-w-prose text-pretty font-body text-body-lg text-light-on-surface-variant">
-              Choose a wedding, birthday or special occasion design. Add your event details in English or Hindi, then download your card or share it on WhatsApp.
+              Choose a wedding, birthday or special occasion design. Add your details in English or Hindi, then download your card for free or publish a shareable link after signing in.
             </p>
           </div>
           <div className="grid gap-3 sm:flex sm:flex-wrap sm:items-center">

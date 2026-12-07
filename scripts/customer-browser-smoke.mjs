@@ -21,13 +21,25 @@ async function noOverflow(label){
  assert(size.content<=size.viewport+2,label+" overflows: "+JSON.stringify(size));
 }
 try{
- for(const width of [320,375,390,430,768,1024,1440,1920]){
+ for(const width of [320,360,375,390,430,768,1024,1440,1920]){
   await page.setViewportSize({width,height:900});
   for(const path of ["/","/templates","/pricing","/demo","/login"]){
    await open(path);await noOverflow(path+" @"+width);
   }
   console.log("Responsive overflow smoke passed:",width);
  }
+ await page.setViewportSize({width:390,height:844});
+ for (const path of ["/", "/pricing"]) {
+  await open(path);
+  const plans = page.locator(path === "/" ? "#pricing article" : "main article");
+  const free = plans.filter({has:page.getByRole("heading",{name:"Free",exact:true})});
+  assert.equal(await free.count(),1);
+  await free.getByText("Publish links and manage RSVP (sign-in required)",{exact:true}).waitFor();
+  await free.getByText("Download PNG, JPG and PDF",{exact:true}).waitFor();
+  assert.equal(await plans.filter({has:page.getByRole("heading",{name:"Personal",exact:true})}).getByText("Digital sharing",{exact:true}).count(),0);
+  assert.equal(await page.getByText("Paid plan checkout",{exact:true}).count(),1);
+ }
+ console.log("Free feature availability and paid-plan messaging passed");
  await page.setViewportSize({width:1440,height:900});await open("/");
  await page.getByRole("button",{name:"Invitations",exact:true}).click();
  await page.locator("#desktop-invitations-menu").waitFor({state:"visible"});

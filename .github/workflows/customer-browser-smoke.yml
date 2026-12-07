@@ -1,7 +1,8 @@
 name: Customer browser smoke (isolated fixture)
 on:
   push:
-    branches: ["improve/customer-experience-final", "improve/multi-function-qa"]
+    branches: [main, "improve/customer-experience-final", "improve/multi-function-qa"]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

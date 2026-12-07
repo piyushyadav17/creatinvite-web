@@ -120,30 +120,39 @@ export const THEME_STYLES: Record<
   night: { paper: "bg-light-primary", frame: "border-champagne-gold", accent: "text-champagne-gold", ink: "text-light-on-primary", muted: "text-light-on-primary-container" },
 };
 
+export const CURRENT_FREE_FEATURES = [
+  "Choose and preview available designs",
+  "Customize in English, Hindi or both",
+  "Download PNG, JPG and PDF",
+  "Save drafts on this device",
+  "Save to your account (sign-in required)",
+  "Publish links and manage RSVP (sign-in required)",
+];
+
 export const PRICING = [
   {
     name: "Free",
-    note: "Available now",
+    note: "Available now — no payment required",
     badge: null,
     cta: "Start for Free",
-    featured: false,
-    features: ["Basic templates", "Basic customization", "Standard-quality download", "Create and save invitations"],
+    featured: true,
+    features: CURRENT_FREE_FEATURES,
   },
   {
     name: "Personal",
     note: "Pricing to be announced",
     badge: "Coming Soon",
-    cta: "Notify Me",
-    featured: true,
-    features: ["Premium templates", "HD downloads", "Watermark removal", "Digital sharing", "Advanced design options"],
+    cta: "Coming soon",
+    featured: false,
+    features: ["Additional premium designs", "Enhanced export options", "Watermark removal", "Additional design options"],
   },
   {
     name: "Premium",
     note: "Pricing to be announced",
     badge: "Coming Soon",
-    cta: "Notify Me",
+    cta: "Coming soon",
     featured: false,
-    features: ["All templates", "Advanced customization", "Animated invitations", "Premium designs", "Future premium enhancements"],
+    features: ["Additional premium designs", "Expanded customization", "Additional animation options", "Future premium enhancements"],
   },
 ];
 
@@ -166,10 +175,10 @@ export const FEATURES = [
   { icon: "pen", title: "Easy customization", body: "Edit text, fonts, colors, and motifs with simple guided controls." },
   { icon: "crown", title: "Beautiful premium templates", body: "Editorial layouts spanning Indian traditional, floral, royal, and minimal styles." },
   { icon: "phone", title: "Mobile-friendly invitations", body: "Designed to look crisp on every phone screen your guests open." },
-  { icon: "download", title: "High-quality downloads", body: "Export print-ready PDF, PNG, and JPG files in seconds." },
-  { icon: "message", title: "WhatsApp sharing", body: "Send invitations directly to family and friend groups in one tap." },
+  { icon: "download", title: "Download your invitation", body: "Export PDF, PNG or JPG files from your invitation preview." },
+  { icon: "message", title: "WhatsApp sharing", body: "Share your downloaded card or open WhatsApp with your published invitation link." },
   { icon: "globe", title: "Shareable digital webpages", body: "Include event schedules, Google Maps directions, photos, and countdowns." },
-  { icon: "save", title: "Save drafts and continue later", body: "Start designing right away and sign in only when you want to save." },
+  { icon: "save", title: "Save drafts and continue later", body: "Save a draft on this device or sign in to keep it in your account." },
   { icon: "wand", title: "No design skills needed", body: "Smart typography and spacing keep long names balanced automatically." },
   { icon: "users", title: "RSVP functionality", body: "Collect guest attendance responses and manage them from My Invitations." },
 ];

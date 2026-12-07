@@ -8,7 +8,7 @@ import FeatureComparison from "@/components/pricing/feature-comparison";
 export const metadata: Metadata = {
   title: "Pricing",
   alternates: { canonical: "/pricing" },
-  description: "Start free today. Premium plans for HD downloads and animated invitations are coming soon.",
+  description: "Create and download invitations for free, or sign in to publish links and collect RSVPs. Paid plans are not available yet.",
 };
 
 export default function PricingPage() {

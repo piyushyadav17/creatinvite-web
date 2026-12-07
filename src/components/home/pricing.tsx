@@ -93,7 +93,12 @@ export default function HomePricing() {
                   {available ? (
                     <Link
                       href="/create"
-                      className="w-full rounded-full border border-light-outline-variant px-gutter-lg py-3 text-center font-label text-label-md text-light-on-surface transition-colors hover:bg-light-surface-container-low"
+                      className={cn(
+                        "w-full rounded-full border border-light-outline-variant px-gutter-lg py-3 text-center font-label text-label-md transition-colors",
+                        plan.featured
+                          ? "bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low"
+                          : "text-light-on-surface hover:bg-light-surface-container-low",
+                      )}
                     >
                       {plan.cta}
                     </Link>
