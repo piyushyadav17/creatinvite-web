@@ -62,6 +62,32 @@ try{
   assert.equal(await page.getByText("Paid plan checkout",{exact:true}).count(),1);
  }
  console.log("Free feature availability and paid-plan messaging passed");
+ for (const width of [320,390,768,1024,1440,1920]) {
+  await page.setViewportSize({width,height:900});
+  for (const path of ["/","/pricing"]) {
+   await open(path);
+   const plans=page.locator("[data-pricing-plans]");
+   const cards=plans.locator("[data-pricing-plan]");
+   assert.equal(await cards.count(),3);
+   assert.equal(await cards.first().getByRole("link",{name:"Start for Free"}).getAttribute("href"),"/create");
+   assert.equal(await plans.getByRole("button",{name:/coming soon/i}).count(),2);
+   for(const button of await plans.getByRole("button",{name:/coming soon/i}).all())assert(await button.isDisabled());
+   const boxes=await cards.evaluateAll(nodes=>nodes.map(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,height:r.height,bottom:r.bottom};}));
+   if(width>=1024){
+    assert(Math.max(...boxes.map(b=>b.y))-Math.min(...boxes.map(b=>b.y))<2,"Pricing card top alignment");
+    assert(Math.max(...boxes.map(b=>b.bottom))-Math.min(...boxes.map(b=>b.bottom))<2,"Pricing card bottom alignment");
+   }else assert(boxes[1].y>=boxes[0].bottom&&boxes[2].y>=boxes[1].bottom,"Mobile cards stack");
+   const comparison=page.locator("[data-plan-comparison]");
+   assert.equal(await comparison.locator("tbody tr").count(),7);
+   assert.equal(await comparison.getByText("Available",{exact:true}).count(),6);
+   assert.equal(await comparison.getByText("Not launched",{exact:true}).count(),12);
+   assert.equal(await comparison.getByText("Coming soon",{exact:true}).count(),2);
+   const scroller=page.getByRole("region",{name:"Scrollable pricing comparison"});
+   if(width<680)assert(await scroller.evaluate(el=>el.scrollWidth>el.clientWidth),"Comparison can scroll on mobile");
+   await noOverflow("Premium pricing "+path+" @"+width);
+  }
+ }
+ console.log("Premium pricing cards, aligned layout, checkout states and responsive comparison passed");
  // Public browsing should not repeat the same artwork/layout/palette family.
  await page.setViewportSize({width:1440,height:900});await open("/");
  async function uniqueFamilies(scope,label){

@@ -24,7 +24,7 @@ export default function PricingPage() {
             Start free today. Premium plans are on the way.
           </p>
         </div>
-        <PricingPlans />
+        <div className="mt-section-sm"><PricingPlans /></div>
         <FeatureComparison />
         <FaqSection />
       </main>
