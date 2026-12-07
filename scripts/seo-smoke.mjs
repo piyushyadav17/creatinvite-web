@@ -7,6 +7,19 @@ const browser=await chromium.launch({headless:true});
 try{
  const page=await browser.newPage({viewport:{width:390,height:844},userAgent:"Googlebot",javaScriptEnabled:false});
  const req=page.request;
+ await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
+ assert.equal(await page.locator('link[rel="icon"][sizes="96x96"]').getAttribute("href"),"/favicon.png");
+ assert.equal(await page.locator('link[rel="apple-touch-icon"]').getAttribute("href"),"/apple-icon.png");
+ for(const [path,size] of [["/favicon.png",96],["/apple-icon.png",180]]){
+  const response=await req.get(origin+path);assert.equal(response.status(),200,path);
+  const bytes=await response.body();assert.equal(bytes.subarray(1,4).toString(),"PNG");
+  assert.equal(bytes.readUInt32BE(16),size);assert.equal(bytes.readUInt32BE(20),size);
+ }
+ const ico=await req.get(origin+"/favicon.ico");assert.equal(ico.status(),200);
+ const iconBytes=await ico.body();assert.equal(iconBytes.readUInt16LE(2),1);assert.equal(iconBytes.readUInt16LE(4),3);
+ assert.deepEqual([6,22,38].map(i=>iconBytes[i]),[16,32,48]);
+ assert.equal((await req.get(origin+"/images/logo0.png")).status(),404);
+ console.log("Branded ICO, PNG, Apple icon metadata and removed legacy logo passed");
  const xml=await req.get(origin+"/sitemap.xml");assert.equal(xml.status(),200);
  const urls=[...(await xml.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
  assert(urls.length>=31,"Sitemap includes guides, categories and public templates");

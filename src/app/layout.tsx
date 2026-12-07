@@ -22,9 +22,12 @@ export const metadata: Metadata = {
     google: "UxP09mm_sT4YD4y4VNdZ_nESbwimPxWAgnRgcXvnvp4",
   },
   icons: {
-    icon: "/images/createinvite-icon.png",
-    shortcut: "/images/createinvite-icon.png",
-    apple: "/images/createinvite-icon.png",
+    icon: [
+      { url: "/favicon.ico", type: "image/x-icon", sizes: "16x16 32x32 48x48" },
+      { url: "/favicon.png", type: "image/png", sizes: "96x96" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
   },
 };
 
