@@ -1,3 +1,5 @@
+import {cache} from "react";
+import JsonLd from "@/components/seo/json-ld";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -7,19 +9,23 @@ import TemplateGallery from "@/components/templates/template-gallery";
 import Breadcrumbs from "@/components/seo/breadcrumbs";
 import { getActiveCatalog } from "@/lib/catalog-server";
 import { OCCASION_CONTENT, isOccasionSlug } from "@/lib/occasion-content";
-import { publicMetadata, indexableTemplates } from "@/lib/seo";
+import { publicMetadata, indexableTemplates, absolute } from "@/lib/seo";
 
-type Props = {params:Promise<{event:string}>};
-export async function generateMetadata({params}:Props):Promise<Metadata>{
+const catalogForPage=cache(getActiveCatalog);
+type Props = {params:Promise<{event:string}>;searchParams:Promise<{favorites?:string}>};
+export async function generateMetadata({params,searchParams}:Props):Promise<Metadata>{
   const {event}=await params;
   if(!isOccasionSlug(event))return {title:"Occasion not found",robots:{index:false,follow:false}};
   const item=OCCASION_CONTENT[event];
-  return publicMetadata(item.title,item.intro,"/occasions/"+event);
+  const meta=publicMetadata(item.title,item.intro,"/occasions/"+event);
+  const catalog=await catalogForPage().catch(()=>[]);
+  if((await searchParams).favorites==="1")return {...meta,robots:{index:false,follow:false}};
+  return catalog.some(t=>t.event===event)?meta:{...meta,robots:{index:false,follow:true}};
 }
 export default async function OccasionPage({params}:Props){
   const {event}=await params;if(!isOccasionSlug(event))notFound();
   const item=OCCASION_CONTENT[event];
-  const catalog=await getActiveCatalog().catch(()=>null);
+  const catalog=await catalogForPage().catch(()=>null);
   const templates=catalog?.filter(t=>t.event===event);
   return <><SiteHeader/><main className="mx-auto max-w-7xl px-gutter-md py-section-sm lg:px-gutter-xl">
     <Breadcrumbs items={[{name:"Home",path:"/"},{name:"Templates",path:"/templates"},{name:item.title,path:"/occasions/"+event}]}/>
@@ -36,5 +42,6 @@ export default async function OccasionPage({params}:Props){
       <h2 className="font-headline text-headline-md">{item.question}</h2><p>{item.answer}</p>
       <p><Link href="/blog" className="underline">Read invitation guides and wording ideas</Link> · <Link href="/pricing" className="underline">View current free features</Link></p>
     </section>
+    {!!templates?.length&&<JsonLd data={{"@context":"https://schema.org","@type":"CollectionPage",name:item.title,url:absolute("/occasions/"+event),description:item.intro,mainEntity:{"@type":"ItemList",itemListElement:indexableTemplates(templates).map((t,i)=>({"@type":"ListItem",position:i+1,name:t.name,url:absolute("/templates/"+t.id)}))}}}/>}
   </main><SiteFooter/></>;
 }

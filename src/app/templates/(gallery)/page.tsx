@@ -7,12 +7,17 @@ import SiteFooter from "@/components/site-footer";
 import TemplateGallery from "@/components/templates/template-gallery";
 import { isEventId } from "@/lib/data";
 
-export const metadata: Metadata = publicMetadata("Online Invitation Card Templates", "Browse wedding, birthday, engagement, haldi, mehendi and housewarming invitation designs. Personalize your favourite template in English or Hindi.", "/templates");
+const galleryMetadata: Metadata = publicMetadata("Online Invitation Card Templates", "Browse wedding, birthday, engagement, haldi, mehendi and housewarming invitation designs. Personalize your favourite template in English or Hindi.", "/templates");
+
+export async function generateMetadata({searchParams}:{searchParams:Promise<{favorites?:string;restore?:string}>}):Promise<Metadata>{
+ const {favorites,restore}=await searchParams;
+ return favorites==="1"||restore==="1"?{...galleryMetadata,robots:{index:false,follow:false}}:galleryMetadata;
+}
 
 export default async function TemplatesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ event?: string; favorites?: string; restore?:string }>;
+  searchParams: Promise<{ event?: string; favorites?: string; restore?:string; pricing?:string }>;
 }) {
   const { event, favorites, restore } = await searchParams;
   const templates = await getActiveCatalog().catch(() => null);
@@ -28,7 +33,7 @@ export default async function TemplatesPage({
         <p className="mt-gutter-sm font-body text-body-lg text-light-on-surface-variant">
           Discover beautiful designs for every celebration.
         </p>
-        {templates ? <TemplateGallery key={initialEvent+":"+String(favorites==="1")+":"+String(restore==="1")} initialEvent={initialEvent} templates={templates} initialFavorites={favorites==="1"} restore={restore==="1"} /> : <div role="alert" className="mt-8 rounded-xl border border-light-outline-variant p-6 text-center"><p>We could not load invitation designs right now. Your saved invitations are safe.</p><Link href="/templates" className="mt-4 inline-flex min-h-12 items-center rounded-full bg-light-primary px-6 text-light-on-primary">Try again</Link></div>}
+        {templates ? <TemplateGallery key={initialEvent+":"+String(favorites==="1")+":"+String(restore==="1")} initialEvent={initialEvent} templates={templates} restore={restore==="1"} /> : <div role="alert" className="mt-8 rounded-xl border border-light-outline-variant p-6 text-center"><p>We could not load invitation designs right now. Your saved invitations are safe.</p><Link href="/templates" className="mt-4 inline-flex min-h-12 items-center rounded-full bg-light-primary px-6 text-light-on-primary">Try again</Link></div>}
       </main>
       <SiteFooter />
     </>

@@ -9,6 +9,7 @@ export default function robots(): MetadataRoute.Robots {
     { userAgent: "*", allow, disallow },
     { userAgent: "OAI-SearchBot", allow, disallow },
     { userAgent: "PerplexityBot", allow, disallow },
+    { userAgent: "Claude-SearchBot", allow, disallow },
     // Conservative default: search discovery is separate from model-training permission.
     { userAgent: ["GPTBot", "ClaudeBot", "Google-Extended"], disallow: "/" },
   ], sitemap: absolute("/sitemap.xml") };

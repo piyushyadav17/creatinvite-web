@@ -27,7 +27,7 @@ export default function Hero() {
             </p>
           </div>
           <div className="grid gap-3 sm:flex sm:flex-wrap sm:items-center">
-            <Link href="/create" className="inline-flex min-h-12 items-center justify-center gap-gutter-sm rounded-full bg-light-primary px-7 py-4 font-label text-label-lg text-light-on-primary shadow-md transition-colors hover:bg-light-primary-container focus-visible:outline-2 focus-visible:outline-offset-4">
+            <Link href="/create?pricing=free" className="inline-flex min-h-12 items-center justify-center gap-gutter-sm rounded-full bg-light-primary px-7 py-4 font-label text-label-lg text-light-on-primary shadow-md transition-colors hover:bg-light-primary-container focus-visible:outline-2 focus-visible:outline-offset-4">
               Create Free Invitation <ArrowRight className="size-5" aria-hidden="true" />
             </Link>
             <Link href="/templates" className="inline-flex min-h-12 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-xl py-4 font-label text-label-lg text-light-on-surface transition-colors hover:bg-light-surface-container-low focus-visible:outline-2 focus-visible:outline-offset-4">

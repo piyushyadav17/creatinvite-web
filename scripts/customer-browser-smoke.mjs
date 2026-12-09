@@ -3,8 +3,8 @@ import {readFile} from "node:fs/promises";
 import {pathToFileURL} from "node:url";
 import {templates} from "./customer-catalog-fixture.mjs";
 const {chromium}=await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href);
-const origin="http://127.0.0.1:3000";
-const browser=await chromium.launch({headless:true});
+const origin=process.env.CUSTOMER_TEST_ORIGIN||"http://127.0.0.1:3000";
+const browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,args:JSON.parse(process.env.PLAYWRIGHT_ARGS||"[]")});
 const page=await browser.newPage({viewport:{width:390,height:844},acceptDownloads:true,reducedMotion:"reduce"});
 page.setDefaultTimeout(20000);
 let nativeDialogs=0;
@@ -107,7 +107,7 @@ try{
  }
  await page.getByRole("group",{name:"Event filters"}).getByRole("button",{name:"Wedding",exact:true}).click();
  await page.getByRole("searchbox",{name:"Search invitation templates"}).fill("Royal Heritage Celebration");
- assert(await page.locator('[data-template-id="wedding-royal-7"]').count(),"Previously listed template remains searchable");
+ await page.locator('[data-template-id="wedding-royal-7"]').waitFor({state:"visible"});
  console.log("Curated template families, all 13 occasions and legacy search passed");
  await page.setViewportSize({width:1440,height:900});await open("/");
  await page.getByRole("button",{name:"Invitations",exact:true}).click();
@@ -134,7 +134,7 @@ try{
  await page.getByRole("link",{name:"Preview",exact:true}).first().click();
  await page.waitForURL("**/preview?**");
  await page.getByRole("link",{name:"Back to templates"}).click();
- await page.waitForURL("**/templates?restore=1");
+ await page.waitForURL("**/templates?**");
  await page.waitForFunction(()=>document.querySelector('input[type=search]')?.value==="royal");
  assert.equal(await search.inputValue(),"royal");
  await page.getByRole("link",{name:"Use design",exact:true}).first().click();

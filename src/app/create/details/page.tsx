@@ -20,7 +20,7 @@ export default async function DetailsPage({
   if(template&&!definition)redirect("/templates");
   return (
     <>
-      <FlowHeader backHref="/templates?flow=1" step="Step 2 of 3" />
+      <FlowHeader backHref="/templates?restore=1" step="Step 2 of 3" />
       <main className="mx-auto max-w-7xl px-gutter-md py-section-sm lg:px-gutter-xl">
         <h1 className="font-display text-display-md-mobile text-balance md:text-display-md">
           Add your details

@@ -7,7 +7,7 @@ import { Icon } from "@/components/icon";
 import { type EventCategory, type EventId } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
-export default function EventPicker({events}:{events:EventCategory[]}) {
+export default function EventPicker({events,pricing}:{events:EventCategory[];pricing?:"free"}) {
   const [selected, setSelected] = useState<EventId>(events[0]?.id||"wedding");
   const current = events.find((e) => e.id === selected);
 
@@ -52,7 +52,7 @@ export default function EventPicker({events}:{events:EventCategory[]}) {
           Selected occasion: <strong className="text-light-on-surface">{current?.label}</strong>
         </p>
         <Link
-          href={`/templates?event=${selected}&flow=1`}
+          href={`/templates?event=${selected}&flow=1${pricing ? "&pricing=free" : ""}`}
           className="inline-flex w-full items-center justify-center rounded-full bg-light-primary px-gutter-xl py-3 font-label text-label-lg text-light-on-primary transition-colors hover:bg-light-primary-container sm:w-auto"
         >
           Continue to Templates

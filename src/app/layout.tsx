@@ -7,15 +7,16 @@ import ConfirmationProvider from "@/components/confirmation-provider";
 import SiteAnalytics from "@/components/site-analytics";
 import GoogleAnalytics from "@/components/google-analytics";
 import WhatsAppSupport from "@/components/whatsapp-support";
-import { SITE, HOME_TITLE, HOME_DESCRIPTION } from "@/lib/seo";
+import { SITE, HOME_TITLE, HOME_DESCRIPTION, BRAND, IS_PREVIEW } from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  openGraph: { type: "website", siteName: "CreateInvite", locale: "en_IN", title: HOME_TITLE, description: HOME_DESCRIPTION, images: [{url:"/og",width:1200,height:630,alt:"CreateInvite digital invitation maker"}] },
+  ...(IS_PREVIEW ? {robots:{index:false,follow:false}} : {}),
+  openGraph: { type: "website", siteName: BRAND, locale: "en_IN", title: HOME_TITLE, description: HOME_DESCRIPTION, images: [{url:"/og",width:1200,height:630,alt:"CreateInvite digital invitation maker"}] },
   twitter: { card: "summary_large_image", title: HOME_TITLE, description: HOME_DESCRIPTION, images: ["/og"] },
   title: {
     default: HOME_TITLE,
-    template: "%s | CreateInvite",
+    template: "%s | CreateInvite.in",
   },
   description: HOME_DESCRIPTION,
   verification: {

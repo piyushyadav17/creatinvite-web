@@ -2,6 +2,7 @@
 import {useConfirmation} from "@/components/confirmation-provider";
 import {useRef,useState,useEffect} from "react";
 import {toast} from "sonner";
+import ActionDialog from "@/components/ui/action-dialog";
 import OtpForm from "@/components/auth/otp-form";
 import {customerProfileStatus} from "@/components/auth/otp-actions";
 import {saveInvitation,autosaveInvitation} from "@/lib/invitation-actions";
@@ -69,5 +70,5 @@ export default function FlowSaveButton({initialStatus,enableAutosave=false}:{ini
   }catch{toast.error("Unable to save. Your design is still available.");}finally{lock.current=false;setBusy(false);}
  }
  const label=busy?"Saving…":status==="guest"?"Save & Sign In":status==="incomplete"?"Complete profile & save":status==="error"?"Save invitation":same?"Saved":saved&&saved.id===activeId?"Save changes":"Save invitation";
- return <><div className="flex min-w-0 flex-col items-end"><button type="button" disabled={!hydrated||busy||(status==="complete"&&same)} onClick={()=>void run()} className="font-label text-label-md text-light-on-surface transition-colors hover:text-light-tertiary disabled:opacity-60">{label}</button>{autoMessage&&<span role="status" className="max-w-48 text-right text-xs text-light-error">{autoMessage}</span>}</div>{open&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onKeyDown={e=>{if(e.key==="Escape")setOpen(false);}}><section role="dialog" aria-modal="true" aria-labelledby="flow-save-title" className="max-h-[90vh] w-full max-w-md overflow-auto rounded-2xl bg-light-surface-container-lowest p-gutter-lg shadow-paper"><div className="mb-gutter-md flex items-center justify-between"><h2 id="flow-save-title" className="font-headline text-headline-md">Save your invitation</h2><button type="button" onClick={()=>setOpen(false)} aria-label="Close">✕</button></div><p className="mb-4 text-sm">Your current design will stay here.</p><OtpForm initialProfile={profile} onVerified={()=>{setOpen(false);void run(true);}}/></section></div>}</>;
+ return <><div className="flex min-w-0 flex-col items-end"><button type="button" disabled={!hydrated||busy||(status==="complete"&&same)} onClick={()=>void run()} className="font-label text-label-md text-light-on-surface transition-colors hover:text-light-tertiary disabled:opacity-60">{label}</button>{autoMessage&&<span role="status" className="max-w-48 text-right text-xs text-light-error">{autoMessage}</span>}</div>{open&&<ActionDialog title="Save your invitation" description="Your current design will stay here." onClose={()=>setOpen(false)}><OtpForm initialProfile={profile} onVerified={()=>{setOpen(false);void run(true);}}/></ActionDialog>}</>;
 }
