@@ -129,11 +129,11 @@ export default function GoogleAnalytics() {
   }
   return (
     <section aria-label="Optional website analytics" className="createinvite-consent-banner fixed inset-x-3 bottom-3 z-40 mx-auto max-w-2xl rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest p-4 text-light-on-surface shadow-xl sm:p-5">
-      <p className="font-label text-label-lg">Help us improve CreateInvite</p>
-      <p className="mt-1 font-body text-body-sm text-light-on-surface-variant">Allow optional Google Analytics cookies to help us understand how public pages are used. You can change this anytime in our <Link href="/privacy" className="underline">privacy policy</Link>.</p>
+      <p className="font-label text-label-lg">We use cookies</p>
+      <p className="mt-1 font-body text-body-sm text-light-on-surface-variant">We use optional analytics cookies to understand how you use our website and improve your experience. You can change your preferences at any time. Learn more in our <Link href="/privacy" className="underline">Privacy Policy</Link>.</p>
       <div className="mt-3 flex flex-wrap justify-end gap-2">
-        <button type="button" onClick={() => saveConsent("denied")} className="min-h-11 rounded-full border border-light-outline px-4 font-label text-label-md">Decline</button>
-        <button type="button" onClick={() => saveConsent("granted")} className="min-h-11 rounded-full bg-light-primary px-4 font-label text-label-md text-light-on-primary">Allow analytics</button>
+        <button type="button" onClick={() => saveConsent("denied")} className="min-h-11 rounded-full border border-light-outline px-4 font-label text-label-md">Reject optional cookies</button>
+        <button type="button" onClick={() => saveConsent("granted")} className="min-h-11 rounded-full bg-light-primary px-4 font-label text-label-md text-light-on-primary">Accept cookies</button>
       </div>
     </section>
   );
