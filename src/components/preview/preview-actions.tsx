@@ -2,7 +2,9 @@
 
 import {useRouter} from "next/navigation";
 import {hasWorkingChanges} from "@/lib/confirm-new-design";
-import {formatEvent} from "@/lib/event-time";
+import {invitationMessage, whatsappUrl} from "@/lib/invitation-sharing";
+import CopyTextButton from "@/components/copy-text-button";
+import ActionDialog from "@/components/ui/action-dialog";
 import {useConfirmation} from "@/components/confirmation-provider";
 import { useRef, useState } from "react";
 import OtpForm from "@/components/auth/otp-form";
@@ -82,7 +84,8 @@ function DraftPreview() {
   const confirm=useConfirmation();
   const { draft, ready } = useTemplateDraft();
   const saveLock=useRef(false);
-  const pendingPublish=useRef(false);
+  const requestLock=useRef(false);
+  const authIntent = useDraftStore(state => state.authIntent);
   const [saving,setSaving]=useState(false);
   const activeDraftId = useDraftStore((state) => state.activeDraftId);
   const savedDraft = useDraftStore((state) => state.cloudSaved?.id===state.activeDraftId?state.cloudSaved:null);
@@ -99,19 +102,7 @@ function DraftPreview() {
     return true;
   };
 
-  const share = () => {
-    if (!checkLimits()) return;
-    const text = encodeURIComponent([
-      draft.heading,
-      draft.names,
-      draft.message,
-      draft.dateTime && `Date & time: ${draft.dateTime}`,
-      draft.venue && `Venue: ${draft.venue}`,
-      draft.cardMode==="multi"&&draft.schedule?.length ? ["Celebration schedule:",...draft.schedule.map(item=>[item.name,item.eventAt?formatEvent(item.eventAt):item.dateTime,item.venue,item.note].filter(Boolean).join(" · "))].join("\n"):"",
-      draft.rsvp && `RSVP: ${draft.rsvp}`,
-    ].filter(Boolean).join("\n\n"));
-    window.open(`https://wa.me/?text=${text}`, "_blank", "noopener,noreferrer");
-  };
+  const message = invitationMessage(draft);
 
   const download = async (format: DownloadFormat) => {
     const element = previewRef.current;
@@ -172,27 +163,54 @@ function DraftPreview() {
     finally{saveLock.current=false;setSaving(false);}
   };
 
+  function closeAuth() {
+    setAuthOpen(false);
+    useDraftStore.setState({authIntent:null});
+  }
+
   async function requestSave(publish=false) {
-    if (checkingAuth || saving || saveLock.current || !checkLimits()) return;
-    if(publish&&!await confirm({title:"Publish invitation?",description:"Anyone with the link can view the invitation details, including RSVP contact text.",confirmLabel:"Publish invitation"}))return;
-    if(saveLock.current||checkingAuth||saving)return;
-    pendingPublish.current=publish;
+    if (requestLock.current || saveLock.current || !checkLimits()) return;
+    requestLock.current=true;
     setCheckingAuth(true);
-    try { const status=await customerProfileStatus(); if(status==="complete") await save(publish); else if(status==="error") toast.error("Unable to check your account. Please try again."); else {setInitialProfile(status==="incomplete");setAuthOpen(true);} }
-    finally { setCheckingAuth(false); }
+    try {
+      const status=await customerProfileStatus();
+      if (status === "complete") {
+        setAuthOpen(false);
+        // Authentication never publishes: the customer must confirm after verification/profile setup.
+        if (publish && !await confirm({title:"Publish invitation?",description:"Anyone with the link can view the invitation details, including RSVP contact text.",confirmLabel:"Publish invitation"})) {
+          useDraftStore.setState({authIntent:null});
+          return;
+        }
+        useDraftStore.setState({authIntent:null});
+        await save(publish);
+      } else if (status === "error") {
+        toast.error("Unable to check your account. Please try again.");
+      } else {
+        useDraftStore.setState({authIntent:publish ? "publish" : "save"});
+        setInitialProfile(status === "incomplete");
+        setAuthOpen(true);
+      }
+    } catch {
+      toast.error("Unable to check your account. Your invitation stays here.");
+    } finally {
+      requestLock.current=false;
+      setCheckingAuth(false);
+    }
   }
 
   if (!ready) return <DraftLoading />;
 
   return (
     <div className="mt-section-sm grid gap-section-sm lg:grid-cols-[1.1fr_1fr]">
-      {authOpen && <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onKeyDown={e=>{if(e.key==="Escape") setAuthOpen(false);}}>
-        <section role="dialog" aria-modal="true" aria-labelledby="save-auth-title" className="max-h-[90vh] w-full max-w-md overflow-auto rounded-2xl bg-light-surface-container-lowest p-gutter-lg shadow-paper">
-          <div className="mb-gutter-md flex items-center justify-between gap-3"><h2 id="save-auth-title" className="font-headline text-headline-md">Save your invitation</h2><button type="button" onClick={()=>setAuthOpen(false)} aria-label="Close sign in" className="p-2">✕</button></div>
-          <p className="mb-gutter-md font-body text-body-sm">Sign in with your email to save. Your design stays here.</p>
-          <OtpForm initialProfile={initialProfile} onVerified={()=>{setAuthOpen(false);window.dispatchEvent(new Event("createinvite-auth-changed"));void save(pendingPublish.current);}} />
-        </section>
-      </div>}
+      {authOpen && <ActionDialog title={authIntent === "publish" ? "Sign in to publish" : "Save your invitation"}
+        description={authIntent === "publish" ? "Verify your email to publish a link your guests can open." : "Sign in with your email to save. Your design stays here."}
+        onClose={closeAuth}>
+        <OtpForm initialProfile={initialProfile} onVerified={() => {
+          setAuthOpen(false);
+          window.dispatchEvent(new Event("createinvite-auth-changed"));
+          void requestSave(useDraftStore.getState().authIntent === "publish");
+        }} />
+      </ActionDialog>}
       <div ref={previewRef} className="mx-auto w-full max-w-md">
         <InvitationBook draft={draft} />
       </div>
@@ -224,15 +242,16 @@ function DraftPreview() {
           <h2 id="share-heading" className="font-headline text-headline-sm">
             Share
           </h2>
-          <button
-            type="button"
-            onClick={share}
+          <a
+            href={whatsappUrl(message)!}
+            onClick={event => {if (!checkLimits()) event.preventDefault();}}
             className="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary px-gutter-lg py-3 font-label text-label-lg text-light-on-primary transition-colors hover:bg-light-primary-container"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" /> Share text on WhatsApp
-          </button>
+          </a>
+          <CopyTextButton text={message} className="inline-flex min-h-11 items-center justify-center rounded-full border border-light-outline px-gutter-lg py-3 font-label text-label-md" />
         </section>
-        <div className="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-3"><h3 className="font-headline text-headline-sm">Public invitation link</h3><p className="font-body text-body-sm">Publish a snapshot so guests can open it without signing in. Changes remain private until you publish again.</p><button type="button" disabled={saving||checkingAuth} onClick={()=>void requestSave(true)} className="rounded-full bg-light-primary px-gutter-lg py-3 font-label text-label-lg text-light-on-primary disabled:opacity-60">{savedDraft?.status==="published"?"Publish latest changes":"Publish invitation"}</button>{savedDraft?.slug&&<><PublicLinkActions slug={savedDraft.slug}/><button type="button" disabled={saving||checkingAuth} className="rounded-full border px-4 py-2" onClick={async()=>{if(!activeDraftId||saveLock.current||!await confirm({title:"Unpublish invitation?",description:"Guests will no longer be able to open the public link. Your saved design will remain available.",confirmLabel:"Unpublish",danger:true}))return;if(saveLock.current)return;saveLock.current=true;setSaving(true);try{const result=await unpublishInvitation(activeDraftId);if(result.success){const item=useDraftStore.getState().cloudSaved;if(item)useDraftStore.getState().setCloudSaved({...item,status:"draft",slug:undefined});toast.success("Invitation unpublished.");}else toast.error(result.error||"Unable to unpublish.");}catch{toast.error("Unable to unpublish.");}finally{saveLock.current=false;setSaving(false);}}}>Unpublish</button></>}</div>
+        <div className="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-3"><h3 className="font-headline text-headline-sm">Public invitation link</h3><p className="font-body text-body-sm">Publish a snapshot so guests can open it without signing in. Changes remain private until you publish again.</p><button type="button" disabled={saving||checkingAuth} onClick={()=>void requestSave(true)} className="rounded-full bg-light-primary px-gutter-lg py-3 font-label text-label-lg text-light-on-primary disabled:opacity-60">{authIntent === "publish" ? "Continue publishing" : savedDraft?.status==="published"?"Publish latest changes":"Publish invitation"}</button>{savedDraft?.status==="published"&&savedDraft.slug&&<><PublicLinkActions slug={savedDraft.slug}/><button type="button" disabled={saving||checkingAuth} className="rounded-full border px-4 py-2" onClick={async()=>{if(!activeDraftId||saveLock.current||!await confirm({title:"Unpublish invitation?",description:"Guests will no longer be able to open the public link. Your saved design will remain available.",confirmLabel:"Unpublish",danger:true}))return;if(saveLock.current)return;saveLock.current=true;setSaving(true);try{const result=await unpublishInvitation(activeDraftId);if(result.success){const item=useDraftStore.getState().cloudSaved;if(item)useDraftStore.getState().setCloudSaved({...item,status:"draft",slug:undefined});toast.success("Invitation unpublished.");}else toast.error(result.error||"Unable to unpublish.");}catch{toast.error("Unable to unpublish.");}finally{saveLock.current=false;setSaving(false);}}}>Unpublish</button></>}</div>
         <div className="flex flex-col gap-gutter-sm rounded-xl border border-light-outline-variant bg-gold-tint p-gutter-lg">
           <p className="font-body text-body-md leading-relaxed">
             Save this invitation to your account and continue editing it on any device.

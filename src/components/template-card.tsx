@@ -66,7 +66,7 @@ export default function TemplateCard({ template, favorite, onFavorite, favoriteB
         </Link>
         <Link
           href={`/create/details?template=${template.id}`}
-          onClick={async e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(hasWorkingChanges()&&!await confirm({title:"Start a new invitation?",description:"Your current working design will be replaced. Saved account and device copies will stay available.",confirmLabel:"Start new design"}))return;trackPublicFunnel("invitation_create");startFromTemplate(template.id,template);router.push("/create/details?template="+encodeURIComponent(template.id));}}
+          onClick={async e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(hasWorkingChanges()&&!await confirm({title:"Start a new invitation?",description:"Your current working design will be replaced. Saved account and device copies will stay available.",confirmLabel:"Start new design"}))return;onPreview?.();trackPublicFunnel("invitation_create");startFromTemplate(template.id,template);router.push("/create/details?template="+encodeURIComponent(template.id));}}
           className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-light-primary px-gutter-md py-2.5 text-center font-label text-label-md text-light-on-primary transition-colors duration-150 hover:bg-light-primary-container"
         >
           Use design

@@ -3,20 +3,21 @@ import type { Template } from "@/lib/data";
 import { curateTemplates } from "@/lib/template-curation";
 
 export const SITE = "https://www.createinvite.in";
-export const BRAND = "CreateInvite";
+export const BRAND = "CreateInvite.in";
+export const IS_PREVIEW = process.env.VERCEL_ENV === "preview";
 export const CONTACT_EMAIL = "createinvite.support@gmail.com";
 export const CONTACT_PHONE = "+91 99102 22330";
-export const HOME_TITLE = "Free Digital Invitation Card Maker India | CreateInvite";
+export const HOME_TITLE = "Free Digital Invitation Maker India | CreateInvite.in";
 export const HOME_DESCRIPTION = "Create wedding, birthday and Indian celebration invitations in English or Hindi. Download PNG, JPG or PDF, or publish a link to share on WhatsApp.";
 export const PRIVATE_ROBOTS = { index: false, follow: false } as const;
 export const absolute = (path: string) => new URL(path, SITE).href;
 
 export function publicMetadata(title: string, description: string, path: string, image = "/og"): Metadata {
   const url = absolute(path);
-  const displayTitle = title.endsWith(" | CreateInvite") ? title : title + " | CreateInvite";
+  const displayTitle = title.replace(/ \| CreateInvite(?:\.in)?$/, "") + " | " + BRAND;
   return {
     title: { absolute: displayTitle }, description, alternates: { canonical: url },
-    robots: { index: true, follow: true },
+    robots: { index: !IS_PREVIEW, follow: !IS_PREVIEW },
     openGraph: { type: "website", title: displayTitle, description, url, siteName: BRAND, locale: "en_IN", images: [{ url: absolute(image), width: 1200, height: 630, alt: "CreateInvite digital invitation" }] },
     twitter: { card: "summary_large_image", title: displayTitle, description, images: [absolute(image)] },
   };

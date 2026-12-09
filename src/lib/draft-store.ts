@@ -45,6 +45,7 @@ type TemplateContentKey = "heading" | "names" | "dateTime" | "venue";
 const TEMPLATE_CONTENT_KEYS: TemplateContentKey[] = ["heading", "names", "dateTime", "venue"];
 
 type DraftState = {
+  authIntent: "save" | "publish" | null;
   /** True once sessionStorage has been read; UI should wait for it before rendering draft data. */
   hydrated: boolean;
   /** The working copy that the details form, editor and preview all share. */
@@ -142,13 +143,14 @@ export const useDraftStore = create<DraftState>()(
   persist(
     (set, get) => ({
       hydrated: false,
+      authIntent: null,
       undoStack: [],
       redoStack: [],
       undo: () => set(state => { const previous = state.undoStack.at(-1); return previous ? { draft: previous, undoStack: state.undoStack.slice(0,-1), redoStack: [state.draft,...state.redoStack].slice(0,30) } : state; }),
       redo: () => set(state => { const next = state.redoStack[0]; return next ? { draft: next, undoStack: [...state.undoStack,state.draft].slice(-30), redoStack: state.redoStack.slice(1) } : state; }),
       cloudSaved: null,
       setCloudSaved: (item) => set({cloudSaved:item,activeDraftId:item.id}),
-      openCloudDraft: (item) => set({undoStack:[],redoStack:[],draft:{...item.draft},activeDraftId:item.id,seededTemplateId:item.draft.templateId,cloudSaved:item}),
+      openCloudDraft: (item) => set({authIntent:null,undoStack:[],redoStack:[],draft:{...item.draft},activeDraftId:item.id,seededTemplateId:item.draft.templateId,cloudSaved:item}),
       draft: DEFAULT_DRAFT,
       activeDraftId: null,
       seededTemplateId: null,
@@ -172,6 +174,7 @@ export const useDraftStore = create<DraftState>()(
           draft: freshDraftFromTemplate(templateId,definition),
           undoStack: [], redoStack: [],
           activeDraftId: null,
+          authIntent: null,
           cloudSaved: null,
           seededTemplateId: templateId,
         });
@@ -222,6 +225,7 @@ export const useDraftStore = create<DraftState>()(
         if (!saved) return;
         set({
           draft: { ...saved.draft },
+          authIntent: null,
           undoStack: [], redoStack: [],
           activeDraftId: saved.id,
           cloudSaved: null,
@@ -239,12 +243,13 @@ export const useDraftStore = create<DraftState>()(
       name: "createinvite-session",
       storage: createJSONStorage(() => sessionStorage),
       skipHydration: true,
-      partialize: ({ draft, savedDrafts, activeDraftId, seededTemplateId, favoriteTemplateIds }) => ({
+      partialize: ({ draft, savedDrafts, activeDraftId, seededTemplateId, favoriteTemplateIds, authIntent }) => ({
         draft,
         savedDrafts,
         activeDraftId,
         seededTemplateId,
         favoriteTemplateIds,
+        authIntent,
       }),
       onRehydrateStorage: () => () => {
         const favorites = readBrowserFavorites(useDraftStore.getState().favoriteTemplateIds);

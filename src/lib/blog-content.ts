@@ -248,8 +248,16 @@ export const ARTICLES: BlogArticle[] = [
         "A new building may be hard to locate. Include the building name, locality, city and a suitable landmark. Test the directions action in the published invitation before sharing it. Avoid including access codes or private security instructions in a public link."
       ],
       [
-        "Customize and share",
-        "Choose the Housewarming category, enter the Hindi or English wording and preview the full address. Send the image privately or publish an invitation link after signing in. If the family prefers a printed version, review the PDF export first."
+        "Create the invitation in the Housewarming category",
+        "Open Create Free Invitation, choose Housewarming and continue to the free design selection. Replace the sample family name, date and venue. If the guided event fields are enabled, enter the owner name and puja timing as applicable; keep the main display details clear for guests. Write the invitation in English, Hindi or both. Check a long address on a small phone before moving to Preview."
+      ],
+      [
+        "Save, download and check directions",
+        "Save a device copy if you plan to finish later on the same browser. Preview the invitation and download PNG, JPG or PDF for private sharing or printing. For a published link, sign in with your email verification code, complete the required profile if asked and confirm publication. Open the published invitation in a separate signed-out browser and check that directions point to the correct building."
+      ],
+      [
+        "Share with the intended guests",
+        "Use WhatsApp to open a draft invitation message, or use Copy message and paste it into the chat yourself. Review recipients before sending. If the address changes, edit and republish the invitation link and send a clear correction. Downloaded files remain unchanged, so replace the old image or PDF explicitly. You can unpublish the invitation when you want the public link to stop displaying it."
       ]
     ],
     "faq": [
@@ -257,7 +265,7 @@ export const ARTICLES: BlogArticle[] = [
       "Yes. Use a Hindi blessing or heading and English practical details, or vice versa, according to your guests' preferences."
     ],
     "published": "2026-12-07",
-    "updated": "2026-12-07"
+    "updated": "2026-12-09"
   },
   {
     "slug": "invitation-card-checklist",
@@ -295,7 +303,89 @@ export const ARTICLES: BlogArticle[] = [
     ],
     "published": "2026-12-07",
     "updated": "2026-12-07"
-  }
+  },
+{
+  "slug": "one-invitation-for-multiple-wedding-functions",
+  "title": "How to create one invitation for multiple wedding functions",
+  "category": "Wedding guides",
+  "event": "wedding",
+  "image": "/images/invite/collection/traditional.svg",
+  "description": "Build a clear Haldi, Mehendi, Sangeet and wedding schedule in one digital invitation, with separate timings, venues and pages.",
+  "intro": "One digital invitation can include several wedding functions when the same guests are invited to them. In CreateInvite, use the celebration functions in the editor to give each ceremony its own name, date, time and venue. Choose a combined schedule or separate function pages, then preview every page before sharing.",
+  "sections": [
+    [
+      "Start with the guest list and the schedule",
+      "Decide who is invited to each function before designing the card. A single public link shows the same published schedule to everyone who receives it. If only close family should see the Haldi address, make a separate invitation for that group. Write down the ceremony names, dates, start times, locations and any dress instructions. Ask the people arranging the venues to check the schedule before entering it."
+    ],
+    [
+      "Choose a wedding design and enter the main details",
+      "Choose Wedding in the occasion picker, select a design and replace the sample names and message. Use the main card for the couple, host families and principal wedding details. Continue to the design editor. Keep the greeting concise so the names and date remain readable on a small phone. English and Hindi can appear in the same invitation; preview the actual words rather than assuming both scripts take the same space."
+    ],
+    [
+      "Add each celebration function",
+      "In the Celebration functions controls, add Haldi, Mehendi, Sangeet or another function. Check each function name and its individual venue. Use the exact date and time control when you want a scheduled time; it is labelled in IST. Display text is useful for a description such as lunch to follow, but it does not replace an exact scheduled time for calendar features. Add dress instructions in the function note if needed."
+    ],
+    [
+      "Choose combined or separate function pages",
+      "A combined schedule works well for short programmes at one location. Separate function pages give longer addresses and notes more room. For example, a fictional programme could show Haldi at 10 AM, Mehendi at 2 PM and Sangeet at 6 PM, all on 14 February 2028. Reorder the functions so guests can read them in sequence. Check the complete invitation in Preview and review all pages in the downloaded PDF."
+    ],
+    [
+      "Publish, check and share deliberately",
+      "Save a device copy if you want to finish later. To publish, sign in with email verification, complete your profile if asked and approve the final publishing confirmation. Open the resulting invitation link as a guest and check the schedule and directions before sharing. WhatsApp sharing opens a draft message for you to review; it does not send it automatically. Copy message is available if the browser cannot open WhatsApp."
+    ],
+    [
+      "Handle changes after the first message",
+      "Editing a saved invitation keeps changes private until you publish again. If a function moves, correct the relevant details, republish and send a short update that names the changed function. A previously downloaded image or PDF will retain the old details. Replace those files explicitly so guests are not left choosing between two schedules. Unpublish the link if you no longer want the invitation to be accessible."
+    ]
+  ],
+  "faq": [
+    "Does one invitation hide different functions from different guests?",
+    "No. Anyone with the active public link can see its published schedule. Use separate invitations when different groups should receive different information."
+  ],
+  "published": "2026-12-09",
+  "updated": "2026-12-09"
+},
+{
+  "slug": "digital-invitations-vs-printed-invitations",
+  "title": "Digital invitations vs printed invitations: what should you choose?",
+  "category": "Invitation basics",
+  "event": "",
+  "image": "/images/invite/collection/minimal.svg",
+  "description": "Compare printed cards, invitation images and published links by guest convenience, updates, privacy and response tracking.",
+  "intro": "Choose printed invitations when a physical keepsake or in-person delivery matters. Choose a digital image or PDF for simple electronic sharing, and a published invitation link when guests need current details, directions or RSVP tools. A mix can work well for Indian celebrations with guests of different ages and habits.",
+  "sections": [
+    [
+      "Begin with how guests receive information",
+      "Ask whether your guests usually read WhatsApp, prefer a phone call or expect a printed card. A beautifully designed link does not help someone who never opens messages. For older relatives, a personal call and a printed card may be more convenient. For friends travelling from another city, a link with an address and directions can be easier to keep than a card sent weeks earlier."
+    ],
+    [
+      "Understand the three formats",
+      "A printed invitation is a physical object that can be displayed or kept. A PNG or JPG is a picture that can be attached to a chat; a PDF is a document guests can save and print. A published CreateInvite invitation is a web page that opens in a browser. It can show the published event details, and supported directions, calendar or RSVP features when configured. A picture does not acquire those interactive features simply because it is shared digitally."
+    ],
+    [
+      "Think about corrections and changing plans",
+      "Printed cards may need to be reprinted when a date or venue changes. A downloaded image or PDF also stays unchanged after you send it, so you must share a corrected copy. With an active invitation link, edit and republish the invitation to update the content guests see when they next open it. Still send a direct correction for a major change; do not assume every guest will reopen the link in time."
+    ],
+    [
+      "Compare effort without guessing prices",
+      "Printing involves choices such as paper, quantity and delivery. Digital sharing needs a readable design and a way to reach the intended guests. Costs vary, so compare actual quotes and current product terms instead of relying on a universal price claim. CreateInvite currently offers its available creation and download features without paid checkout. The Pricing page explains present availability; Personal and Premium checkout have not launched."
+    ],
+    [
+      "Plan privacy and responses",
+      "A printed card can be photographed and a digital card can be forwarded. Anyone with an active published CreateInvite link can view its published information. Include only the names, photographs and contact details you intend guests to receive. Noindex is a search preference, not a password. Use private guest response links only for the intended person. A WhatsApp read receipt is not an RSVP; ask guests clearly whether they can attend."
+    ],
+    [
+      "Use a practical combination",
+      "For a wedding, you might give printed cards to close relatives and send a digital version to travelling friends. Keep the dates, spellings and addresses consistent across every format. In CreateInvite, choose a design, personalize the invitation and preview it on a phone. Download a static copy, or sign in and confirm publication for a link. Check a test copy before sending anything to your guests."
+    ]
+  ],
+  "faq": [
+    "Are digital invitations always the better choice?",
+    "No. The right format depends on your guests, the event and whether you need a physical keepsake, easy updates or guest responses. You can use both."
+  ],
+  "published": "2026-12-09",
+  "updated": "2026-12-09"
+}
 ];
 export const BLOG_CATEGORIES = [...new Set(ARTICLES.map(a=>a.category))];
 export const getArticle = (slug:string) => ARTICLES.find(a=>a.slug===slug);

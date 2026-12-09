@@ -3,7 +3,7 @@ import {pathToFileURL} from "node:url";
 const {chromium}=await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href);
 const origin=process.env.SEO_TEST_ORIGIN||"http://127.0.0.1:3000";
 const canonical="https://www.createinvite.in";
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,args:JSON.parse(process.env.PLAYWRIGHT_ARGS||"[]")});
 try{
  const page=await browser.newPage({viewport:{width:390,height:844},userAgent:"Googlebot",javaScriptEnabled:false});
  const req=page.request;
