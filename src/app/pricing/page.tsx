@@ -6,7 +6,7 @@ import PricingPlans from "@/components/pricing/pricing-plans";
 import FaqSection from "@/components/home/faq-section";
 import FeatureComparison from "@/components/pricing/feature-comparison";
 
-export const metadata: Metadata = publicMetadata("Free Invitation Maker Pricing", "Create and download invitations for free, or sign in to publish links and collect RSVPs. Paid Personal and Premium plans are not available yet.", "/pricing");
+export const metadata: Metadata = publicMetadata("Digital Invitation Card Pricing", "Create and download invitations for free, or sign in to publish links and collect RSVPs. Paid Personal and Premium plans are not available yet.", "/pricing");
 
 export default function PricingPage() {
   return (
@@ -18,7 +18,7 @@ export default function PricingPage() {
             Simple, honest pricing
           </h1>
           <p className="mt-gutter-sm font-body text-body-lg text-light-on-surface-variant">
-            Start free today. Premium plans are on the way.
+            Check the current digital invitation card price: available creation and download features are free. Premium plans are on the way.
           </p>
         </div>
         <div className="mt-section-sm"><PricingPlans /></div>

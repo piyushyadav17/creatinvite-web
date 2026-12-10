@@ -18,7 +18,7 @@ type Props={params:Promise<{id:string}>};
 export async function generateMetadata({params}:Props):Promise<Metadata>{
  const {id}=await params;const catalog=await catalogForPage();const t=catalog.find(t=>t.id===id);
  if(!t)return {title:"Template unavailable",robots:{index:false,follow:false}};
- const meta=publicMetadata(t.name, "Personalize the "+t.name+" "+t.eventLabel.toLowerCase()+" invitation in English or Hindi, then preview, download or share your card.", "/templates/"+id, "/templates/"+id+"/og");
+ const meta=publicMetadata(t.name+" | "+t.eventLabel+" Invitation Template", "Personalize the "+t.name+" "+t.eventLabel.toLowerCase()+" invitation in English or Hindi, then preview, download or share your card.", "/templates/"+id, "/templates/"+id+"/og");
  // Alternate variants and custom categories without unique landing content stay accessible but out of the index.
  return indexableTemplates(catalog).some(item=>item.id===id)&&isOccasionSlug(t.event)?meta:{...meta,robots:{index:false,follow:true}};
 }

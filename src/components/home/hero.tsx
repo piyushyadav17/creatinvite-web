@@ -20,10 +20,10 @@ export default function Hero() {
               Free to start · No design skills needed
             </span>
             <h1 className="text-balance font-display text-display-lg-mobile text-light-on-surface lg:text-display-lg">
-              Create Beautiful Digital Invitations &amp; Share on WhatsApp
+              Create Digital Invitation Cards for Every Celebration
             </h1>
             <p className="max-w-prose text-pretty font-body text-body-lg text-light-on-surface-variant">
-              Choose a wedding, birthday or special occasion design. Add your details in English or Hindi, then download your card for free or publish a shareable link after signing in.
+              Use our free online invitation card maker for weddings, birthdays and Indian celebrations. Choose a design, add your details in English or Hindi, download your card or sign in to publish a WhatsApp-ready link.
             </p>
           </div>
           <div className="grid gap-3 sm:flex sm:flex-wrap sm:items-center">
