@@ -22,13 +22,15 @@ export default function InvitationCard({
   draft,
   className,
   compact = false,
+  artworkAlt = "",
 }: {
   draft: InvitationDraft;
   className?: string;
   compact?: boolean;
+  artworkAlt?: string;
 }) {
   const template = resolveDraftTemplate(draft);
-  if (template.layout) return <CollectionCard draft={draft} template={template} compact={compact} className={className}/>;
+  if (template.layout) return <CollectionCard draft={draft} template={template} compact={compact} className={className} artworkAlt={artworkAlt}/>;
   const theme = THEME_STYLES[template.theme];
   const dark = template.theme === "night";
   const fontClass = draft.font === "serif" ? "font-headline" : "font-title";
@@ -54,7 +56,7 @@ export default function InvitationCard({
         <Image
           src={template.image}
           unoptimized={template.image.startsWith("/api/template-artwork/")}
-          alt=""
+          alt={artworkAlt}
           width={160}
           height={160}
           className={cn(

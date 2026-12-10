@@ -21,7 +21,21 @@ try{
  assert.equal((await req.get(origin+"/images/logo0.png")).status(),404);
  console.log("Branded ICO, PNG, Apple icon metadata and removed legacy logo passed");
  const xml=await req.get(origin+"/sitemap.xml");assert.equal(xml.status(),200);
- const urls=[...(await xml.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+ const sitemapXml=await xml.text();
+ const urls=[...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+ assert(sitemapXml.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'),"Image sitemap namespace");
+ const artworkByPage=new Map();
+ for(const entry of sitemapXml.matchAll(/<url>([\s\S]*?)<\/url>/g)){
+  const path=entry[1].match(/<loc>([^<]+)<\/loc>/)?.[1];
+  const images=[...entry[1].matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(m=>m[1]);
+  if(path&&new URL(path).pathname.startsWith("/templates/")){
+   assert.equal(images.length,1,path+" has one artwork entry");
+   assert(images[0].startsWith(canonical+"/"),path+" canonical artwork URL");
+   assert(/^\/(images\/invite\/|api\/template-artwork\/)/.test(new URL(images[0]).pathname),path+" public artwork only");
+   artworkByPage.set(path,images[0]);
+  }else assert.equal(images.length,0,"Non-template sitemap entry has no artwork");
+ }
+ assert(artworkByPage.size>0,"Template image sitemap entries present");
  assert(urls.length>=31,"Sitemap includes guides, categories and public templates");
  assert.equal(new Set(urls).size,urls.length,"Unique sitemap URLs");
  const robots=await (await req.get(origin+"/robots.txt")).text();
@@ -40,9 +54,31 @@ try{
   const image=await page.locator('meta[property="og:image"]').first().getAttribute("content");assert(image?.startsWith(canonical+"/"));ogPaths.add(new URL(image).pathname);
   assert.equal(await page.locator('meta[name="twitter:card"]').getAttribute("content"),"summary_large_image");
   assert.equal(await page.locator("h1").count(),1,path+" has one H1");
+  if(artworkByPage.has(url)){
+   const artwork=artworkByPage.get(url),artworkPath=new URL(artwork).pathname;
+   const images=await page.locator("main img").evaluateAll(elements=>elements.map(img=>({src:img.getAttribute("src"),alt:img.getAttribute("alt")})));
+   const matching=images.filter(img=>{
+    if(!img.src)return false;
+    const source=new URL(img.src,origin);
+    return (source.searchParams.get("url")||source.pathname)===artworkPath;
+   });
+   assert.equal(matching.filter(img=>img.alt?.trim()).length,1,path+" one descriptive artwork alt");
+   const alt=matching.find(img=>img.alt?.trim()).alt;
+   assert(alt.toLowerCase().includes("invitation"),path+" artwork alt describes invitation");
+   assert(/max-image-preview:\s*large/i.test(await page.locator('meta[name="robots"]').getAttribute("content")||""),path+" image preview metadata");
+   const data=(await page.locator('script[type="application/ld+json"]').allTextContents()).map(s=>JSON.parse(s));
+   assert(data.some(s=>s["@type"]==="WebPage"&&s.primaryImageOfPage?.contentUrl===artwork&&s.primaryImageOfPage?.description===alt),path+" image schema matches artwork");
+  }
   const scripts=await page.locator('script[type="application/ld+json"]').allTextContents();for(const s of scripts){const schema=JSON.parse(s);assert(schema["@context"]&&schema["@type"]);structured++;}
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),path+" mobile overflow");
  }
+ for(const artwork of new Set(artworkByPage.values())){
+  const response=await req.get(origin+new URL(artwork).pathname);
+  assert.equal(response.status(),200,artwork+" crawlable");
+  assert(/^image\//i.test(response.headers()["content-type"]||""),artwork+" image MIME type");
+  assert(!/noindex/i.test(response.headers()["x-robots-tag"]||""),artwork+" indexable");
+ }
+ console.log("Image SEO passed: "+artworkByPage.size+" template pages, "+new Set(artworkByPage.values()).size+" distinct artwork URLs");
  for(const image of ogPaths){const response=await req.get(origin+image);assert.equal(response.status(),200,image);const bytes=await response.body();assert.equal(bytes.subarray(1,4).toString(),"PNG",image+" PNG");assert.equal(bytes.readUInt32BE(16),1200);assert.equal(bytes.readUInt32BE(20),630);}
  for(const path of ["/login","/create","/editor","/preview","/invitation","/support","/admin"]){const response=await req.get(origin+path,{maxRedirects:0});assert(/noindex/i.test(response.headers()["x-robots-tag"]||""),path+" private noindex header");}
  for(const path of ["/this-page-does-not-exist","/occasions/not-a-real-event","/templates/not-a-real-template","/blog/not-a-real-guide","/i/invalid"]){const response=await page.goto(origin+path,{waitUntil:"domcontentloaded"});assert.equal(response.status(),404,path+" HTTP 404");}
