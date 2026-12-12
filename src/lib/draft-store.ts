@@ -7,6 +7,8 @@ export type InvitationDraft = {
   event: EventId;
   templateId: string;
   templateDesign?: TemplateDesign;
+  /** Missing means the original renderer, including for saved and published invitations. */
+  designVersion?: 2;
   heading: string;
   names: string;
   message: string;
@@ -101,6 +103,7 @@ export function draftFromTemplate(templateId: string, definition?:Template): Par
     event: template.event,
     templateId: template.id,
     templateDesign: isCustomTemplate(template.id)?designFromTemplate(template):undefined,
+    designVersion: isCustomTemplate(template.id)?undefined:2,
     heading: template.heading,
     names: template.names,
     dateTime,
@@ -187,7 +190,7 @@ export const useDraftStore = create<DraftState>()(
         set((state) => {
           const previous = draftFromTemplate(state.draft.templateId);
           const next = draftFromTemplate(templateId,definition);
-          const patch: Partial<InvitationDraft> = { templateId, templateDesign:next.templateDesign, event: next.event, ...(next.event!==state.draft.event?{eventDetails:undefined}:{}) };
+          const patch: Partial<InvitationDraft> = { templateId, templateDesign:next.templateDesign, designVersion:next.designVersion, event: next.event, ...(next.event!==state.draft.event?{eventDetails:undefined}:{}) };
           for (const key of TEMPLATE_CONTENT_KEYS) {
             if (state.draft[key] === previous[key] && next[key] !== undefined && !(key === "dateTime" && state.draft.eventAt)) {
               patch[key] = next[key];

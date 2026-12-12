@@ -1,4 +1,5 @@
 import Image from "next/image";
+import SignatureCard from "@/components/invitation/signature-card";
 import CollectionCard from "@/components/invitation/collection-card";
 import { cn } from "@/lib/utils";
 import type { InvitationDraft } from "@/lib/draft-store";
@@ -30,6 +31,7 @@ export default function InvitationCard({
   artworkAlt?: string;
 }) {
   const template = resolveDraftTemplate(draft);
+  if (draft.designVersion === 2 && !template.id.startsWith("custom-")) return <SignatureCard draft={draft} template={template} compact={compact} className={className} artworkAlt={artworkAlt}/>;
   if (template.layout) return <CollectionCard draft={draft} template={template} compact={compact} className={className} artworkAlt={artworkAlt}/>;
   const theme = THEME_STYLES[template.theme];
   const dark = template.theme === "night";

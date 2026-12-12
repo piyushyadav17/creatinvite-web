@@ -1,5 +1,6 @@
 import type { Template } from "@/lib/data";
 import { absolute } from "@/lib/seo";
+import { signatureArtworkPath, signatureArtworkDescription } from "@/lib/signature-artwork";
 
 // Describe the actual shared artwork, not an invented full-card photograph.
 const artworkDescriptions: Record<string, string> = {
@@ -15,7 +16,7 @@ const artworkDescriptions: Record<string, string> = {
 };
 
 export function templateArtworkAlt(template: Template): string {
-  const description = artworkDescriptions[template.image];
+  const description = template.id.startsWith("custom-") ? artworkDescriptions[template.image] : signatureArtworkDescription(template.event);
   const name = template.name.trim();
   return description
     ? `${description} for the ${name} invitation template`
@@ -23,5 +24,5 @@ export function templateArtworkAlt(template: Template): string {
 }
 
 export function templateArtworkUrl(template: Template): string {
-  return absolute(template.image);
+  return absolute(template.id.startsWith("custom-") ? template.image : signatureArtworkPath(template.id));
 }

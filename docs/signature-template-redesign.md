@@ -1,0 +1,5 @@
+# Signature template redesign, phase one
+
+69 built-in designs receive dedicated original SVG artwork with occasion-specific motifs, several decorative compositions, and existing editable text and appearance controls. Artwork is generated vector illustration, not individually commissioned photorealistic or 3D artwork. Existing public URLs and template IDs remain. New built-in drafts store designVersion: 2; old invitations without that marker continue through their original renderer. Admin-defined designs retain their original renderer and uploaded assets. No database or payment configuration changes.
+
+Gallery families and image SEO now point to the dedicated artwork. Regression checks cover the version marker and artwork coverage. Before production merge, verify CI, mobile and desktop visual quality, downloads, saved/published legacy and v2 invitations, and WhatsApp links. Further work: richer bespoke scenes, photo-first designs, animated covers and redesigned additional ceremony pages.

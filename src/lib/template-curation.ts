@@ -1,12 +1,11 @@
 import type { Template } from "@/lib/data";
 
 /**
- * Built-in variants reuse the same decorative artwork and overall design.
- * Keep one representative per artwork/layout/palette family in browsing views.
+ * Signature built-ins have dedicated artwork; custom templates still group by visual family.
  * This is presentation-only: the complete catalog, IDs and saved designs remain intact.
  */
 export function templateVisualFamily(template: Template): string {
-  return [template.image, template.layout ?? "classic", template.theme].join("|");
+  return template.id.startsWith("custom-") ? [template.image, template.layout ?? "classic", template.theme].join("|") : `signature-v2:${template.id}`;
 }
 
 export function curateTemplates(templates: readonly Template[], preferredId?: string): Template[] {

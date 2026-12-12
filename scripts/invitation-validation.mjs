@@ -15,6 +15,15 @@ try {
   const { INVITATION_LIMITS, SCHEDULE_LIMITS, EXTRA_PAGE_LIMITS } = await import("../src/lib/invitation-limits.ts");
   const base = { event:"wedding", templateId:"udaipur-heritage-vivah", heading:"शुभ विवाह", names:"Aarav & Ananya", message:"Welcome", dateTime:"18 Jan 2027", venue:"Jaipur", rsvp:"", font:"serif", align:"center", paper:"ivory" };
   assert(invitationWriteSchema.safeParse(base).success);
+  assert.equal(invitationSchema.parse(base).designVersion, undefined);
+  assert.equal(invitationWriteSchema.parse({...base, designVersion:2}).designVersion, 2);
+  assert(!invitationSchema.safeParse({...base, designVersion:99}).success);
+  const { TEMPLATES } = await import("../src/lib/data.ts");
+  const { signatureArtworkPath } = await import("../src/lib/signature-artwork.ts");
+  const { readFileSync } = await import("node:fs");
+  const artwork = TEMPLATES.map(t => readFileSync(new URL("../public"+signatureArtworkPath(t.id), import.meta.url), "utf8"));
+  assert.equal(new Set(artwork).size, TEMPLATES.length, "Dedicated artwork for every built-in");
+  assert(artwork.every(svg=>svg.startsWith('<svg xmlns="http://www.w3.org/2000/svg"') && svg.endsWith("</svg>")));
   for (const [key, limit] of Object.entries(INVITATION_LIMITS)) {
     assert(invitationWriteSchema.safeParse({...base,[key]:"क".repeat(limit)}).success,key+" boundary accepted");
     const legacy={...base,[key]:"क".repeat(limit+1)};
