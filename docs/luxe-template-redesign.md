@@ -1,0 +1,7 @@
+# Full-canvas invitation collection (v3)
+
+69 original 800×1200 full-page vector illustrations spanning 23 art directions. Design-specific palettes and compositions replace the old small motif layouts for newly created invitations. Public template IDs and SEO URLs remain stable. Prior unversioned and v2 saved/published designs retain their original renderers and assets. Admin-created custom templates remain unchanged.
+
+The illustration is separate from editable text. Customers can customize names, wording, dates, venues, extra cover text, type size, alignment, colour, placement, paper tint, first uploaded cover photo and shape, extra pages and schedules. Published invitations can opt into a door/curtain/envelope cover with a simple reveal; static exports contain the invitation itself. Payment checkout remains off, and public catalog pricing is free without overwriting stored admin price metadata. No competitor images are copied or hotlinked. Full-canvas original vector artwork is not photorealistic 3D or a clone of any third-party design. Freeform drag-and-drop layers, user audio uploads and realistic commissioned artwork are not part of this implementation.
+
+Testing: version compatibility, asset coverage, pricing and validation checks; isolated browser checks on all template preview routes, editor flows, mobile overflow and export. Live account/publish tests require a dedicated authorized test account.

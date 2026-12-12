@@ -210,6 +210,7 @@ try{
   await page.getByRole("link",{name:"Customize this template"}).waitFor();
   await page.locator("main img").first().scrollIntoViewIfNeeded();
   await page.locator("main img").first().evaluate(img=>img.decode());
+  assert.equal(await page.locator('[data-design-version="3"]').count(),1,t.id+" uses the full-canvas renderer");
   await noOverflow(t.id+" @390");
  }
  assert.equal(nativeDialogs,0,"Native browser dialogs must not open in tested flows");

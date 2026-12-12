@@ -128,7 +128,7 @@ export default function EditorPanel({catalog}:{catalog:Template[]}) {
             <AlignRight className="h-4 w-4" /> Right
           </Option>
         </Group>
-        </div><div className="rounded-xl border border-light-outline-variant bg-white p-4"><p className="mb-3 font-headline text-headline-md">Colors</p><Group
+        </div>{draft.designVersion!==3&&<div className="rounded-xl border border-light-outline-variant bg-white p-4"><p className="mb-3 font-headline text-headline-md">Colors</p><Group
           title="Paper color"
           hint={paperIsFixed ? "This template uses a fixed deep-night paper. Pick another template to change it." : undefined}
         >
@@ -146,7 +146,7 @@ export default function EditorPanel({catalog}:{catalog:Template[]}) {
             </Option>
           ))}
         </Group>
-        </div><details className="rounded-xl border border-light-outline-variant p-3"><summary className="min-h-11 cursor-pointer font-label text-label-lg">More design options & photos</summary><AdvancedControls draft={draft} update={update}/></details>
+        </div>}<details className="rounded-xl border border-light-outline-variant p-3" open={draft.designVersion===3?true:undefined}><summary className="min-h-11 cursor-pointer font-label text-label-lg">More design options & photos</summary><AdvancedControls draft={draft} update={update}/></details>
         <FunctionSchedule draft={draft} update={update}/>
         <DeviceDraftControls mode="save"/>
         <div className="fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-light-outline-variant bg-light-surface px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-lg lg:static lg:border-0 lg:p-0 lg:shadow-none">

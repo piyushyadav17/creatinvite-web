@@ -5,7 +5,7 @@ import type { Template } from "@/lib/data";
  * This is presentation-only: the complete catalog, IDs and saved designs remain intact.
  */
 export function templateVisualFamily(template: Template): string {
-  return template.id.startsWith("custom-") ? [template.image, template.layout ?? "classic", template.theme].join("|") : `signature-v2:${template.id}`;
+  return template.id.startsWith("custom-") ? [template.image, template.layout ?? "classic", template.theme].join("|") : `luxe-v3:${template.id}`;
 }
 
 export function curateTemplates(templates: readonly Template[], preferredId?: string): Template[] {

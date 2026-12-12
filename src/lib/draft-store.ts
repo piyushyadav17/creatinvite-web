@@ -2,13 +2,15 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import {designFromTemplate,isCustomTemplate,type TemplateDesign} from "@/lib/template-design";
 import { TEMPLATES, type EventId, type Template } from "@/lib/data";
+import {luxeSpec,type CoverOptions} from "@/lib/luxe-artwork";
 
 export type InvitationDraft = {
   event: EventId;
   templateId: string;
   templateDesign?: TemplateDesign;
   /** Missing means the original renderer, including for saved and published invitations. */
-  designVersion?: 2;
+  designVersion?: 2 | 3;
+  coverOptions?: CoverOptions;
   heading: string;
   names: string;
   message: string;
@@ -77,6 +79,7 @@ type DraftState = {
 export const DEFAULT_DRAFT: InvitationDraft = {
   event: "wedding",
   templateId: "udaipur-heritage-vivah",
+  designVersion: 3,
   heading: "॥ श्री गणेशाय नमः ॥",
   names: "Vikram & Devika",
   message:
@@ -103,7 +106,8 @@ export function draftFromTemplate(templateId: string, definition?:Template): Par
     event: template.event,
     templateId: template.id,
     templateDesign: isCustomTemplate(template.id)?designFromTemplate(template):undefined,
-    designVersion: isCustomTemplate(template.id)?undefined:2,
+    designVersion: isCustomTemplate(template.id)?undefined:3,
+    coverOptions: isCustomTemplate(template.id)?undefined:{photo:luxeSpec(template.id).photoFirst},
     heading: template.heading,
     names: template.names,
     dateTime,
@@ -190,7 +194,7 @@ export const useDraftStore = create<DraftState>()(
         set((state) => {
           const previous = draftFromTemplate(state.draft.templateId);
           const next = draftFromTemplate(templateId,definition);
-          const patch: Partial<InvitationDraft> = { templateId, templateDesign:next.templateDesign, designVersion:next.designVersion, event: next.event, ...(next.event!==state.draft.event?{eventDetails:undefined}:{}) };
+          const patch: Partial<InvitationDraft> = { templateId, templateDesign:next.templateDesign, designVersion:next.designVersion, coverOptions:next.designVersion===3?(state.draft.coverOptions??next.coverOptions):undefined, event: next.event, ...(next.event!==state.draft.event?{eventDetails:undefined}:{}) };
           for (const key of TEMPLATE_CONTENT_KEYS) {
             if (state.draft[key] === previous[key] && next[key] !== undefined && !(key === "dateTime" && state.draft.eventAt)) {
               patch[key] = next[key];
