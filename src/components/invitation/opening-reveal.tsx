@@ -8,7 +8,7 @@ export default function OpeningReveal({opening,names,children}:{opening:NonNulla
  if(opening==="none")return <>{children}</>;
  const duration=reduced?0:.65;
  const slide=(direction:number)=>({closed:{x:0},open:{x:direction*105+"%"}});
- return <div className="relative grid min-w-0">
+ return <div className="relative grid grid-cols-1 min-w-0">
   {opened&&<motion.div className="[grid-area:1/1]" initial={reduced?false:{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration}}>{children}</motion.div>}
   <AnimatePresence>
   {!opened&&<motion.section key="cover" initial={false} animate="closed" exit="open" variants={{closed:{opacity:1},open:{opacity:0,transition:{duration:reduced?0:.85}}}} className="relative isolate z-10 mx-auto flex aspect-[2/3] min-h-80 w-full max-w-md flex-col items-center justify-center self-start overflow-hidden rounded-sm bg-[#351729] p-8 text-center text-[#ffe9bd] shadow-xl [grid-area:1/1]">

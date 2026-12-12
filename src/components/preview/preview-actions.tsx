@@ -51,8 +51,8 @@ function TemplateSample({ template,galleryReturn }: { template: Template;gallery
   const startFromTemplate = useDraftStore((state) => state.startFromTemplate);
 
   return (
-    <div className="mt-section-sm grid gap-section-sm lg:grid-cols-[1.1fr_1fr]">
-      <div className="mx-auto w-full max-w-md">
+    <div className="mt-section-sm grid min-w-0 grid-cols-1 gap-section-sm lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+      <div className="mx-auto w-full min-w-0 max-w-md">
         <InvitationCard draft={sampleDraftFromTemplate(template.id,template)} />
       </div>
       <div className="flex flex-col gap-gutter-md self-center rounded-xl border border-light-outline-variant bg-gold-tint p-gutter-lg">
@@ -201,7 +201,7 @@ function DraftPreview() {
   if (!ready) return <DraftLoading />;
 
   return (
-    <div className="mt-section-sm grid gap-section-sm lg:grid-cols-[1.1fr_1fr]">
+    <div className="mt-section-sm grid min-w-0 grid-cols-1 gap-section-sm lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
       {authOpen && <ActionDialog title={authIntent === "publish" ? "Sign in to publish" : "Save your invitation"}
         description={authIntent === "publish" ? "Verify your email to publish a link your guests can open." : "Sign in with your email to save. Your design stays here."}
         onClose={closeAuth}>
@@ -211,10 +211,10 @@ function DraftPreview() {
           void requestSave(useDraftStore.getState().authIntent === "publish");
         }} />
       </ActionDialog>}
-      <div ref={previewRef} className="mx-auto w-full max-w-md">
+      <div ref={previewRef} className="mx-auto w-full min-w-0 max-w-md">
         <InvitationBook draft={draft} />
       </div>
-      <div className="flex flex-col gap-gutter-lg">
+      <div className="flex min-w-0 flex-col gap-gutter-lg">
         <section aria-labelledby="download-heading" className="flex flex-col gap-gutter-sm">
           <h2 id="download-heading" className="font-headline text-headline-sm">
             Download your invitation

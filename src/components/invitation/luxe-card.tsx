@@ -16,7 +16,7 @@ export function LuxeCanvas({draft,template,children,compact=false,className,artw
  const spec=luxeSpec(template.id),opts=draft.coverOptions;
  const tint=opts?.paperTint??"none";
  const ink=opts?.textTone&&opts.textTone!=="auto"?TONE[opts.textTone]:tint!=="none"?"text-[#47352f]":INK[spec.palette];
- return <article data-design-version="3" data-artwork-family={spec.family} className={cn("relative isolate grid w-full min-w-0 overflow-hidden rounded-[3px] before:aspect-[2/3] before:w-full before:[grid-area:1/1] before:content-[''] bg-[#faf1e5] shadow-paper",ink,className)}>
+ return <article data-design-version="3" data-artwork-family={spec.family} className={cn("relative isolate grid grid-cols-1 w-full max-w-full min-w-0 overflow-hidden rounded-[3px] before:aspect-[2/3] before:w-full before:min-w-0 before:[grid-area:1/1] before:content-[''] bg-[#faf1e5] shadow-paper",ink,className)}>
   <Image src={luxeArtworkPath(template.id)} alt={artworkAlt} width={800} height={1200} unoptimized loading={compact?"lazy":"eager"} className="pointer-events-none absolute inset-0 -z-10 h-full w-full select-none object-fill"/>
   <div className={cn("relative flex min-w-0 flex-col [grid-area:1/1] [overflow-wrap:anywhere] px-[15%] pt-[27%] pb-[30%]",compact?"gap-1.5":"gap-3",secondary?"items-center justify-center text-center":ALIGN[draft.align],!secondary&&POS[opts?.placement??"center"],secondary&&"py-[29%]")}>
    <div className={cn("flex w-full min-w-0 flex-col ",compact?"gap-1.5":"gap-3",secondary?"items-center text-center":ALIGN[draft.align],TINT[tint],tint!=="none"&&"rounded-sm p-2",draft.borderStyle==="double"&&"border-4 border-double border-current p-2")}>
