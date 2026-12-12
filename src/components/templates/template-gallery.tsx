@@ -11,6 +11,7 @@ import { curateTemplates } from "@/lib/template-curation";
 import { STYLES, TEMPLATE_EVENT_FILTERS, type EventId, type Template } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
+import {PAID_TEMPLATES_ENABLED} from "@/lib/template-access";
 const TIERS = ["All", "Free", "Premium"] as const;
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
@@ -35,7 +36,8 @@ export default function TemplateGallery({ initialEvent, templates, restore=false
   const favorites=useCloudFavorites();
   const params=useSearchParams();
   const router=useRouter();
-  const {event,query:urlQuery,tier,sort,style,favoritesOnly,limit}=galleryFromParams(params,initialEvent);
+  const {event,query:urlQuery,tier:requestedTier,sort,style,favoritesOnly,limit}=galleryFromParams(params,initialEvent);
+  const tier=PAID_TEMPLATES_ENABLED?requestedTier:"All";
   // Typing must update immediately; URL transitions can render on a later frame.
   const [query,setQuery]=useState(urlQuery);
   const [previousQuery,setPreviousQuery]=useState(urlQuery);
@@ -111,7 +113,7 @@ export default function TemplateGallery({ initialEvent, templates, restore=false
       {tabs}
       {favorites.mode==="error"&&<p role="status" className="text-sm text-light-error">Favorites unavailable. Refresh to retry.</p>}
       <div><h2 className="font-headline text-headline-md">Explore new designs</h2><p className="mt-1 text-sm text-light-on-surface-variant">Saved templates are kept in their own collection above.</p></div>
-      <p className="font-body text-body-sm text-light-on-surface-variant">Premium prices are for reference; paid checkout is not available yet.</p>
+      <p className="font-body text-body-sm text-light-on-surface-variant">{PAID_TEMPLATES_ENABLED?"Premium prices are for reference; paid checkout is not available yet.":"Every design is free to personalize and download."}</p>
       {!favoritesOnly && !query.trim() && <p className="font-body text-body-sm text-light-on-surface-variant">Explore a curated selection of distinct styles. Choose an occasion or search for a specific design.</p>}
       <div className="flex flex-col gap-gutter-md md:flex-row md:items-center">
         <div className="relative flex-1">
@@ -127,7 +129,7 @@ export default function TemplateGallery({ initialEvent, templates, restore=false
           />
         </div>
         <div className="flex flex-wrap items-center gap-gutter-sm">
-          {TIERS.map((t) => (
+          {PAID_TEMPLATES_ENABLED&&TIERS.map((t) => (
             <Chip key={t} active={tier === t} onClick={() => {updateFilters({tier:t,limit:12});}}>
               {t}
             </Chip>

@@ -98,11 +98,28 @@ try{
  await uniqueFamilies(page.locator("#templates"),"Homepage");
  await open("/templates");
  const more=page.getByRole("button",{name:"Show more templates"});
- while(await more.count())await more.click();
+ const gallerySummary=page.locator("p[aria-live=polite]").filter({hasText:/Showing \d+ of \d+ templates?/});
+ async function loadAllTemplates(){
+  for(let attempt=0;attempt<20;attempt++){
+   const match=(await gallerySummary.innerText()).match(/Showing (\d+) of (\d+) templates?/);
+   assert(match,"Gallery count visible");
+   const shown=Number(match[1]),total=Number(match[2]);
+   if(shown>=total)return;
+   await more.click();
+   await page.waitForFunction(previous=>{
+    const p=[...document.querySelectorAll("p[aria-live=polite]")].find(el=>/Showing \d+ of \d+ templates?/.test(el.textContent||""));
+    return Number(p?.textContent?.match(/Showing (\d+)/)?.[1])>previous;
+   },shown);
+  }
+  throw new Error("Gallery pagination did not finish");
+ }
+ await loadAllTemplates();
  await uniqueFamilies(page.locator("main"),"All occasions");
  for(const label of ["Wedding","Birthday","Haldi","Mehendi","Engagement","Anniversary","Baby Shower","Housewarming","Festivals","Party","Sangeet","Reception","Other Events"]){
-  await page.getByRole("group",{name:"Event filters"}).getByRole("button",{name:label,exact:true}).click();
-  while(await more.count())await more.click();
+  const filter=page.getByRole("group",{name:"Event filters"}).getByRole("button",{name:label,exact:true});
+  await filter.click();
+  await page.getByRole("group",{name:"Event filters"}).getByRole("button",{name:label,exact:true,pressed:true}).waitFor();
+  await loadAllTemplates();
   await uniqueFamilies(page.locator("main"),label);
  }
  await page.getByRole("group",{name:"Event filters"}).getByRole("button",{name:"Wedding",exact:true}).click();
@@ -180,11 +197,19 @@ try{
  await page.getByRole("button",{name:"Sans",exact:true}).click();
  await page.getByRole("button",{name:"Undo",exact:true}).click();
  await page.getByRole("button",{name:"Redo",exact:true}).click();
+ const coverControls=page.getByRole("region",{name:"Cover customization"});
+ await coverControls.getByRole("button",{name:"Add text (0/4)",exact:true}).click();
+ await coverControls.getByLabel("Text 1",{exact:true}).fill("With love from our families");
+ await coverControls.getByLabel("Text colour",{exact:true}).selectOption("forest");
+ await coverControls.getByLabel("Content position",{exact:true}).selectOption("upper");
+ await coverControls.getByLabel("Guest opening",{exact:true}).selectOption("doors");
+ await page.locator('[data-design-version="3"]').first().getByText("With love from our families",{exact:true}).waitFor();
  await noOverflow("Editor @390");
  await page.getByRole("button",{name:"Save on this device",exact:true}).click();
  await page.getByText("Saved on this device. Open Resume invitation from the homepage later.",{exact:true}).waitFor();
  await page.getByRole("link",{name:"Preview Invitation"}).click();
  await page.waitForURL("**/preview");
+ await page.locator('[data-design-version="3"]').first().getByText("With love from our families",{exact:true}).waitFor();
  await noOverflow("Preview @390");
  console.log("Gallery restore, design editing, custom modal and local save passed");
  await open("/resume");
@@ -210,6 +235,7 @@ try{
   await page.getByRole("link",{name:"Customize this template"}).waitFor();
   await page.locator("main img").first().scrollIntoViewIfNeeded();
   await page.locator("main img").first().evaluate(img=>img.decode());
+  assert.equal(await page.locator('[data-design-version="3"]').count(),1,t.id+" uses the full-canvas renderer");
   await noOverflow(t.id+" @390");
  }
  assert.equal(nativeDialogs,0,"Native browser dialogs must not open in tested flows");
