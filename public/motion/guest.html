@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Wedding invitation</title>
+<style>
+/*FONTS*/
+body{margin:0;background:#faf7f0;color:#362626;text-align:center;font:15px DM,serif}
+main{max-width:420px;margin:auto;padding:16px}
+section{position:relative;padding:14px;background:linear-gradient(130deg,#f6e6d8,#e6dbc9);border-radius:20px}
+canvas{display:block;width:min(100%,36vh);aspect-ratio:9/16;margin:auto;border-radius:10px}
+button,a{font:inherit;cursor:pointer;border-radius:28px;border:0;background:#842b46;color:white;padding:12px 18px;text-decoration:none}
+a{display:block}h1{font:26px Lora,serif}h1,p{overflow-wrap:anywhere}
+div{display:flex;gap:12px;align-items:center;margin-top:12px}input{flex:1;min-width:0;accent-color:#842b46}
+#open{position:absolute;top:43%;left:50%;transform:translate(-50%,-50%);width:max-content;border:1px solid #f9e8cc}
+</style></head>
+<body><main><section><canvas width="810" height="1440"></canvas><video playsinline hidden></video>
+<button id="open">Open invitation</button><div><button id="play">Play</button><input aria-label="Seek invitation" type="range" value="0" max="35" step=".01"></div></section>
+<h1></h1><p id="when"></p><p id="where"></p><a rel="noopener noreferrer" target="_blank">Get directions ↗</a></main>
+<script type="text/plain">/*LICENSES*/</script>
+<script id="config" type="application/json">/*CONFIG*/</script>
+<script type="module">
+/*ART*/
+const $=s=>document.querySelector(s);
+const {details:d,media,clip,music,qr}=JSON.parse($('#config').textContent);
+const video=$('video'),ctx=$('canvas').getContext('2d'),seek=$('input'),play=$('#play');
+const code=new Image();
+document.title=$('h1').textContent=d.bride+' & '+d.groom;
+$('#when').textContent=dateOf(d.date).toLocaleDateString('en-IN',{dateStyle:'long'})+' · '+clock(d.time);
+$('#where').textContent=d.venue+', '+d.address;
+$('a').href=maps(d);
+if(qr){code.src=qr;await code.decode()}
+await Promise.all([...document.fonts].map(f=>f.load()));
+function paint(){
+ if(video.readyState<2)return;
+ ctx.drawImage(video,0,0,810,1440);art(ctx,video.currentTime,d,clip,qr?code:null);
+ seek.value=video.currentTime;
+}
+let frame;
+function loop(){paint();if(!video.paused)frame=requestAnimationFrame(loop)}
+video.onloadeddata=video.onseeked=paint;
+video.onloadedmetadata=()=>seek.max=video.duration;
+video.onplay=()=>{$('#open').hidden=true;play.textContent='Pause';loop()};
+video.onpause=()=>{cancelAnimationFrame(frame);play.textContent=video.ended?'Replay':'Play';paint()};
+play.onclick=$('#open').onclick=$('canvas').onclick=()=>video.paused?video.play():video.pause();
+seek.oninput=()=>video.currentTime=Number(seek.value);
+video.muted=!music;video.src=media;
+</script></body></html>

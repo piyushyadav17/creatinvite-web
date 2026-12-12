@@ -28,7 +28,7 @@ export default function WhatsAppSupport({ placement = "floating" }: { placement?
 
   if (!enabled) return null;
   const floating = placement === "floating";
-  if (floating && visibleFooterPath === path) return null;
+  if (floating && (visibleFooterPath === path || path.startsWith("/templates/"))) return null;
 
   return (
     <a

@@ -45,82 +45,42 @@ try{
   const empty=await sitemap();
   assert.equal(empty.status(),200);
   const xml=await empty.text();
-  assert(!xml.includes("/occasions/")&&!xml.includes("/templates/")&&xml.includes("/blog/"));
+  assert(xml.includes("/templates/royal-baraat")&&xml.includes("/templates/ivory-garden")&&xml.includes("/blog/"));
   await state({catalogMode:"outage"});
-  const failure=await sitemap();
-  assert(failure.status()>=500 && failure.status()<600);
-  assert(!(await failure.text()).includes("<urlset"));
+  const offline=await sitemap();
+  assert.equal(offline.status(),200);
+  assert.equal(await offline.text(),xml);
+  await page.goto(origin+"/templates");
+  assert.equal(await page.locator("[data-template-id]").count(),2);
  }finally{await state({catalogMode:"active"});}
- assert((await (await sitemap()).text()).includes("blush-rose-engagement"));
- pass("Inactive design, intentionally empty catalog, failed catalog and sitemap recovery");
- for(const [event,query,expected] of [
-    ["birthday","first birthday","birthday-kids-5"],
-    ["birthday","1st birthday","birthday-kids-6"],
-    ["birthday","kids","birthday-kids-5"],
-    ["engagement","ring ceremony","blush-rose-engagement"],
- ]){
+ assert(!(await (await sitemap()).text()).includes("blush-rose-engagement"));
+ pass("Video catalog stays available when the legacy catalog is offline or empty");
+ for(const event of ["birthday","engagement","haldi","housewarming"]){
   await page.goto(origin+"/occasions/"+event);
-  const input=page.getByRole("searchbox");
-  await input.fill("no-such-design");
-  await page.getByText("No new designs match your search.",{exact:true}).waitFor();
-  await input.fill(query);
-  await page.locator('[data-template-id="'+expected+'"]').waitFor({state:"visible"});
-  assert.equal(await page.locator('[data-template-id="ivory-milestone-soiree"]').count(),0);
+  await page.getByText(/No video invitations for this occasion/).waitFor();
+  assert.equal(await page.locator("[data-template-id]").count(),0);
  }
- pass("Four previously empty occasion queries on a Pixel 7 viewport");
+ pass("No image designs on non-wedding occasions on a Pixel 7 viewport");
  await page.goto(origin+"/");
- await page.getByRole("link",{name:"Create Free Invitation",exact:true}).first().click();
- await page.getByRole("radio").filter({hasText:"Birthday"}).click();
- await page.getByRole("link",{name:"Continue to Templates",exact:true}).click();
- const free=page.getByRole("button",{name:"Free",exact:true});
- await page.getByRole("searchbox").waitFor();
- if(await free.count()){
- await free.waitFor();await free.and(page.locator('[aria-pressed="true"]')).waitFor();
- assert.equal(new URL(page.url()).searchParams.get("pricing"),"free");
- await page.reload();await free.and(page.locator('[aria-pressed="true"]')).waitFor();
- await page.getByRole("group",{name:"Event filters"}).getByRole("button",{name:"Wedding",exact:true}).click();
- await free.and(page.locator('[aria-pressed="true"]')).waitFor();
- await page.getByRole("button",{name:"Premium",exact:true}).click();
- await page.goBack();await page.waitForFunction(()=>new URL(location.href).searchParams.get("pricing")==="free");
- await free.and(page.locator('[aria-pressed="true"]')).waitFor();
- await page.goForward();assert.equal(await page.getByRole("button",{name:"Premium",exact:true}).getAttribute("aria-pressed"),"true");
- await free.click();await page.getByRole("button",{name:"Clear filters",exact:true}).click();await free.and(page.locator('[aria-pressed="true"]')).waitFor();
- pass("Free start, reload, occasion changes, browser back/forward, deliberate Premium and Clear filters");
+ await page.getByRole("link",{name:"Create Free Video",exact:true}).first().click();
+ await page.waitForURL("**/create?pricing=free");
+ await page.locator('[data-template-id="royal-baraat"]').waitFor();
  await page.goto(origin+"/templates?event=birthday&pricing=free");
- await page.getByRole("link",{name:"Preview",exact:true}).first().click();
- await page.getByRole("link",{name:"Back to templates",exact:true}).click();
- await free.and(page.locator('[aria-pressed="true"]')).waitFor();
- await page.getByRole("link",{name:"Use design",exact:true}).first().click();
- await page.getByRole("link",{name:"Back",exact:true}).click();
- await free.and(page.locator('[aria-pressed="true"]')).waitFor();pass("Free filter restored after template preview and editor details");
- await state({noFreeBirthday:true});await page.goto(origin+"/templates?event=birthday&pricing=free");
- await page.getByText("No free templates are currently available",{exact:false}).waitFor();
- await page.getByRole("button",{name:"Browse free designs for all occasions",exact:true}).click();await free.and(page.locator('[aria-pressed="true"]')).waitFor();
- await page.goto(origin+"/templates?event=birthday&pricing=free");
- await page.getByRole("button",{name:"View all designs for this occasion",exact:true}).click();
- assert.equal(new URL(page.url()).searchParams.get("event"),"birthday");assert.equal(new URL(page.url()).searchParams.get("pricing"),"all");
- await state({noFreeBirthday:false});pass("Empty free occasion with both explicit recovery choices");
- } else {
-  const filters=page.getByRole("group",{name:"Event filters"});
-  const selected=label=>filters.getByRole("button",{name:label,exact:true,pressed:true}).waitFor();
-  await selected("Birthday");
-  assert.equal(await page.getByRole("button",{name:"Premium",exact:true}).count(),0);
-  assert.equal(new URL(page.url()).searchParams.get("pricing"),"free");
-  await page.reload();await selected("Birthday");
-  await filters.getByRole("button",{name:"Wedding",exact:true}).click();await selected("Wedding");
-  await page.goBack();await selected("Birthday");await page.goForward();await selected("Wedding");
-  await page.goto(origin+"/templates?event=birthday&pricing=premium");
-  await page.getByRole("link",{name:"Preview",exact:true}).first().click();
-  await page.getByRole("link",{name:"Back to templates",exact:true}).click();
-  await selected("Birthday");
-  await page.getByRole("link",{name:"Use design",exact:true}).first().click();
-  await page.getByRole("link",{name:"Back",exact:true}).click();
-  await selected("Birthday");
-  pass("Free-only gallery, legacy price URLs, history, preview and editor return");
- }
- await page.goto(origin+"/templates");await page.getByRole("searchbox").waitFor();
- await page.getByRole("group",{name:"Event filters"}).getByRole("button",{name:"Wedding",exact:true}).click();
- const search=page.getByRole("searchbox",{name:"Search invitation templates"});await search.pressSequentially("Royal Heritage Celebration",{delay:1});assert.equal(await search.inputValue(),"Royal Heritage Celebration");await page.locator('[data-template-id="wedding-royal-7"]').waitFor();pass("Rapid occasion selection and search typing preserve both filters");await search.fill("");
+ const filters=page.getByRole("combobox",{name:"Occasion"});
+ const selected=event=>page.waitForFunction(e=>document.querySelector("select")?.value===e,event);
+ await selected("birthday");
+ await page.reload();await selected("birthday");
+ await filters.selectOption("wedding");await selected("wedding");
+ await page.goBack();await selected("birthday");await page.goForward();await selected("wedding");
+ await page.goto(origin+"/templates?event=birthday&pricing=premium");
+ await page.getByText(/No video invitations for this occasion/).waitFor();
+ await page.getByRole("link",{name:"Browse wedding videos"}).click();
+ await page.waitForURL("**/templates");
+ await filters.selectOption("wedding");
+ const search=page.getByRole("searchbox",{name:"Search invitation templates"});
+ await search.pressSequentially("Royal Baraat",{delay:1});assert.equal(await search.inputValue(),"Royal Baraat");
+ await page.locator('[data-template-id="royal-baraat"]').waitFor();await search.fill("");
+ pass("Occasion selection, legacy URLs, navigation, history and rapid search");
  const favorite=page.getByRole("button",{name:/^Favorite /}).first();await favorite.waitFor({state:"visible"});await favorite.click();
  await page.getByRole("button",{name:/^Saved templates \(1\)/}).click();
  await page.getByRole("button",{name:/^Remove favorite /}).waitFor();
@@ -175,7 +135,7 @@ try{
  const fresh=await browser.newContext({...devices["Pixel 7"]});const newPage=await fresh.newPage();await state({reset:true,profileComplete:false});await newPage.goto(origin+"/preview");await newPage.getByRole("button",{name:"Publish invitation",exact:true}).click();await login(newPage,true);await newPage.getByRole("dialog",{name:"Publish invitation?",exact:true}).waitFor();assert.equal((await state()).publishCalls,0);pass("New-user profile completion returns to final publish confirmation");
  await state({failPublish:true});await newPage.getByRole("dialog").getByRole("button",{name:"Publish invitation",exact:true}).click();await newPage.getByText("Unable to publish. Check your invitation details.",{exact:true}).waitFor();assert.equal(await newPage.getByRole("link",{name:"Open link",exact:true}).count(),0);await state({failPublish:false});pass("Failed publication exposes no unverified public URL");
  await newPage.goto(origin+"/templates");await newPage.getByRole("button",{name:/^Favorite /}).first().click();await newPage.getByRole("button",{name:/^Saved templates \(1\)/}).click();await newPage.getByRole("button",{name:/^Remove favorite /}).waitFor();
- await newPage.goto(origin+"/");assert.equal(await newPage.getByRole("heading",{name:"Saved templates",exact:true}).count(),0);await newPage.goto(origin+"/templates?favorites=1");await newPage.getByRole("button",{name:/^Remove favorite /}).click();await newPage.getByText("No saved templates yet",{exact:true}).waitFor();pass("Signed-in favorite survives homepage; account removal works");
+ await newPage.goto(origin+"/");assert.equal(await newPage.getByRole("heading",{name:"Saved templates",exact:true}).count(),0);await newPage.goto(origin+"/templates?favorites=1");await newPage.getByRole("button",{name:/^Remove favorite /}).click();await newPage.getByText("No saved templates yet",{exact:true}).waitFor();pass("Signed-in browser favorite survives homepage and removal works");
  await newPage.evaluate(()=>localStorage.setItem("createinvite-browser-favorites-v1",JSON.stringify(["udaipur-heritage-vivah"])));await newPage.reload();await newPage.getByRole("button",{name:"Save to my account",exact:true}).click();await newPage.getByText("Browser favorites copied to your account.",{exact:true}).waitFor();await newPage.getByRole("heading",{name:"Udaipur Heritage Vivah",exact:true}).waitFor();pass("Browser favorites migrate into the signed-in account");await fresh.close();
  const ordinary=await browser.newContext();const normalPage=await ordinary.newPage();await state({reset:true,profileComplete:true});await normalPage.goto(origin+"/login");await login(normalPage);await normalPage.waitForURL(origin+"/");assert.equal((await state()).publishCalls,0);pass("Ordinary returning login goes home without publishing");await ordinary.close();
  const saver=await browser.newContext();const savePage=await saver.newPage();await state({reset:true,profileComplete:true});await savePage.goto(origin+"/preview");await savePage.getByRole("button",{name:"Save draft",exact:true}).click();await savePage.getByRole("dialog",{name:"Save your invitation",exact:true}).waitFor();await login(savePage);await savePage.getByText("Invitation saved to your account.",{exact:true}).waitFor();assert.equal((await state()).publishCalls,0);pass("Draft-save wording and save-only continuation preserved");await saver.close();

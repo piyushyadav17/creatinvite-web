@@ -20,7 +20,7 @@ export default function EventGrid({available,onSelect}:{available?:EventId[];onS
       <div className="mx-auto max-w-7xl px-gutter-md lg:px-gutter-xl">
         <div className="mx-auto max-w-xl text-center">
           <h2 className="font-display text-display-md-mobile lg:text-display-md">What are you celebrating?</h2>
-          <p className="mt-3 font-body text-body-md text-light-on-primary-container">Choose your occasion to find the right invitation design.</p>
+          <p className="mt-3 font-body text-body-md text-light-on-primary-container">Explore wedding videos or find wording ideas for another celebration.</p>
         </div>
         <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:gap-5">
           {OCCASIONS.filter(t=>!available||available.includes(t.id)).map(({ id, title, hindi, icon: Icon, tone }) => (
@@ -32,13 +32,13 @@ export default function EventGrid({available,onSelect}:{available?:EventId[];onS
                 <span className={`mb-3 flex size-14 items-center justify-center rounded-full border border-[#b89a60]/30 bg-gradient-to-br shadow-sm sm:size-16 ${tone}`}><Icon className="size-6 sm:size-7" strokeWidth={1.65} aria-hidden="true" /></span>
                 <h3 className="font-headline text-[1.35rem] max-w-full break-words font-semibold leading-tight tracking-tight text-[#302f29] sm:text-2xl">{title}</h3>
                 <span lang="hi" className="mt-1 font-devanagari-serif text-body-sm text-[#6b6254]">{hindi}</span>
-                <span className="mt-3 inline-flex items-center gap-1.5 font-label text-[11px] sm:text-xs font-medium text-[#795d30]">Explore designs <ArrowRight className="size-3.5 transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true"/></span>
+                <span className="mt-3 inline-flex items-center gap-1.5 font-label text-[11px] sm:text-xs font-medium text-[#795d30]">{id==="wedding"?"Explore videos":"Wording ideas"} <ArrowRight className="size-3.5 transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true"/></span>
               </Link>
             </li>
           ))}
         </ul>
         <div className="mt-6 text-center">
-          <Link href="/templates" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-champagne-gold px-6 font-label text-label-md text-light-on-primary hover:bg-light-primary-container">View all occasions <ArrowRight className="size-4" aria-hidden="true" /></Link>
+          <Link href="/templates" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-champagne-gold px-6 font-label text-label-md text-light-on-primary hover:bg-light-primary-container">Browse wedding videos <ArrowRight className="size-4" aria-hidden="true" /></Link>
         </div>
       </div>
     </section>

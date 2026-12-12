@@ -1,15 +1,10 @@
-import { getActiveCatalog } from "@/lib/catalog-server";
-import { designPreview } from "@/lib/design-og";
 import { isOccasionSlug } from "@/lib/occasion-content";
-import { indexableTemplates } from "@/lib/seo";
+import { motionDesigns } from "@/lib/motion";
+import { motionPreview } from "@/lib/motion-og";
+import { EVENTS } from "@/lib/data";
 
-export const dynamic = "force-dynamic";
-
-export async function GET(_request: Request, { params }: { params: Promise<{ event: string }> }) {
-  const { event } = await params;
-  if (!isOccasionSlug(event)) return new Response("Unknown occasion", { status: 404 });
-  const designs = indexableTemplates(await getActiveCatalog()).filter(t => t.event === event);
-  const template = designs.find(t => !t.id.startsWith("custom-")) ?? designs[0];
-  if (!template) return new Response("No designs available", { status: 404 });
-  return designPreview(template, true);
+export async function GET(_request:Request,{params}:{params:Promise<{event:string}>}){
+  const {event}=await params;
+  if(!isOccasionSlug(event))return new Response("Unknown occasion",{status:404});
+  return motionPreview((EVENTS.find(e=>e.id===event)?.label??"Event")+" invitations",event==="wedding"?motionDesigns[0]:undefined);
 }

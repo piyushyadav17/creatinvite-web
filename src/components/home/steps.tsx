@@ -2,9 +2,9 @@ import Link from "next/link";
 import { ArrowRight, LayoutTemplate, FilePenLine, Share2 } from "lucide-react";
 
 const STEPS = [
-  { title: "Choose a design", description: "Pick your occasion and find an invitation you love.", icon: LayoutTemplate },
-  { title: "Add your details", description: "Personalize names, date, venue and message in English or Hindi.", icon: FilePenLine },
-  { title: "Download or share", description: "Preview your invitation, download your card or share a digital link on WhatsApp.", icon: Share2 },
+  { title: "Choose a design", description: "Choose Royal Baraat with music or the silent Ivory Garden.", icon: LayoutTemplate },
+  { title: "Add your details", description: "Add your names, date, venue and family details. Check the live preview.", icon: FilePenLine },
+  { title: "Download or share", description: "Send your MP4 on WhatsApp or download the animated invitation with directions.", icon: Share2 },
 ];
 
 export default function Steps() {

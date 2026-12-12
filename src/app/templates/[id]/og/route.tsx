@@ -1,11 +1,8 @@
-import { getActiveCatalog } from "@/lib/catalog-server";
-import { designPreview } from "@/lib/design-og";
+import { motionById } from "@/lib/motion";
+import { motionPreview } from "@/lib/motion-og";
 
-export const dynamic = "force-dynamic";
-
-export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  const template = (await getActiveCatalog()).find(t => t.id === id);
-  if (!template) return new Response("Template unavailable", { status: 404 });
-  return designPreview(template);
+export async function GET(_request:Request,{params}:{params:Promise<{id:string}>}){
+  const design=motionById((await params).id);
+  if(!design)return new Response("Template unavailable",{status:404});
+  return motionPreview(design.name,design);
 }

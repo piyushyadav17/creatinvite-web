@@ -1,4 +1,5 @@
 "use client";
+import {motionById} from "@/lib/motion";
 import {useState,useEffect,useRef} from "react";
 import {toast} from "sonner";
 import {listTemplateFavorites,setTemplateFavorite,type FavoriteResult} from "@/lib/favorite-actions";
@@ -50,7 +51,7 @@ export function useCloudFavorites(){
   lock.current=true;const seq=++version.current;setBusy(true);
   try{
    let failed=false;
-   for(const id of local){if(seq!==version.current)return;const result=cloud.ids.includes(id)?{}:await setTemplateFavorite(id,true);if(seq!==version.current)return;if(result.error)failed=true;else if(useDraftStore.getState().favoriteTemplateIds.includes(id))toggleLocal(id);}
+   for(const id of local){if(motionById(id))continue;if(seq!==version.current)return;const result=cloud.ids.includes(id)?{}:await setTemplateFavorite(id,true);if(seq!==version.current)return;if(result.error)failed=true;else if(useDraftStore.getState().favoriteTemplateIds.includes(id))toggleLocal(id);}
    const result=await listTemplateFavorites();if(seq!==version.current)return;setCloud(result);
    if(failed)toast.error("Some browser favorites could not be imported.");
    else toast.success("Browser favorites copied to your account.");

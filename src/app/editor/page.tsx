@@ -1,4 +1,4 @@
-import {getActiveCatalog} from "@/lib/catalog-server";
+
 import type { Metadata } from "next";
 import FlowHeader from "@/components/flow-header";
 import EditorPanel from "@/components/editor/editor-panel";
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default async function EditorPage() {
-  const catalog=await getActiveCatalog().catch(()=>[]);
+
   return (
     <>
       <FlowHeader backHref="/create/details" step="Step 3 of 3" />
@@ -18,7 +18,7 @@ export default async function EditorPage() {
         <h1 className="font-display text-display-md-mobile text-balance md:text-display-md">
           Design your invitation
         </h1>
-        <EditorPanel catalog={catalog} />
+        <EditorPanel />
       </main>
     </>
   );

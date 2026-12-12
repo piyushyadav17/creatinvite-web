@@ -11,12 +11,11 @@ import AdvancedControls from "@/components/editor/advanced-controls";
 import { AlignCenter, AlignLeft, AlignRight, Undo2, Redo2 } from "lucide-react";
 import DraftLoading from "@/components/draft-loading";
 import InvitationBook from "@/components/invitation/invitation-book";
-import type {Template} from "@/lib/data";
 import {resolveDraftTemplate} from "@/lib/template-design";
 import { useDraftStore, type InvitationDraft } from "@/lib/draft-store";
 import { useTemplateDraft } from "@/lib/use-template-draft";
 import { cn } from "@/lib/utils";
-import { curateTemplates } from "@/lib/template-curation";
+
 
 function Option<T extends string>({
   value,
@@ -80,7 +79,7 @@ const PAPERS: { value: InvitationDraft["paper"]; label: string; swatch: string }
   { value: "gold", label: "Gold", swatch: "bg-gold-tint" },
 ];
 
-export default function EditorPanel({catalog}:{catalog:Template[]}) {
+export default function EditorPanel() {
   const { draft, update, ready } = useTemplateDraft();
   const opened = useRef(false);
   useEffect(() => {
@@ -88,7 +87,7 @@ export default function EditorPanel({catalog}:{catalog:Template[]}) {
     opened.current = true;
     trackFunnel("start_customization");
   }, [ready]);
-  const switchTemplate = useDraftStore((s) => s.switchTemplate);
+
 
   const undo = useDraftStore(s => s.undo);
   const redo = useDraftStore(s => s.redo);
@@ -98,9 +97,6 @@ export default function EditorPanel({catalog}:{catalog:Template[]}) {
   if (!ready) return <DraftLoading />;
 
   const current=resolveDraftTemplate(draft);
-  const matching=catalog.filter(t=>t.event===draft.event||t.id===draft.templateId);
-  if(!matching.some(t=>t.id===draft.templateId))matching.unshift(current);
-  const options=curateTemplates(matching,draft.templateId);
   const paperIsFixed = current.theme === "night";
 
   return (
@@ -110,18 +106,7 @@ export default function EditorPanel({catalog}:{catalog:Template[]}) {
           <button type="button" disabled={!canUndo} onClick={undo} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-light-outline px-4 disabled:opacity-40"><Undo2 className="size-4" aria-hidden="true"/> Undo</button>
           <button type="button" disabled={!canRedo} onClick={redo} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-light-outline px-4 disabled:opacity-40"><Redo2 className="size-4" aria-hidden="true"/> Redo</button>
         </div>
-        <div className="rounded-xl border border-light-outline-variant bg-white p-4"><p className="mb-3 font-headline text-headline-md">Design</p><Group title="Template" hint="Switching templates keeps the text you have written.">
-          {options.map((t) => (
-            <Option
-              key={t.id}
-              value={t.id}
-              current={draft.templateId}
-              label={t.name}
-              onSelect={id=>switchTemplate(id,t)}
-            />
-          ))}
-        </Group>
-        </div><div className="rounded-xl border border-light-outline-variant bg-white p-4"><p className="mb-3 font-headline text-headline-md">Text styling</p><Group title="Typography">
+        <div className="rounded-xl border border-light-outline-variant bg-white p-4"><p className="mb-3 font-headline text-headline-md">Text styling</p><Group title="Typography">
           <Option value="serif" current={draft.font} label="Serif" onSelect={(font) => update({ font })} />
           <Option value="sans" current={draft.font} label="Sans" onSelect={(font) => update({ font })} />
         </Group>

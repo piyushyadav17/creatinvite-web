@@ -7,8 +7,8 @@ export const BRAND = "CreateInvite.in";
 export const IS_PREVIEW = process.env.VERCEL_ENV === "preview";
 export const CONTACT_EMAIL = "createinvite.support@gmail.com";
 export const CONTACT_PHONE = "+91 99102 22330";
-export const HOME_TITLE = "Free Invitation Card Maker Online | CreateInvite.in";
-export const HOME_DESCRIPTION = "Create wedding, birthday and Indian celebration cards with our free digital invitation maker. Personalize in English or Hindi, download PNG, JPG or PDF, or share a link on WhatsApp.";
+export const HOME_TITLE = "Free Wedding Video Invitation Maker | CreateInvite.in";
+export const HOME_DESCRIPTION = "Make a wedding video invitation online. Edit names, dates and venue details, then download your free MP4 or animated invitation for WhatsApp.";
 export const PRIVATE_ROBOTS = { index: false, follow: false } as const;
 export const absolute = (path: string) => new URL(path, SITE).href;
 

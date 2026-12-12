@@ -35,7 +35,7 @@ try{
    artworkByPage.set(path,images[0]);
   }else assert.equal(images.length,0,"Non-template sitemap entry has no artwork");
  }
- assert(artworkByPage.size>0,"Template image sitemap entries present");
+ assert.deepEqual([...artworkByPage.keys()].sort(),["ivory-garden","royal-baraat"].map(id=>canonical+"/templates/"+id),"Only active video invitations in the design sitemap");
  assert(urls.length>=31,"Sitemap includes guides, categories and public templates");
  assert.equal(new Set(urls).size,urls.length,"Unique sitemap URLs");
  const robots=await (await req.get(origin+"/robots.txt")).text();

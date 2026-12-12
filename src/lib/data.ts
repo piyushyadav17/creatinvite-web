@@ -158,12 +158,12 @@ export const PRICING = [
 
 export const FAQS = [
  {q:"Can I create an invitation for free?",a:"Yes. Start designing with available templates and preview your invitation without paying. Paid checkout is not available yet."},
- {q:"Do I need an account?",a:"You can choose a design and personalize it without signing in. Sign in to save invitations to your account or publish and manage links."},
+ {q:"Do I need an account?",a:"No. Download a wedding video or animated HTML invitation without signing in. Video edits stay in your tab."},
  {q:"Can I write in Hindi?",a:"Yes. Enter English, हिन्दी or bilingual text and review the preview before sharing."},
  {q:"Can guests open an invitation without an app?",a:"Yes. Published invitations open in a web browser without requiring a CreateInvite account."},
- {q:"How do I download my invitation?",a:"Use Preview to download PNG, JPG or PDF. Downloaded files are static copies."},
- {q:"How do I share on WhatsApp?",a:"Share your downloaded card or use the WhatsApp action on a published invitation link."},
- {q:"Can I change details after sharing?",a:"Edit your saved invitation and publish the updated version. Previously downloaded images and PDFs remain unchanged."},
+ {q:"How do I download my invitation?",a:"Select Download MP4 in the video editor. For an interactive file with directions, select Animated invite. Earlier saved cards retain PNG, JPG and PDF downloads."},
+ {q:"How do I share on WhatsApp?",a:"Download the MP4 and attach it in WhatsApp. Previously published invitation links can also be shared."},
+ {q:"Can I change details after sharing?",a:"Update your video while the editor is open and download a new copy to send to guests. Earlier published cards can still be edited and republished."},
  {q:"How does RSVP work?",a:"Sign in, manage guests and share individual RSVP links. Responses appear in My Invitations when RSVP collection is enabled."},
  {q:"How long is an invitation link available?",a:"A published link is available while it remains active and has not expired. You can unpublish it from your account."},
  {q:"Who can see my invitation?",a:"Drafts in your account are private. Anyone with an active published link can view the published details. Only publish information you are comfortable sharing."},

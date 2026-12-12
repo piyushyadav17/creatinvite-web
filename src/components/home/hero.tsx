@@ -1,11 +1,11 @@
 import Image from "next/image";
 import garden from "./hero-garden.webp";
 import Link from "next/link";
-import { ArrowRight, Languages, Smartphone, Wand2, Sparkles } from "lucide-react";
+import { ArrowRight, Video, Smartphone, Wand2, Sparkles } from "lucide-react";
 
 const TRUST = [
-  { icon: Languages, label: "English & हिन्दी support" },
-  { icon: Smartphone, label: "WhatsApp & web link ready" },
+  { icon: Video, label: "Animated invitations" },
+  { icon: Smartphone, label: "MP4 for WhatsApp" },
   { icon: Wand2, label: "No design skills needed" },
 ];
 
@@ -24,18 +24,18 @@ export default function Hero() {
               Free designs and downloads
             </span>
             <h1 className="text-balance font-display text-display-lg-mobile text-light-on-surface lg:text-display-lg">
-              Create Digital Invitation Cards for Every Celebration
+              Create Your Wedding Video Invitation
             </h1>
             <p className="max-w-prose text-pretty font-body text-body-lg text-light-on-surface-variant">
-              Make a wedding, birthday or Roka invitation in English or Hindi. Download it free or sign in to share a link on WhatsApp.
+              Add your names, wedding date and venue. Choose a 35-second video or an animated invitation with directions.
             </p>
           </div>
           <div className="grid gap-3 sm:flex sm:flex-wrap sm:items-center">
             <Link href="/create?pricing=free" className="inline-flex min-h-12 items-center justify-center gap-gutter-sm rounded-full bg-light-primary px-7 py-4 font-label text-label-lg text-light-on-primary shadow-md transition-colors hover:bg-light-primary-container focus-visible:outline-2 focus-visible:outline-offset-4">
-              Create Free Invitation <ArrowRight className="size-5" aria-hidden="true" />
+              Create Free Video <ArrowRight className="size-5" aria-hidden="true" />
             </Link>
             <Link href="/templates" className="inline-flex min-h-12 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-xl py-4 font-label text-label-lg text-light-on-surface transition-colors hover:bg-light-surface-container-low focus-visible:outline-2 focus-visible:outline-offset-4">
-              Browse Designs
+              Browse Videos
             </Link>
           </div>
           <Link href="/demo" className="self-start font-label text-label-md text-light-tertiary underline underline-offset-4">See a live invitation demo</Link>

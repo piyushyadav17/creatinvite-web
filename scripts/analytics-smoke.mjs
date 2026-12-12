@@ -43,7 +43,7 @@ const verify = async name => {
 };
 try {
   const campaign = "?utm_source=pinterest&utm_medium=organic_social&utm_campaign=roka_guide&utm_content=floral_pin";
-  await page.goto(origin+"/occasions/engagement"+campaign);
+  await page.goto(origin+"/occasions/wedding"+campaign);
   const accept = page.getByRole("button", { name: "Accept cookies" });
   await accept.waitFor();
   assert.equal(loads, 0);
@@ -52,11 +52,11 @@ try {
   await page.getByRole("button", { name: "Allow Google Analytics" }).waitFor();
   assert.equal(loads, 0);
   await page.evaluate(()=>localStorage.clear());
-  await page.goto(origin+"/occasions/engagement"+campaign);
+  await page.goto(origin+"/occasions/wedding"+campaign);
   await accept.click();
   await verify("page_view");
   assert.equal(actions("page_view")[0][2].campaign_name, "roka_guide");
-  assert.equal(actions("page_view")[0][2].page_location, origin+"/occasions/engagement");
+  assert.equal(actions("page_view")[0][2].page_location, origin+"/occasions/wedding");
   assert.equal(events.filter(([cmd])=>cmd==="config").length,1);
   assert.equal(events.find(([cmd])=>cmd==="config")[2].send_page_view,false);
   assert.equal(await page.frames().find(f=>f.url().endsWith("/measurement.html")).evaluate(()=>document.referrer),"");
@@ -66,13 +66,13 @@ try {
     support.click();
   });
   await verify("contact_support");
-  await page.locator('main a[href="/templates/blush-rose-engagement"]').first().click();
+  await page.locator('main a[href="/templates/royal-baraat"]').first().click();
   await verify("view_template");
   assert.equal(actions("page_view").length,2);
   assert.equal(loads,1);
-  await page.getByRole("link",{name:"Use design",exact:true}).first().click();
+  await page.getByLabel("Bride",{exact:true}).fill("Fictional");
   await verify("select_template");
-  await page.waitForURL("**/create/details?**");
+  await page.waitForURL("**/templates/royal-baraat");
   assert.equal(actions("page_view").length,2);
   await page.goto(origin+"/templates?utm_source=fictional-private-value");
   await page.getByRole("searchbox").waitFor();
@@ -93,9 +93,9 @@ try {
   await page.locator('iframe[src="/measurement.html"]').waitFor({state:"detached"});
   const before = loads;
   await page.evaluate(()=>sessionStorage.clear());
-  await page.goto(origin+"/templates/blush-rose-engagement");
-  await page.getByRole("link",{name:"Use design",exact:true}).first().click();
-  await page.waitForURL("**/create/details?**");
+  await page.goto(origin+"/templates/royal-baraat");
+  await page.getByLabel("Bride",{exact:true}).fill("Fictional");
+  await page.waitForURL("**/templates/royal-baraat");
   assert.equal(loads, before);
   assert.equal(actions("select_template").length,1);
   console.log("Consent, withdrawal, SPA views, campaigns, private outcomes and sensitive URL exclusion passed with a local tag stub");

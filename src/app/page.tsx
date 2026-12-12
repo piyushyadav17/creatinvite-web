@@ -15,7 +15,7 @@ import FaqSection from "@/components/home/faq-section";
 import FinalCta from "@/components/home/final-cta";
 export default async function HomePage(){
  const templates=await getActiveCatalog().catch(()=>null);
- return <><SiteHeader availableEvents={templates?Array.from(new Map(templates.map(t=>[t.event,{id:t.event,label:t.eventLabel}])).values()):undefined}/><main><Hero/><HomeOccasionGallery templates={templates}/><Steps/><LiveDemo/><DigitalComparison/><Features/><HomePricing/><FaqSection/><LatestGuides/><FinalCta/><JsonLd data={organizationSchema}/><JsonLd data={websiteSchema}/></main><SiteFooter/></>;
+ return <><SiteHeader availableEvents={templates?Array.from(new Map(templates.map(t=>[t.event,{id:t.event,label:t.eventLabel}])).values()):undefined}/><main><Hero/><HomeOccasionGallery/><Steps/><LiveDemo/><DigitalComparison/><Features/><HomePricing/><FaqSection/><LatestGuides/><FinalCta/><JsonLd data={organizationSchema}/><JsonLd data={websiteSchema}/></main><SiteFooter/></>;
 }
 export const metadata=publicMetadata(HOME_TITLE,HOME_DESCRIPTION,"/");
 export const dynamic="force-dynamic";

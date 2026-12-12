@@ -26,15 +26,24 @@ export default function GoogleAnalytics() {
 
   useEffect(() => {
     if (!production || consent !== "granted") stopMeasurement();
-    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!production || !publicPage || consent !== "granted" || window.location.hash ||
-        !canonical || new URL(canonical.href).pathname !== path) {
+    if (!production || !publicPage || consent !== "granted" || window.location.hash) {
       lastPage.current = null;
       return;
     }
     if (lastPage.current === path) return;
-    trackPage(path, query, lastPage.current);
-    lastPage.current = path;
+    // On a client navigation Next can stream the new canonical after the URL changes.
+    function measure() {
+      const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+      if (!canonical || new URL(canonical.href).pathname !== path || window.location.pathname !== path) return false;
+      if (getConsent() !== "granted" || window.location.hash) return false;
+      trackPage(path, query, lastPage.current);
+      lastPage.current = path;
+      return true;
+    }
+    if (measure()) return;
+    const observer = new MutationObserver(() => { if (measure()) observer.disconnect(); });
+    observer.observe(document.head, {childList:true, subtree:true, attributes:true, attributeFilter:["href"]});
+    return () => observer.disconnect();
   }, [production, publicPage, path, query, consent]);
 
   useEffect(() => {

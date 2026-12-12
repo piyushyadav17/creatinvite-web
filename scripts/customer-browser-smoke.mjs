@@ -98,50 +98,42 @@ try{
  }
  await uniqueFamilies(page.locator("#templates"),"Homepage");
  await open("/templates");
- const more=page.getByRole("button",{name:"Show more templates"});
- const gallerySummary=page.locator("p[aria-live=polite]").filter({hasText:/Showing \d+ of \d+ templates?/});
- async function loadAllTemplates(){
-  for(let attempt=0;attempt<20;attempt++){
-   const match=(await gallerySummary.innerText()).match(/Showing (\d+) of (\d+) templates?/);
-   assert(match,"Gallery count visible");
-   const shown=Number(match[1]),total=Number(match[2]);
-   if(shown>=total)return;
-   await more.click();
-   await page.waitForFunction(previous=>{
-    const p=[...document.querySelectorAll("p[aria-live=polite]")].find(el=>/Showing \d+ of \d+ templates?/.test(el.textContent||""));
-    return Number(p?.textContent?.match(/Showing (\d+)/)?.[1])>previous;
-   },shown);
-  }
-  throw new Error("Gallery pagination did not finish");
- }
  const finder=page.getByRole("searchbox",{name:"Search invitation templates"});
- for(const [term,design] of [
-   ["ring ceremony","blush-rose-engagement"], ["रोका","blush-rose-engagement"],
-   ["kids","birthday-kids-5"], ["first birthday","birthday-kids-6"],
-   ["1st birthday","birthday-kids-5"], ["पहला जन्मदिन","birthday-kids-5"],
-   ["giraffe","birthday-kids-5"], ["griha pravesh","griha-pravesh-blessing"],
- ]){
+ const ids=()=>page.locator("main [data-template-id]").evaluateAll(nodes=>nodes.map(el=>el.dataset.templateId));
+ const videos=["royal-baraat","ivory-garden"];
+ assert.deepEqual(await ids(),videos);
+ await uniqueFamilies(page.locator("main"),"Video gallery");
+ for(const [term,id] of [["royal","royal-baraat"],["ivory garden","ivory-garden"],["music","royal-baraat"],["silent","ivory-garden"]]){
    await finder.fill(term);
-   await page.locator('[data-template-id="'+design+'"]').waitFor({state:"visible"});
-   if(term.includes("birthday"))assert.equal(await page.locator('[data-template-id="ivory-milestone-soiree"]').count(),0);
+   await page.waitForFunction(()=>document.querySelectorAll("main [data-template-id]").length===1);
+   assert.deepEqual(await ids(),[id]);
  }
- await finder.fill("fictional-nonexistent-design");
- await page.getByRole("button",{name:"Show all designs",exact:true}).click();
- await page.waitForFunction(()=>document.querySelector('input[type=search]')?.value==="");
- console.log("Occasion aliases, milestone separation, artwork and empty search recovery passed");
- await loadAllTemplates();
- await uniqueFamilies(page.locator("main"),"All occasions");
- for(const label of ["Wedding","Birthday","Haldi","Mehendi","Engagement","Anniversary","Baby Shower","Housewarming","Festivals","Party","Sangeet","Reception","Other Events"]){
-  const filter=page.getByRole("group",{name:"Event filters"}).getByRole("button",{name:label,exact:true});
-  await filter.click();
-  await page.getByRole("group",{name:"Event filters"}).getByRole("button",{name:label,exact:true,pressed:true}).waitFor();
-  await loadAllTemplates();
-  await uniqueFamilies(page.locator("main"),label);
+ for(const term of ["fictional-nonexistent-design","Royal Heritage Celebration","first birthday","रोका"]){
+   await finder.fill(term);
+   await page.getByText(/No matching videos/).waitFor();
+   assert.deepEqual(await ids(),[]);
  }
- await page.getByRole("group",{name:"Event filters"}).getByRole("button",{name:"Wedding",exact:true}).click();
- await page.getByRole("searchbox",{name:"Search invitation templates"}).fill("Royal Heritage Celebration");
- await page.locator('[data-template-id="wedding-royal-7"]').waitFor({state:"visible"});
- console.log("Curated template families, all 13 occasions and legacy search passed");
+ await finder.clear();
+ const occasion=page.getByRole("combobox",{name:"Occasion",exact:true});
+ for(const value of ["wedding","birthday","haldi","mehendi","engagement","anniversary","baby-shower","housewarming","festival","party","sangeet","reception","other"]){
+   await occasion.selectOption(value);
+   await page.waitForFunction(value=>new URLSearchParams(location.search).get("event")===value,value);
+   if(value!=="wedding")await page.getByText(/No video invitations for this occasion/).waitFor();
+   assert.deepEqual(await ids(),value==="wedding"?videos:[]);
+ }
+ for(const id of videos){
+   await open("/templates/"+id);
+   await page.waitForFunction(()=>{const v=document.querySelector("main video");return v&&v.readyState>1&&Math.abs(v.currentTime-17)<0.1});
+   await page.getByLabel("Bride",{exact:true}).fill("Aditi");
+   await page.getByRole("button",{name:id==="royal-baraat"?"Events":"Initials",exact:true}).click();
+   await page.getByRole("button",{name:"Wedding",exact:true}).click();
+   assert.equal(await page.getByLabel("Bride",{exact:true}).inputValue(),"Aditi");
+   await noOverflow(id);
+   await page.setViewportSize({width:320,height:800});await noOverflow(id+" mobile");
+   assert.equal(await page.locator('[data-whatsapp-placement="floating"]').count(),0,"Editor controls must be uncovered");
+   await page.getByRole("button",{name:"Animated invite",exact:true}).waitFor();
+ }
+ console.log("Both video editors, search, image exclusion and all 13 occasions passed");
  await page.setViewportSize({width:1440,height:900});await open("/");
  await page.getByRole("button",{name:"Invitations",exact:true}).click();
  await page.locator("#desktop-invitations-menu").waitFor({state:"visible"});
@@ -157,22 +149,23 @@ try{
  await page.keyboard.press("Escape");
  await page.locator("#mobile-site-menu").waitFor({state:"hidden"});
  await page.locator('#categories a[href="/occasions/wedding"]').click();
- await page.locator("#templates button").filter({hasText:/^Wedding$/}).waitFor({state:"visible"});
- assert.equal(await page.locator("#templates button").filter({hasText:/^Wedding$/}).getAttribute("aria-pressed"),"true");
+ await page.waitForURL("**/occasions/wedding");
+ assert.deepEqual(await ids(),videos);
+ await open("/");
  await page.locator("#faq summary").first().click();
  assert(await page.locator("#faq details").first().evaluate(e=>e.open));
  console.log("Navigation, occasion filter and FAQ passed");
  await open("/templates?event=wedding");
  const search=page.getByRole("searchbox",{name:"Search invitation templates"});
  await search.fill("royal");
- await page.getByRole("link",{name:"Preview",exact:true}).first().click();
- await page.waitForURL("**/preview?**");
- await page.getByRole("link",{name:"Back to templates"}).click();
+ await page.locator('[data-template-id="royal-baraat"] a').click();
+ await page.waitForURL("**/templates/royal-baraat");
+ await page.goBack();
  await page.waitForURL("**/templates?**");
  await page.waitForFunction(()=>document.querySelector('input[type=search]')?.value==="royal");
  assert.equal(await search.inputValue(),"royal");
- await page.getByRole("link",{name:"Use design",exact:true}).first().click();
- await page.waitForURL("**/create/details?**");
+ // A previous invitation may still use this design. Exercise the legacy editing path.
+ await open("/create/details?template=wedding-royal-7");
  await page.getByRole("button",{name:"Add event-specific details"}).click();
  await page.getByRole("button",{name:"Use basic form"}).click();
  await page.getByRole("dialog",{name:"Remove guided details?"}).waitFor({state:"visible"});
