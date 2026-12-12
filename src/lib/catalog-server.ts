@@ -6,9 +6,12 @@ import {publicTemplateAccess} from "@/lib/template-access";
 export async function getActiveCatalog():Promise<Template[]>{
  const config=supabaseConfig();if(!config)throw new Error("Template catalog unavailable");
  const client=createClient(config.url,config.key,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>fetch(input,{...init,cache:"no-store"})}});
- const result=await client.from("templates").select(catalogSelect).eq("isActive",true).limit(1000);
+ const [result, events] = await Promise.all([
+  client.from("templates").select(catalogSelect).eq("isActive",true).limit(1000),
+  getActiveEvents(),
+ ]);
  if(result.error||!result.data)throw new Error("Template catalog unavailable");
- const events=await getActiveEvents();const byId=new Map(events.map(e=>[e.id,e]));
+ const byId=new Map(events.map(e=>[e.id,e]));
  return result.data.map(catalogRowToTemplate).filter((t):t is Template=>t!==null&&byId.has(t.event)).map(t=>publicTemplateAccess({...t,eventLabel:byId.get(t.event)?.label||t.eventLabel}));
 }
 

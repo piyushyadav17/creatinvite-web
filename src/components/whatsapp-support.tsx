@@ -33,9 +33,10 @@ export default function WhatsAppSupport({ placement = "floating" }: { placement?
   return (
     <a
       href={SUPPORT_URL}
+      data-support-action=""
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with CreateInvite on WhatsApp (opens in a new tab)"
+      aria-label="Chat with us on WhatsApp (opens in a new tab)"
       title="Chat with us on WhatsApp"
       data-whatsapp-placement={placement}
       className={cn(

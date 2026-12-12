@@ -1,9 +1,12 @@
 "use client";
+import { useRouter } from "next/navigation";
+import { trackFunnel } from "@/lib/customer-funnel";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { customerProfileStatus, sendEmailOtp, verifyEmailOtp } from "./otp-actions";
 import ProfileForm from "./profile-form";
 const INPUT = "w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-3 font-body text-body-md focus:border-champagne-gold focus:outline-none";
 export default function OtpForm({ onVerified, initialProfile = false }: { onVerified?: () => void; initialProfile?: boolean }) {
+  const router = useRouter();
   const [profile,setProfile] = useState(initialProfile);
   const [verified,setVerified] = useState(false);
   const [email,setEmail] = useState("");
@@ -31,10 +34,10 @@ export default function OtpForm({ onVerified, initialProfile = false }: { onVeri
     } catch { setError("Unable to send a code. Please try again."); }
     finally { lock.current=false; setBusy(false); }
   }
-  function finish() { if (onVerified) onVerified(); else window.location.assign("/"); }
+  function finish() { if (onVerified) onVerified(); else { router.replace("/"); router.refresh(); } }
   async function continueVerified() {
     const status = await customerProfileStatus();
-    if (status === "complete") finish();
+    if (status === "complete") { trackFunnel("login"); finish(); }
     else if (status === "incomplete") setProfile(true);
     else if (status === "guest") { setVerified(false); setSent(false); setCode(""); setError("Your session expired. Request a new code."); }
     else setError("Unable to load your profile. Please try again.");

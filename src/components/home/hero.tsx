@@ -1,3 +1,5 @@
+import Image from "next/image";
+import garden from "./hero-garden.webp";
 import Link from "next/link";
 import { ArrowRight, Languages, Smartphone, Wand2, Sparkles } from "lucide-react";
 
@@ -10,20 +12,22 @@ const TRUST = [
 export default function Hero() {
   return (
     <section className="relative isolate overflow-hidden bg-[#FAF8F5] pb-[270px] sm:pb-[320px] lg:min-h-[650px] lg:pb-0">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-20 h-[340px] bg-[url('/images/hero-garden.svg')] bg-cover bg-[position:center_54%] sm:h-[390px] lg:inset-y-0 lg:left-[35%] lg:right-0 lg:h-auto" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-20 h-[340px] sm:h-[390px] lg:inset-y-0 lg:left-[35%] lg:right-0 lg:h-auto">
+        <Image src={garden} alt="" fill preload sizes="(min-width: 1024px) 65vw, 100vw" className="object-cover object-[center_54%]" />
+      </div>
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[340px] bg-[linear-gradient(180deg,#FAF8F5_0%,rgba(250,248,245,0.98)_14%,rgba(250,248,245,0.38)_52%,transparent_100%)] sm:h-[390px] lg:inset-0 lg:h-auto lg:bg-[linear-gradient(90deg,#FAF8F5_0%,#FAF8F5_32%,rgba(250,248,245,0.98)_40%,rgba(250,248,245,0.82)_48%,rgba(250,248,245,0.34)_63%,transparent_80%)]" />
       <div className="mx-auto flex max-w-7xl items-center px-gutter-md pb-4 pt-10 sm:pt-12 lg:min-h-[650px] lg:px-gutter-xl lg:py-16">
         <div className="flex w-full max-w-xl flex-col gap-gutter-lg lg:w-[47%] lg:gap-gutter-xl">
           <div className="flex flex-col gap-gutter-md">
             <span className="inline-flex items-center gap-gutter-xs self-start rounded-full border border-champagne-gold bg-gold-tint px-gutter-md py-1.5 font-label text-label-md text-light-tertiary">
               <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
-              Free to start · No design skills needed
+              Free designs and downloads
             </span>
             <h1 className="text-balance font-display text-display-lg-mobile text-light-on-surface lg:text-display-lg">
               Create Digital Invitation Cards for Every Celebration
             </h1>
             <p className="max-w-prose text-pretty font-body text-body-lg text-light-on-surface-variant">
-              Use our free online invitation card maker for weddings, birthdays and Indian celebrations. Choose a design, add your details in English or Hindi, download your card or sign in to publish a WhatsApp-ready link.
+              Make a wedding, birthday or Roka invitation in English or Hindi. Download it free or sign in to share a link on WhatsApp.
             </p>
           </div>
           <div className="grid gap-3 sm:flex sm:flex-wrap sm:items-center">

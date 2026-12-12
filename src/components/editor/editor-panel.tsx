@@ -1,4 +1,6 @@
 "use client";
+import { useEffect, useRef } from "react";
+import { trackFunnel } from "@/lib/customer-funnel";
 
 import Link from "next/link";
 import {toast} from "sonner";
@@ -80,6 +82,12 @@ const PAPERS: { value: InvitationDraft["paper"]; label: string; swatch: string }
 
 export default function EditorPanel({catalog}:{catalog:Template[]}) {
   const { draft, update, ready } = useTemplateDraft();
+  const opened = useRef(false);
+  useEffect(() => {
+    if (!ready || opened.current) return;
+    opened.current = true;
+    trackFunnel("start_customization");
+  }, [ready]);
   const switchTemplate = useDraftStore((s) => s.switchTemplate);
 
   const undo = useDraftStore(s => s.undo);

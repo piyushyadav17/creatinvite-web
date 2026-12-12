@@ -33,11 +33,48 @@ try{
  const ctx=await browser.newContext({...devices["Pixel 7"],reducedMotion:"reduce"});
  const page=await ctx.newPage();page.setDefaultTimeout(20000);
  await state({reset:true,profileComplete:true});
+ const sitemap=()=>page.request.get(origin+"/sitemap.xml");
+ try{
+  await state({catalogMode:"inactive"});
+  const inactive=await sitemap();
+  assert.equal(inactive.status(),200);
+  assert(!(await inactive.text()).includes("blush-rose-engagement"));
+  for(const suffix of ["","/og"])assert.equal((await page.request.get(origin+"/templates/blush-rose-engagement"+suffix)).status(),404);
+  assert(!(await (await page.request.get(origin+"/blog/engagement-invitation-wording")).text()).includes('href="/templates/blush-rose-engagement"'));
+  await state({catalogMode:"empty"});
+  const empty=await sitemap();
+  assert.equal(empty.status(),200);
+  const xml=await empty.text();
+  assert(!xml.includes("/occasions/")&&!xml.includes("/templates/")&&xml.includes("/blog/"));
+  await state({catalogMode:"outage"});
+  const failure=await sitemap();
+  assert(failure.status()>=500 && failure.status()<600);
+  assert(!(await failure.text()).includes("<urlset"));
+ }finally{await state({catalogMode:"active"});}
+ assert((await (await sitemap()).text()).includes("blush-rose-engagement"));
+ pass("Inactive design, intentionally empty catalog, failed catalog and sitemap recovery");
+ for(const [event,query,expected] of [
+    ["birthday","first birthday","birthday-kids-5"],
+    ["birthday","1st birthday","birthday-kids-6"],
+    ["birthday","kids","birthday-kids-5"],
+    ["engagement","ring ceremony","blush-rose-engagement"],
+ ]){
+  await page.goto(origin+"/occasions/"+event);
+  const input=page.getByRole("searchbox");
+  await input.fill("no-such-design");
+  await page.getByText("No new designs match your search.",{exact:true}).waitFor();
+  await input.fill(query);
+  await page.locator('[data-template-id="'+expected+'"]').waitFor({state:"visible"});
+  assert.equal(await page.locator('[data-template-id="ivory-milestone-soiree"]').count(),0);
+ }
+ pass("Four previously empty occasion queries on a Pixel 7 viewport");
  await page.goto(origin+"/");
  await page.getByRole("link",{name:"Create Free Invitation",exact:true}).first().click();
  await page.getByRole("radio").filter({hasText:"Birthday"}).click();
  await page.getByRole("link",{name:"Continue to Templates",exact:true}).click();
  const free=page.getByRole("button",{name:"Free",exact:true});
+ await page.getByRole("searchbox").waitFor();
+ if(await free.count()){
  await free.waitFor();await free.and(page.locator('[aria-pressed="true"]')).waitFor();
  assert.equal(new URL(page.url()).searchParams.get("pricing"),"free");
  await page.reload();await free.and(page.locator('[aria-pressed="true"]')).waitFor();
@@ -63,7 +100,25 @@ try{
  await page.getByRole("button",{name:"View all designs for this occasion",exact:true}).click();
  assert.equal(new URL(page.url()).searchParams.get("event"),"birthday");assert.equal(new URL(page.url()).searchParams.get("pricing"),"all");
  await state({noFreeBirthday:false});pass("Empty free occasion with both explicit recovery choices");
- await page.goto(origin+"/templates");assert.equal(await page.getByRole("button",{name:"All",exact:true}).getAttribute("aria-pressed"),"true");
+ } else {
+  const filters=page.getByRole("group",{name:"Event filters"});
+  const selected=label=>filters.getByRole("button",{name:label,exact:true,pressed:true}).waitFor();
+  await selected("Birthday");
+  assert.equal(await page.getByRole("button",{name:"Premium",exact:true}).count(),0);
+  assert.equal(new URL(page.url()).searchParams.get("pricing"),"free");
+  await page.reload();await selected("Birthday");
+  await filters.getByRole("button",{name:"Wedding",exact:true}).click();await selected("Wedding");
+  await page.goBack();await selected("Birthday");await page.goForward();await selected("Wedding");
+  await page.goto(origin+"/templates?event=birthday&pricing=premium");
+  await page.getByRole("link",{name:"Preview",exact:true}).first().click();
+  await page.getByRole("link",{name:"Back to templates",exact:true}).click();
+  await selected("Birthday");
+  await page.getByRole("link",{name:"Use design",exact:true}).first().click();
+  await page.getByRole("link",{name:"Back",exact:true}).click();
+  await selected("Birthday");
+  pass("Free-only gallery, legacy price URLs, history, preview and editor return");
+ }
+ await page.goto(origin+"/templates");await page.getByRole("searchbox").waitFor();
  await page.getByRole("group",{name:"Event filters"}).getByRole("button",{name:"Wedding",exact:true}).click();
  const search=page.getByRole("searchbox",{name:"Search invitation templates"});await search.pressSequentially("Royal Heritage Celebration",{delay:1});assert.equal(await search.inputValue(),"Royal Heritage Celebration");await page.locator('[data-template-id="wedding-royal-7"]').waitFor();pass("Rapid occasion selection and search typing preserve both filters");await search.fill("");
  const favorite=page.getByRole("button",{name:/^Favorite /}).first();await favorite.waitFor({state:"visible"});await favorite.click();

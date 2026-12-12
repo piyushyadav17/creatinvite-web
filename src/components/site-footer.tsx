@@ -75,7 +75,7 @@ export default function SiteFooter() {
             <ul className="mt-gutter-md flex flex-col gap-gutter-md font-body text-body-md text-light-on-surface">
               <li>
                 <a
-                  href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}
+                  data-support-action="" href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}
                   className="flex items-center gap-gutter-md transition-colors duration-150 hover:text-champagne-gold"
                 >
                   <Phone aria-hidden="true" className="size-5 shrink-0 text-champagne-gold" />
@@ -84,7 +84,7 @@ export default function SiteFooter() {
               </li>
               <li>
                 <a
-                  href={`mailto:${CONTACT.email}`}
+                  data-support-action="" href={`mailto:${CONTACT.email}`}
                   className="flex items-center gap-gutter-md transition-colors duration-150 hover:text-champagne-gold"
                 >
                   <Mail aria-hidden="true" className="size-5 shrink-0 text-champagne-gold" />

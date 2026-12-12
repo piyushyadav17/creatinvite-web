@@ -1,4 +1,5 @@
 "use client";
+import { trackFunnel } from "@/lib/customer-funnel";
 import { useRef,useState,type FormEvent } from "react";
 import { completeCustomerProfile } from "./otp-actions";
 const INPUT="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-3 font-body text-body-md focus:border-champagne-gold focus:outline-none";
@@ -16,6 +17,7 @@ export default function ProfileForm({onComplete}:{onComplete:()=>void}) {
     try {
       const result=await completeCustomerProfile({firstName,lastName,mobile,gender});
       if(result.error){setError(result.error);return;}
+      trackFunnel("sign_up");
       onComplete();
     } catch {setError("Unable to save your profile. Please try again.");}
     finally {lock.current=false;setBusy(false);}

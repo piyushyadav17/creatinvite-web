@@ -1,4 +1,5 @@
 "use client";
+import { trackFunnel } from "@/lib/customer-funnel";
 
 import {useRouter} from "next/navigation";
 import {hasWorkingChanges} from "@/lib/confirm-new-design";
@@ -63,7 +64,7 @@ function TemplateSample({ template,galleryReturn }: { template: Template;gallery
         <div className="flex flex-wrap gap-gutter-sm">
           <Link
             href={`/create/details?template=${template.id}`}
-            onClick={async e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(hasWorkingChanges()&&!await confirm({title:"Start a new invitation?",description:"Your current working design will be replaced. Your saved copies remain available.",confirmLabel:"Start new design"}))return;startFromTemplate(template.id,template);router.push("/create/details?template="+encodeURIComponent(template.id));}}
+            onClick={async e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(hasWorkingChanges()&&!await confirm({title:"Start a new invitation?",description:"Your current working design will be replaced. Your saved copies remain available.",confirmLabel:"Start new design"}))return;startFromTemplate(template.id,template);trackFunnel("select_template");router.push("/create/details?template="+encodeURIComponent(template.id));}}
             className="inline-flex items-center justify-center rounded-full bg-light-primary px-gutter-lg py-3 font-label text-label-lg text-light-on-primary transition-colors hover:bg-light-primary-container"
           >
             Customize this template
@@ -134,6 +135,7 @@ function DraftPreview() {
         const anchor=document.createElement("a");anchor.download=fileNameFor(draft.names,format);anchor.href=dataUrl;document.body.appendChild(anchor);anchor.click();anchor.remove();
       }
 
+      trackFunnel("download_invitation");
       toast.success(`${format} invitation downloaded.`);
     } catch {
       toast.error("The download could not be prepared. Please try again.");
@@ -157,8 +159,8 @@ function DraftPreview() {
       const result=saved?await autosaveInvitation(id,state.draft,saved.updatedAt):await saveInvitation(id,state.draft);
       if(!result.item){toast.error(result.error||"Unable to save.");return;}
       useDraftStore.getState().setCloudSaved(result.item);
-      if(publish){const published=await publishInvitation(id);if(!published.slug){toast.error(published.error||"Unable to publish.");return;}useDraftStore.getState().setCloudSaved({...result.item,status:"published",slug:published.slug});toast.success("Invitation published.");}
-      else toast.success("Invitation saved to your account.");
+      if(publish){const published=await publishInvitation(id);if(!published.slug){toast.error(published.error||"Unable to publish.");return;}useDraftStore.getState().setCloudSaved({...result.item,status:"published",slug:published.slug});if(result.item.status!=="published"&&saved?.status!=="published")trackFunnel("publish_invitation");toast.success("Invitation published.");}
+      else {trackFunnel("save_invitation");toast.success("Invitation saved to your account.");}
     }catch{toast.error("Unable to save. Your working draft is still available.");}
     finally{saveLock.current=false;setSaving(false);}
   };
@@ -244,7 +246,7 @@ function DraftPreview() {
           </h2>
           <a
             href={whatsappUrl(message)!}
-            onClick={event => {if (!checkLimits()) event.preventDefault();}}
+            onClick={event => {if (!checkLimits()) event.preventDefault(); else trackFunnel("share_whatsapp");}}
             className="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary px-gutter-lg py-3 font-label text-label-lg text-light-on-primary transition-colors hover:bg-light-primary-container"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" /> Share text on WhatsApp

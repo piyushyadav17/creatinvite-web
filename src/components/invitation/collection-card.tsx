@@ -19,7 +19,8 @@ export default function CollectionCard({draft,template,compact,className,artwork
  const dark=type==="royal"||type==="dark";
  const artwork=(alt:string)=><Image src={template.image} alt={alt} width={600} height={240} unoptimized className={cn("w-full shrink-0 object-contain",compact?"max-h-24":"max-h-44")} />;
  const art=artwork(artworkAlt);
- const title=<h2 className={cn("max-w-full break-words text-balance leading-tight",draft.font==="sans"?"font-title":"font-headline",compact?"text-headline-md":draft.titleSize==="small"?"text-headline-sm":draft.titleSize==="large"?"text-5xl":"text-headline-lg",type==="minimal"&&"uppercase tracking-tight")}>{draft.names}</h2>;
+  const NameTag = compact || artworkAlt ? "p" : "h2";
+ const title=<NameTag className={cn("max-w-full break-words text-balance leading-tight",draft.font==="sans"?"font-title":"font-headline",compact?"text-headline-md":draft.titleSize==="small"?"text-headline-sm":draft.titleSize==="large"?"text-5xl":"text-headline-lg",type==="minimal"&&"uppercase tracking-tight")}>{draft.names}</NameTag>;
  return <article className={cn("flex w-full flex-col overflow-hidden p-2 shadow-paper",dark?look.surface:PAPER[draft.paper],look.surface,look.frame,look.shape,draft.borderStyle==="minimal"?"border-0":draft.borderStyle==="double"?"border-4 border-double":"border-2",className)}>
  <div className={cn("flex min-w-0 flex-1 flex-col gap-3 p-4",look.frame,look.shape,draft.borderStyle!=="minimal"&&"border",ALIGN[draft.align],compact?"justify-center":"min-h-[24rem] justify-center sm:p-8",variant===1&&"gap-5")}>
  {variant!==2&&type!=="minimal"&&art}

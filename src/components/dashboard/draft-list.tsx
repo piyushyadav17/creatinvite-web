@@ -1,4 +1,5 @@
 "use client";
+import { trackFunnel } from "@/lib/customer-funnel";
 import {useConfirmation} from "@/components/confirmation-provider";
 import Link from "next/link";
 import PublicLinkActions from "@/components/invitation/public-link-actions";
@@ -46,6 +47,8 @@ export default function DraftList(){
   try{
    const result=kind==="publish"?await publishInvitation(item.id):kind==="unpublish"?await unpublishInvitation(item.id):kind==="remove"?await deleteSavedInvitation(item.id,item.status==="published"):await saveInvitation(kind==="import"&&/^[0-9a-f-]{36}$/i.test(item.id)?item.id:crypto.randomUUID(),item.draft);
    if(result.error){toast.error(result.error);if(kind==="remove")await load(0,applied);return;}
+   if(kind==="publish"&&item.status!=="published")trackFunnel("publish_invitation");
+   if(kind==="import")trackFunnel("save_invitation");
    if(kind==="import"||kind==="remove")useDraftStore.getState().removeDraft(item.id);
    if(kind==="remove"&&useDraftStore.getState().cloudSaved?.id===item.id)useDraftStore.setState({cloudSaved:null});
    if(kind==="unpublish"&&useDraftStore.getState().cloudSaved?.id===item.id)useDraftStore.setState({cloudSaved:null});

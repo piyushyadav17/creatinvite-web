@@ -4,6 +4,10 @@ import path from "path";
 const nextConfig: NextConfig = {
   // Parent folder also has package-lock.json — keep Next rooted here
   outputFileTracingRoot: path.join(__dirname),
+  outputFileTracingIncludes: {
+    "/templates/*/og": ["./public/images/invite/luxe-v3/*.svg"],
+    "/occasions/*/og": ["./public/images/invite/luxe-v3/*.svg"],
+  },
   turbopack: {
     root: path.join(__dirname),
   },

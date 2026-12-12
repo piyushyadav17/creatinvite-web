@@ -26,6 +26,7 @@ export function LuxeCanvas({draft,template,children,compact=false,className,artw
  </article>;
 }
 export default function LuxeCard({draft,template,compact,className,artworkAlt=""}:{draft:InvitationDraft;template:Template;compact:boolean;className?:string;artworkAlt?:string}){
+  const NameTag = compact || artworkAlt ? "p" : "h2";
  const spec=luxeSpec(template.id), opts=draft.coverOptions;
  const blocks=opts?.blocks??[];
  const photo=opts?.photo&&draft.photos?.[0];
@@ -36,7 +37,7 @@ export default function LuxeCard({draft,template,compact,className,artworkAlt=""
   {custom("above")}
   {draft.heading&&<p className={cn("max-w-full whitespace-pre-wrap font-devanagari-serif leading-relaxed",compact?"text-[10px]":"text-xs sm:text-sm",spec.layout==="editorial"&&"tracking-[0.17em] uppercase")}>{draft.heading}</p>}
   {photo&&<Image src={"/api/invitation-photo/"+photo} alt="Celebration cover photo" width={500} height={500} unoptimized loading={compact?"lazy":"eager"} className={cn("w-[57%] max-w-36 border border-current/25 object-cover shadow-sm",PHOTO[opts?.photoShape??"arch"])}/>}
-  <h2 className={cn("max-w-full whitespace-pre-wrap break-words text-balance leading-[1.08]",draft.font==="sans"?"font-title":"font-headline",title,spec.layout==="editorial"&&"tracking-[-0.035em]")}>{draft.names}</h2>
+  <NameTag className={cn("max-w-full whitespace-pre-wrap break-words text-balance leading-[1.08]",draft.font==="sans"?"font-title":"font-headline",title,spec.layout==="editorial"&&"tracking-[-0.035em]")}>{draft.names}</NameTag>
   {divider}
   {draft.message&&<p className={cn("max-w-full whitespace-pre-wrap text-pretty font-body leading-relaxed",compact?"text-[10px]":"text-xs sm:text-sm")}>{draft.message}</p>}
   {draft.dateTime&&<p className={cn("max-w-full whitespace-pre-wrap font-title font-semibold leading-snug",compact?"text-xs":"text-sm sm:text-base")}>{draft.dateTime}</p>}

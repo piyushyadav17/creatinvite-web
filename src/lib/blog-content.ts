@@ -39,7 +39,7 @@ export const ARTICLES: BlogArticle[] = [
       "No. A published invitation opens in a web browser, while a downloaded image or PDF can be opened normally."
     ],
     "published": "2026-12-07",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   {
     "slug": "how-to-create-a-free-digital-invitation",
@@ -80,7 +80,7 @@ export const ARTICLES: BlogArticle[] = [
       "No. The currently available free features do not require a paid plan; future paid checkout is not launched."
     ],
     "published": "2026-12-07",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   {
     "slug": "send-invitations-on-whatsapp",
@@ -121,7 +121,7 @@ export const ARTICLES: BlogArticle[] = [
       "You can edit and republish an active invitation link. A previously sent image or PDF must be replaced with a new copy."
     ],
     "published": "2026-12-07",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   {
     "slug": "what-is-rsvp",
@@ -162,7 +162,7 @@ export const ARTICLES: BlogArticle[] = [
       "No. A delivered or read message does not establish attendance. RSVP is a guest's response to the invitation."
     ],
     "published": "2026-12-07",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   {
     "slug": "digital-wedding-invitation-guide",
@@ -203,7 +203,7 @@ export const ARTICLES: BlogArticle[] = [
       "Yes. You can enter either language or combine them in the editor. Full translated website interface coverage is separate from invitation text support."
     ],
     "published": "2026-12-07",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   {
     "slug": "birthday-invitation-card-guide",
@@ -244,7 +244,7 @@ export const ARTICLES: BlogArticle[] = [
       "No. Include the age only when it suits the celebration and the person is comfortable sharing it."
     ],
     "published": "2026-12-07",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   {
     "slug": "griha-pravesh-invitation-wording",
@@ -293,7 +293,7 @@ export const ARTICLES: BlogArticle[] = [
       "Yes. Use a Hindi blessing or heading and English practical details, or vice versa, according to your guests' preferences."
     ],
     "published": "2026-12-07",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   {
     "slug": "invitation-card-checklist",
@@ -334,7 +334,7 @@ export const ARTICLES: BlogArticle[] = [
       "No. Keep the main card concise and use a function schedule, extra page or personal message for supplementary instructions."
     ],
     "published": "2026-12-07",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   {
     "slug": "one-invitation-for-multiple-wedding-functions",
@@ -379,7 +379,7 @@ export const ARTICLES: BlogArticle[] = [
       "No. Anyone with the active public link can see its published schedule. Use separate invitations when different groups should receive different information."
     ],
     "published": "2026-12-09",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   {
     "slug": "digital-invitations-vs-printed-invitations",
@@ -424,7 +424,7 @@ export const ARTICLES: BlogArticle[] = [
       "No. The right format depends on your guests, the event and whether you need a physical keepsake, easy updates or guest responses. You can use both."
     ],
     "published": "2026-12-09",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   {
     "slug": "wedding-invitation-messages-for-whatsapp",
@@ -457,7 +457,7 @@ export const ARTICLES: BlogArticle[] = [
       "Yes. Include a short personal note with the downloaded card or published link."
     ],
     "published": "2026-12-10",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   {
     "slug": "hindi-wedding-card-matter",
@@ -490,7 +490,7 @@ export const ARTICLES: BlogArticle[] = [
       "Yes. Replace the sample wording with your own Hindi text in the editor."
     ],
     "published": "2026-12-10",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   {
     "slug": "engagement-invitation-wording",
@@ -523,7 +523,7 @@ export const ARTICLES: BlogArticle[] = [
       "Names, date, time, venue and a clear invitation from the hosts."
     ],
     "published": "2026-12-10",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   {
     "slug": "mehndi-invitation-quotes",
@@ -556,7 +556,7 @@ export const ARTICLES: BlogArticle[] = [
       "Add one only if the hosts have chosen a theme."
     ],
     "published": "2026-12-10",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   {
     "slug": "anniversary-invitation-wording",
@@ -589,7 +589,7 @@ export const ARTICLES: BlogArticle[] = [
       "Yes. Change names, milestone and event details to fit your celebration."
     ],
     "published": "2026-12-10",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   {
     "slug": "haldi-invitation-wording",
@@ -622,7 +622,7 @@ export const ARTICLES: BlogArticle[] = [
       "Yes. Add separate function details to a wedding invitation or create a separate Haldi card."
     ],
     "published": "2026-12-10",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   }
 ];
 export const BLOG_CATEGORIES = [...new Set(ARTICLES.map(a=>a.category))];

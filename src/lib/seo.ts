@@ -18,7 +18,7 @@ export function publicMetadata(title: string, description: string, path: string,
   return {
     title: { absolute: displayTitle }, description, alternates: { canonical: url },
     robots: { index: !IS_PREVIEW, follow: !IS_PREVIEW },
-    openGraph: { type: "website", title: displayTitle, description, url, siteName: BRAND, locale: "en_IN", images: [{ url: absolute(image), width: 1200, height: 630, alt: "CreateInvite digital invitation" }] },
+    openGraph: { type: "website", title: displayTitle, description, url, siteName: BRAND, locale: "en_IN", images: [{ url: absolute(image), width: 1200, height: 630, alt: image === "/og" ? "CreateInvite digital invitation" : title }] },
     twitter: { card: "summary_large_image", title: displayTitle, description, images: [absolute(image)] },
   };
 }

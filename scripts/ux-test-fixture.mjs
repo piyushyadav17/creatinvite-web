@@ -6,6 +6,7 @@ const user={id:userId,aud:"authenticated",role:"authenticated",email:"fictional@
 const token=[{alg:"HS256",typ:"JWT"},{sub:userId,role:"authenticated",aud:"authenticated",email:user.email,exp:4102444800,iat:1796774400}].map(x=>Buffer.from(JSON.stringify(x)).toString("base64url")).join(".")+".fixture-signature";
 let profileComplete=true,noFreeBirthday=false,publishCalls=0,saveCalls=0,failPublish=false,otpFail=false;
 let invitation=null;
+let catalogMode="active";
 let favorites=[];
 const slug="a".repeat(32);
 const rows=()=>templates.map((t,i)=>({id:t.id,name:t.name,tier:noFreeBirthday&&t.event==="birthday"?"Premium":t.tier,priceMinor:0,salePriceMinor:null,isActive:true,isFeatured:i<8,sortOrder:templates.length-i}));
@@ -20,6 +21,7 @@ createServer(async(req,res)=>{
  try{body=JSON.parse(body.raw||"{}");}catch{}
  const send=(value,status=200)=>{res.statusCode=status;res.end(JSON.stringify(value));};
  if(path==="/test/state"&&req.method==="POST"){
+  if("catalogMode" in body)catalogMode=body.catalogMode;
   if("profileComplete" in body)profileComplete=body.profileComplete;
   if("noFreeBirthday" in body)noFreeBirthday=body.noFreeBirthday;
   if("failPublish" in body)failPublish=body.failPublish;
@@ -28,7 +30,12 @@ createServer(async(req,res)=>{
   return send({ok:true});
  }
  if(path==="/test/state")return send({publishCalls,saveCalls,profileComplete,invitation});
- if(path==="/rest/v1/templates")return send(rows());
+ if(path==="/rest/v1/templates"){
+  if(catalogMode==="outage")return send({message:"Fictional catalog unavailable"},500);
+  if(catalogMode==="empty")return send([]);
+  if(catalogMode==="inactive")return send(rows().filter(t=>t.id!=="blush-rose-engagement"));
+  return send(rows());
+ }
  if(path==="/rest/v1/eventCategories")return send([...new Map(templates.map((t,i)=>[t.event,{id:t.event,name:t.eventLabel,description:"Fictional test occasion",sortOrder:i}])).values()]);
  if(path==="/auth/v1/otp")return otpFail?send({msg:"Test network failure"},503):send({});
  if(path==="/auth/v1/verify"){

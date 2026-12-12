@@ -10,10 +10,10 @@ export const OCCASION_CONTENT = {
   },
   "engagement": {
     "title": "Free Engagement & Roka Invitation Card Maker",
-    "intro": "Create an engagement invitation card for a ring ceremony or roka. Personalize your engagement invitation with couple names, family blessings and celebration details in Hindi or English.",
+    "intro": "Choose a free engagement or Roka card. Add both names, the ring ceremony time and a family message in English or Hindi, then download or share on WhatsApp.",
     "tip": "Include both names, ring ceremony timing, venue and whether a meal follows. Use the engagement invitation card maker for roka wording too; keep the invitation message personal.",
-    "example": "Join us as [names] begin their journey together at their ring ceremony.",
-    "hindi": "सगाई समारोह में आपकी सादर उपस्थिति अपेक्षित है।",
+    "example": "Please join the Sharma and Mehta families for Aditi and Kabir’s Roka on Sunday at noon at Rose Hall, Jaipur. Lunch will follow.",
+    "hindi": "अदिति और कबीर के रोका समारोह में आप सपरिवार आमंत्रित हैं। रविवार, दोपहर 12 बजे, रोज़ हॉल, जयपुर। समारोह के बाद भोजन रहेगा।",
     "question": "What should a roka card include?",
     "answer": "Both names, the host families, date, location and a contact for questions."
   },
@@ -55,10 +55,10 @@ export const OCCASION_CONTENT = {
   },
   "birthday": {
     "title": "Free Birthday Invitation Card Maker",
-    "intro": "Make a personalized birthday invitation card online for free, from a 1st birthday invitation card to a kids' party or milestone celebration. Write a birthday invitation card in Hindi or English; choose a photo-capable design if available.",
+    "intro": "Create a first birthday invitation, a kids’ party card or a milestone birthday invite. Add a name, party time and venue, then download it free.",
     "tip": "Include age if desired, party duration, location and whether parents should stay. For a birthday invitation card with photo, check that the selected design supports a photo before editing.",
-    "example": "Join us for cake, games and smiles as [name] celebrates turning [age]!",
-    "hindi": "जन्मदिन की खुशियों में आपका हार्दिक आमंत्रण है।",
+    "example": "Aarav turns one! Join us for cake and games on Sunday, 4–6 pm, at Garden Hall. Parents are welcome. Please reply by Friday.",
+    "hindi": "आरव के पहले जन्मदिन पर केक और खेलों के लिए सपरिवार पधारें। रविवार, शाम 4 से 6 बजे तक, गार्डन हॉल। कृपया शुक्रवार तक आने की सूचना दें।",
     "question": "Can I create a birthday card without signing in?",
     "answer": "You can start designing and preview or download available designs without signing in; account saving and publishing require sign-in."
   },
@@ -102,7 +102,7 @@ export const OCCASION_CONTENT = {
     "title": "Party Invitation Card Maker",
     "intro": "Create a party invitation card for a dinner, house party, kitty party or other gathering. Personalize a flexible design with date, time, venue and theme.",
     "tip": "Include start time, location, theme and whether guests need to bring anything. For a kitty party invitation card, add the host name and any dress or activity details.",
-    "example": "Let's get together for an evening of good company and celebration at [venue].",
+    "example": "Join us for a private dinner on Saturday at 8 pm. We’ll send the address when you confirm. Please let us know about any food allergies.",
     "hindi": "मिलन समारोह में आपका हार्दिक स्वागत है।",
     "question": "How do I share the invitation?",
     "answer": "Download a card to send in a chat, or sign in to publish and share a link."

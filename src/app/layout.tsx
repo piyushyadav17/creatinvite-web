@@ -49,11 +49,8 @@ export default function RootLayout({
       className="bg-light-surface"
     >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* App Router root layout applies this stylesheet to every route. Browser loading keeps builds independent of Google Fonts. */}
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Noto+Serif+Devanagari:wght@500;600;700&family=PT+Sans:wght@400;700&family=Spline+Sans+Mono:wght@500&display=swap" />
+        <link rel="preload" href="/fonts/pt-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/cormorant-latin-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body className="font-body antialiased">
         <DraftHydration />

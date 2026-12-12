@@ -7,6 +7,7 @@ import {useCloudFavorites} from "@/lib/use-cloud-favorites";
 import { Search, SlidersHorizontal, Heart, LayoutGrid, FileText } from "lucide-react";
 import Link from "next/link";
 import TemplateCard from "@/components/template-card";
+import { matchesTemplate } from "@/lib/template-search";
 import { curateTemplates } from "@/lib/template-curation";
 import { STYLES, TEMPLATE_EVENT_FILTERS, type EventId, type Template } from "@/lib/data";
 import { cn } from "@/lib/utils";
@@ -75,7 +76,7 @@ export default function TemplateGallery({ initialEvent, templates, restore=false
       if (tier !== "All" && t.tier !== tier) return false;
       if (style !== "All Styles" && !t.styles.includes(style)) return false;
       if (!q) return true;
-      return [t.name, t.eventLabel, t.heading, t.names, ...t.styles].join(" ").toLowerCase().includes(q);
+      return matchesTemplate(t, q);
     });
     const sorted = list.sort((a, b) =>
       sort === "newest" ? (b.sortOrder||0)-(a.sortOrder||0) || Number(Boolean(b.layout)) - Number(Boolean(a.layout)) || b.popularity - a.popularity : b.popularity - a.popularity,
@@ -85,10 +86,11 @@ export default function TemplateGallery({ initialEvent, templates, restore=false
     return curateTemplates(sorted);
   })();
 
-  const clearFilters = () => updateFilters({query:"",event:"all",style:"All Styles",sort:"newest",limit:12});
+  const clearFilters = () => updateFilters({query:"",event:window.location.pathname.startsWith("/occasions/")?initialEvent:"all",style:"All Styles",sort:"newest",limit:12});
 
   const savedTemplates=templates.filter(t=>favorites.ids.includes(t.id));
   const browserTemplates=favorites.mode==="account"?templates.filter(t=>favorites.localIds.includes(t.id)&&!favorites.ids.includes(t.id)):[];
+  const eventLabel = templates.find(t => t.event === event)?.eventLabel;
   const tabClass=(active:boolean)=>cn("flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-medium sm:flex-none sm:px-6",active?"bg-light-primary text-light-on-primary shadow-sm":"text-light-on-surface-variant hover:bg-gold-tint");
   const tabs=<nav aria-label="Template collection" className="flex flex-wrap items-center gap-2 rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest p-2">
     <button type="button" aria-pressed={!favoritesOnly} onClick={()=>updateFilters({favoritesOnly:false})} className={tabClass(!favoritesOnly)}><LayoutGrid className="size-4 shrink-0" aria-hidden="true"/>Browse templates</button>
@@ -112,9 +114,8 @@ export default function TemplateGallery({ initialEvent, templates, restore=false
     <div className="mt-section-sm flex flex-col gap-gutter-lg">
       {tabs}
       {favorites.mode==="error"&&<p role="status" className="text-sm text-light-error">Favorites unavailable. Refresh to retry.</p>}
-      <div><h2 className="font-headline text-headline-md">Explore new designs</h2><p className="mt-1 text-sm text-light-on-surface-variant">Saved templates are kept in their own collection above.</p></div>
+      <h2 className="font-headline text-headline-md">Explore new designs</h2>
       <p className="font-body text-body-sm text-light-on-surface-variant">{PAID_TEMPLATES_ENABLED?"Premium prices are for reference; paid checkout is not available yet.":"Every design is free to personalize and download."}</p>
-      {!favoritesOnly && !query.trim() && <p className="font-body text-body-sm text-light-on-surface-variant">Explore a curated selection of distinct styles. Choose an occasion or search for a specific design.</p>}
       <div className="flex flex-col gap-gutter-md md:flex-row md:items-center">
         <div className="relative flex-1">
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-light-on-surface-variant" aria-hidden="true" />
@@ -123,7 +124,7 @@ export default function TemplateGallery({ initialEvent, templates, restore=false
             maxLength={120}
             value={query}
             onChange={(e) => {setQuery(e.target.value);updateFilters({query:e.target.value,limit:12},true);}}
-            placeholder="Search wedding, haldi, floral, minimal, Hindi..."
+            placeholder="Search occasion, design or theme…"
             aria-label="Search invitation templates"
             className="w-full rounded-full border border-light-outline-variant bg-light-surface-container-lowest py-3 pl-11 pr-gutter-md font-body text-body-md placeholder:text-light-on-surface-variant/70 focus:border-champagne-gold focus:outline-none"
           />
@@ -168,7 +169,7 @@ export default function TemplateGallery({ initialEvent, templates, restore=false
       </p>
 
       {results.length > 0 ? (
-        <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 lg:grid-cols-3 [&>article]:[content-visibility:auto] [&>article]:[contain-intrinsic-size:auto_600px]">
           {results.slice(0,limit).map((template) => (
             <TemplateCard key={template.id} template={template} onPreview={rememberCurrentGallery} favorite={favorites.ids.includes(template.id)} favoriteBusy={favorites.busy} onFavorite={id=>void favorites.toggle(id)} />
           ))}
@@ -181,7 +182,9 @@ export default function TemplateGallery({ initialEvent, templates, restore=false
               <button type="button" onClick={() => updateFilters({event:"all",tier:"Free",query:"",style:"All Styles",limit:12})} className="min-h-11 rounded-full bg-light-primary px-5 text-light-on-primary">Browse free designs for all occasions</button>
               <button type="button" onClick={() => updateFilters({tier:"All",query:"",style:"All Styles",limit:12})} className="min-h-11 rounded-full border border-light-outline px-5">View all designs for this occasion</button>
             </div>
-          </> : <><p>No unsaved designs match these filters. Check Saved templates for designs you have already saved.</p><button type="button" onClick={clearFilters} className="mt-3 min-h-11 rounded-full bg-light-primary px-5 text-light-on-primary">Clear filters</button></>}
+          </> : <><p>No new designs match your search.</p>
+            {(savedTemplates.length + browserTemplates.length) > 0 && <button type="button" onClick={() => updateFilters({favoritesOnly:true})} className="block mx-auto min-h-11 underline">Check saved templates</button>}
+            <button type="button" onClick={() => updateFilters({query:"",style:"All Styles",tier:"All",limit:12})} className="mt-3 min-h-11 rounded-full bg-light-primary px-5 text-light-on-primary">Show all {eventLabel?.toLowerCase()} designs</button></>}
         </div>
       )}
       {results.length>limit&&<button type="button" className="self-center rounded-full border border-light-outline px-gutter-xl py-3 font-label text-label-md" onClick={()=>updateFilters({limit:limit+12})}>Show more templates</button>}

@@ -1,3 +1,4 @@
+import { PAID_TEMPLATES_ENABLED } from "@/lib/template-access";
 import Link from "next/link";
 import { Check, Crown, Paintbrush, Upload, Droplet, Layers, SlidersHorizontal, CirclePlay, Sparkles, ArrowRight } from "lucide-react";
 import { PRICING } from "@/lib/data";
@@ -8,9 +9,10 @@ const premiumIcons = [Crown, SlidersHorizontal, CirclePlay, Sparkles];
 
 export default function PricingPlans({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) {
   const Heading = headingLevel === 3 ? "h3" : "h2";
+  const plans = PAID_TEMPLATES_ENABLED ? PRICING : PRICING.filter(plan => !plan.badge);
   return (
-    <div data-pricing-plans className="grid min-w-0 items-stretch gap-5 lg:grid-cols-3 lg:gap-6">
-      {PRICING.map((plan) => {
+    <div data-pricing-plans className={cn("grid min-w-0 items-stretch gap-5 lg:gap-6", PAID_TEMPLATES_ENABLED ? "lg:grid-cols-3" : "mx-auto w-full max-w-xl")}>
+      {plans.map((plan) => {
         const available = !plan.badge;
         const featured = plan.featured;
         return (
@@ -29,7 +31,7 @@ export default function PricingPlans({ headingLevel = 2 }: { headingLevel?: 2 | 
                 <Heading className="font-headline text-3xl font-semibold leading-tight sm:text-4xl">{plan.name}</Heading>
                 {featured ? (
                   <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#dfc78c]/80 px-2.5 py-1 font-label text-[11px] font-semibold uppercase tracking-wide text-[#f8e5b2]">
-                    <Crown className="size-3.5" aria-hidden="true" /> Featured
+                    <Crown className="size-3.5" aria-hidden="true" /> {available ? "Available now" : "Featured"}
                   </span>
                 ) : (
                   <span className="shrink-0 whitespace-nowrap rounded-full bg-[#eee5d5] px-3 py-1 font-label text-xs font-semibold text-[#6b5634]">

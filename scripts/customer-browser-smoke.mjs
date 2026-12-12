@@ -59,7 +59,7 @@ try{
   await free.getByText("Publish links and manage RSVP (sign-in required)",{exact:true}).waitFor();
   await free.getByText("Download PNG, JPG and PDF",{exact:true}).waitFor();
   assert.equal(await plans.filter({has:page.getByRole("heading",{name:"Personal",exact:true})}).getByText("Digital sharing",{exact:true}).count(),0);
-  assert.equal(await page.getByText("Paid plan checkout",{exact:true}).count(),1);
+  assert.equal(await page.getByText("Paid plan checkout",{exact:true}).count(),path==="/pricing"?1:0);
  }
  console.log("Free feature availability and paid-plan messaging passed");
  for (const width of [320,390,768,1024,1440,1920]) {
@@ -68,15 +68,16 @@ try{
    await open(path);
    const plans=page.locator("[data-pricing-plans]");
    const cards=plans.locator("[data-pricing-plan]");
-   assert.equal(await cards.count(),3);
+   assert.equal(await cards.count(),1);
+   assert.equal(await cards.first().getAttribute("data-pricing-plan"),"Free");
    assert.equal(await cards.first().getByRole("link",{name:"Start for Free"}).getAttribute("href"),"/create");
-   assert.equal(await plans.getByRole("button",{name:/coming soon/i}).count(),2);
-   for(const button of await plans.getByRole("button",{name:/coming soon/i}).all())assert(await button.isDisabled());
-   const boxes=await cards.evaluateAll(nodes=>nodes.map(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,height:r.height,bottom:r.bottom};}));
-   if(width>=1024){
-    assert(Math.max(...boxes.map(b=>b.y))-Math.min(...boxes.map(b=>b.y))<2,"Pricing card top alignment");
-    assert(Math.max(...boxes.map(b=>b.bottom))-Math.min(...boxes.map(b=>b.bottom))<2,"Pricing card bottom alignment");
-   }else assert(boxes[1].y>=boxes[0].bottom&&boxes[2].y>=boxes[1].bottom,"Mobile cards stack");
+   assert.equal(await plans.getByRole("button").count(),0);
+   await noOverflow("Free plan "+path+" @"+width);
+   if(path==="/"){
+    assert.equal(await page.locator("[data-plan-comparison]").count(),0);
+    continue;
+   }
+   await page.locator("summary").filter({hasText:"Compare free features"}).click();
    const comparison=page.locator("[data-plan-comparison]");
    assert.equal(await comparison.locator("tbody tr").count(),7);
    assert.equal(await comparison.getByText("Available",{exact:true}).count(),6);
@@ -87,7 +88,7 @@ try{
    await noOverflow("Premium pricing "+path+" @"+width);
   }
  }
- console.log("Premium pricing cards, aligned layout, checkout states and responsive comparison passed");
+ console.log("Free-only pricing, no checkout and responsive planned feature comparison passed");
  // Public browsing should not repeat the same artwork/layout/palette family.
  await page.setViewportSize({width:1440,height:900});await open("/");
  async function uniqueFamilies(scope,label){
@@ -113,6 +114,21 @@ try{
   }
   throw new Error("Gallery pagination did not finish");
  }
+ const finder=page.getByRole("searchbox",{name:"Search invitation templates"});
+ for(const [term,design] of [
+   ["ring ceremony","blush-rose-engagement"], ["रोका","blush-rose-engagement"],
+   ["kids","birthday-kids-5"], ["first birthday","birthday-kids-6"],
+   ["1st birthday","birthday-kids-5"], ["पहला जन्मदिन","birthday-kids-5"],
+   ["giraffe","birthday-kids-5"], ["griha pravesh","griha-pravesh-blessing"],
+ ]){
+   await finder.fill(term);
+   await page.locator('[data-template-id="'+design+'"]').waitFor({state:"visible"});
+   if(term.includes("birthday"))assert.equal(await page.locator('[data-template-id="ivory-milestone-soiree"]').count(),0);
+ }
+ await finder.fill("fictional-nonexistent-design");
+ await page.getByRole("button",{name:"Show all designs",exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector('input[type=search]')?.value==="");
+ console.log("Occasion aliases, milestone separation, artwork and empty search recovery passed");
  await loadAllTemplates();
  await uniqueFamilies(page.locator("main"),"All occasions");
  for(const label of ["Wedding","Birthday","Haldi","Mehendi","Engagement","Anniversary","Baby Shower","Housewarming","Festivals","Party","Sangeet","Reception","Other Events"]){
@@ -135,11 +151,12 @@ try{
  await page.getByRole("button",{name:"Open menu"}).click();
  await page.getByRole("button",{name:"Invitations",exact:true}).click();
  await page.locator("#mobile-invitations-menu").waitFor({state:"visible"});
+ assert.equal(await page.locator('#mobile-invitations-menu a[href="/occasions/engagement"]').count(),1);
  await page.keyboard.press("Escape");
  await page.locator("#mobile-invitations-menu").waitFor({state:"hidden"});
  await page.keyboard.press("Escape");
  await page.locator("#mobile-site-menu").waitFor({state:"hidden"});
- await page.locator('#categories a[href="/templates?event=wedding"]').click();
+ await page.locator('#categories a[href="/occasions/wedding"]').click();
  await page.locator("#templates button").filter({hasText:/^Wedding$/}).waitFor({state:"visible"});
  assert.equal(await page.locator("#templates button").filter({hasText:/^Wedding$/}).getAttribute("aria-pressed"),"true");
  await page.locator("#faq summary").first().click();

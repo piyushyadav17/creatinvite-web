@@ -4,7 +4,7 @@ import Link from "next/link";
 import {useRouter} from "next/navigation";
 import {useConfirmation} from "@/components/confirmation-provider";
 import {hasWorkingChanges} from "@/lib/confirm-new-design";
-import {trackPublicFunnel} from "@/lib/customer-funnel";
+import {trackFunnel} from "@/lib/customer-funnel";
 import {priceLabel} from "@/lib/catalog-meta";
 import { Heart } from "lucide-react";
 import InvitationCard from "@/components/invitation-card";
@@ -59,14 +59,14 @@ export default function TemplateCard({ template, favorite, onFavorite, favoriteB
       </div>
       <div className="mt-auto grid grid-cols-1 gap-2 sm:grid-cols-2">
         <Link
-          href={`/preview?template=${template.id}${onPreview?"&return=gallery":""}`} onClick={()=>{onPreview?.();trackPublicFunnel("template_preview")}}
+          href={`/preview?template=${template.id}${onPreview?"&return=gallery":""}`} onClick={()=>{onPreview?.();trackFunnel("template_preview")}}
           className="flex min-h-11 flex-1 items-center justify-center rounded-full border border-light-outline px-gutter-md py-2.5 text-center font-label text-label-md text-light-on-surface transition-colors duration-150 hover:bg-light-surface-container-low"
         >
           Preview
         </Link>
         <Link
           href={`/create/details?template=${template.id}`}
-          onClick={async e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(hasWorkingChanges()&&!await confirm({title:"Start a new invitation?",description:"Your current working design will be replaced. Saved account and device copies will stay available.",confirmLabel:"Start new design"}))return;onPreview?.();trackPublicFunnel("invitation_create");startFromTemplate(template.id,template);router.push("/create/details?template="+encodeURIComponent(template.id));}}
+          onClick={async e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(hasWorkingChanges()&&!await confirm({title:"Start a new invitation?",description:"Your current working design will be replaced. Saved account and device copies will stay available.",confirmLabel:"Start new design"}))return;onPreview?.();startFromTemplate(template.id,template);trackFunnel("select_template");router.push("/create/details?template="+encodeURIComponent(template.id));}}
           className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-light-primary px-gutter-md py-2.5 text-center font-label text-label-md text-light-on-primary transition-colors duration-150 hover:bg-light-primary-container"
         >
           Use design

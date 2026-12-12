@@ -1,3 +1,4 @@
+import { occasionGuide } from "@/lib/design-guides";
 import {cache} from "react";
 import JsonLd from "@/components/seo/json-ld";
 import type { Metadata } from "next";
@@ -17,7 +18,7 @@ export async function generateMetadata({params,searchParams}:Props):Promise<Meta
   const {event}=await params;
   if(!isOccasionSlug(event))return {title:"Occasion not found",robots:{index:false,follow:false}};
   const item=OCCASION_CONTENT[event];
-  const meta=publicMetadata(item.title,item.intro,"/occasions/"+event);
+  const meta=publicMetadata(item.title,item.intro,"/occasions/"+event,"/occasions/"+event+"/og");
   const catalog=await catalogForPage().catch(()=>[]);
   if((await searchParams).favorites==="1")return {...meta,robots:{index:false,follow:false}};
   return catalog.some(t=>t.event===event)?meta:{...meta,robots:{index:false,follow:true}};
@@ -26,13 +27,16 @@ export default async function OccasionPage({params}:Props){
   const {event}=await params;if(!isOccasionSlug(event))notFound();
   const item=OCCASION_CONTENT[event];
   const catalog=await catalogForPage().catch(()=>null);
+  const guide=occasionGuide(event);
   const templates=catalog?.filter(t=>t.event===event);
   return <><SiteHeader/><main className="mx-auto max-w-7xl px-gutter-md py-section-sm lg:px-gutter-xl">
     <Breadcrumbs items={[{name:"Home",path:"/"},{name:"Templates",path:"/templates"},{name:item.title,path:"/occasions/"+event}]}/>
     <h1 className="font-display text-display-md-mobile text-balance lg:text-display-md">{item.title}</h1>
     <p className="mt-3 max-w-2xl font-body text-body-lg">{item.intro}</p>
-    <Link href={"/templates?event="+event} className="mt-5 inline-flex min-h-12 items-center rounded-full bg-light-primary px-6 text-light-on-primary">Browse designs</Link>
-    {templates?<TemplateGallery initialEvent={event} templates={templates}/>:<p role="alert" className="mt-6">Designs are temporarily unavailable. Please try again.</p>}
+    <div className="flex flex-wrap items-baseline gap-x-5"><Link href="#designs" className="mt-5 inline-flex min-h-12 items-center rounded-full bg-light-primary px-6 text-light-on-primary">Browse designs</Link>
+    {guide && <Link href={"/blog/"+guide.slug} className="inline-flex min-h-11 items-center text-sm font-medium text-light-tertiary underline underline-offset-4">{guide.title}</Link>}</div>
+    <div id="designs" className="scroll-mt-24">
+    {templates?<TemplateGallery initialEvent={event} templates={templates}/>:<p role="alert" className="mt-6">Designs are temporarily unavailable. Please try again.</p>}</div>
     {!!templates?.length&&<section className="mt-8"><h2 className="font-headline text-headline-md">Explore individual designs</h2><ul className="mt-3 flex flex-wrap gap-2">{indexableTemplates(templates).map(t=><li key={t.id}><Link href={"/templates/"+t.id} className="inline-flex min-h-11 items-center rounded-full border border-light-outline-variant px-4 text-sm underline-offset-4 hover:underline">{t.name}</Link></li>)}</ul></section>}
     <section className="mt-10 max-w-3xl space-y-4 font-body text-body-md">
       <h2 className="font-headline text-headline-md">What should the invitation include?</h2><p>{item.tip}</p>

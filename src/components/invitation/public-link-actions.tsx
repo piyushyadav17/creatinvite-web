@@ -1,4 +1,5 @@
 "use client";
+import { trackFunnel } from "@/lib/customer-funnel";
 
 import {useState} from "react";
 import {toast} from "sonner";
@@ -21,8 +22,8 @@ export default function PublicLinkActions({slug}:{slug:string}) {
     <label className="text-sm">Personal message (optional)<textarea maxLength={1000} value={message} onChange={e => setMessage(e.target.value)} placeholder="Write your own invitation message" className="mt-1 block w-full rounded-lg border px-3 py-2" rows={2}/></label>
     <div className="flex flex-wrap gap-2">
       <a className={btn} href={url} target="_blank" rel="noopener noreferrer">Open link</a>
-      <CopyTextButton text={url} label="Copy link" success="Link copied." className={btn} />
-      <a className={btn} href={destination || undefined} aria-disabled={!destination} onClick={e => {if(!destination)e.preventDefault();}}>WhatsApp</a>
+      <CopyTextButton onCopied={()=>trackFunnel("copy_invitation_link")} text={url} label="Copy link" success="Link copied." className={btn} />
+      <a className={btn} href={destination || undefined} aria-disabled={!destination} onClick={e => {if(!destination)e.preventDefault();else trackFunnel("share_whatsapp");}}>WhatsApp</a>
       <CopyTextButton text={text} className={btn} />
       <button type="button" className={btn} onClick={async () => {
         try {

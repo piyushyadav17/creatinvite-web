@@ -50,7 +50,7 @@ export function Logo() {
         className="size-12 shrink-0 object-contain"
       />
       <span className="font-headline text-headline-sm tracking-tight text-light-on-surface">
-        CreateInvite<span className="text-champagne-gold">.in</span>
+        CreateInvite<span className="text-light-tertiary">.in</span>
       </span>
     </Link>
   );
@@ -71,7 +71,7 @@ function InvitationLinks({onSelect,available}:{onSelect:()=>void;available:Avail
           <ul className="flex flex-col gap-0.5">
             {group.items.map(item => (
               <li key={item.id}>
-                <Link href={`/templates?event=${item.id}`} onClick={onSelect} className="flex min-h-11 items-center rounded-lg px-3 py-2 font-body text-body-md text-light-on-surface transition-colors hover:bg-gold-tint focus-visible:outline-2 focus-visible:outline-light-tertiary">
+                <Link href={item.id.startsWith("custom-") ? "/templates?event="+encodeURIComponent(item.id) : "/occasions/"+item.id} onClick={onSelect} className="flex min-h-11 items-center rounded-lg px-3 py-2 font-body text-body-md text-light-on-surface transition-colors hover:bg-gold-tint focus-visible:outline-2 focus-visible:outline-light-tertiary">
                   {item.label}
                 </Link>
               </li>

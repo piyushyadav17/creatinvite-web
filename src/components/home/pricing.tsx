@@ -1,4 +1,4 @@
-import FeatureComparison from "@/components/pricing/feature-comparison";
+import Link from "next/link";
 import PricingPlans from "@/components/pricing/pricing-plans";
 
 export default function HomePricing() {
@@ -8,18 +8,18 @@ export default function HomePricing() {
         <div className="mx-auto flex max-w-2xl flex-col gap-3 text-center">
           <div className="flex items-center justify-center gap-3">
             <span className="h-px w-8 bg-champagne-gold sm:w-12" aria-hidden="true" />
-            <span className="font-label text-label-sm uppercase tracking-widest text-light-tertiary">Transparent Plans</span>
+            <span className="font-label text-label-sm uppercase tracking-widest text-light-tertiary">Pricing</span>
             <span className="h-px w-8 bg-champagne-gold sm:w-12" aria-hidden="true" />
           </div>
           <h2 className="font-display text-display-md-mobile text-balance text-light-on-surface lg:text-display-md">
-            Simple, Transparent Plans
+            Every design is free
           </h2>
           <p className="text-pretty font-body text-body-md text-light-on-surface-variant">
-            Start creating for free today. Finalized Personal and Premium pricing will be announced soon.
+            Download without an account. Sign in to save your invitation, publish a link and manage replies.
           </p>
         </div>
         <PricingPlans headingLevel={3} />
-        <FeatureComparison />
+        <Link href="/pricing" className="self-center font-label underline underline-offset-4">See what’s included</Link>
       </div>
     </section>
   );

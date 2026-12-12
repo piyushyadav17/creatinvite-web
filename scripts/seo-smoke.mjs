@@ -42,16 +42,26 @@ try{
  assert(robots.includes("Sitemap: "+canonical+"/sitemap.xml"));
  for(const bot of ["OAI-SearchBot","PerplexityBot","GPTBot","Google-Extended"])assert(robots.includes(bot),bot);
  const llms=await req.get(origin+"/llms.txt");assert.equal(llms.status(),200);assert((await llms.text()).includes("CreateInvite"));
+ const incoming=new Map();
  const titles=new Set(),descriptions=new Set(),ogPaths=new Set();let structured=0;
  for(const url of urls){
   assert(url.startsWith(canonical+"/"));const path=new URL(url).pathname;assert(!/^\/(admin|account|dashboard|i|create|editor|preview|support|login)(\/|$)/.test(path));
   const response=await page.goto(origin+path,{waitUntil:"domcontentloaded"});assert.equal(response.status(),200,path);
+  const links=await page.locator("a[href]").evaluateAll(nodes=>nodes.map(a=>a.getAttribute("href")));
+  for(const target of new Set(links)){
+    if(!target.startsWith("/") || target===path)continue;
+    if(!incoming.has(target))incoming.set(target,new Set());
+    incoming.get(target).add(path);
+  }
+  if(path.startsWith("/blog/"))assert(links.some(h=>h.startsWith("/templates/")),path+" includes a real design");
+  if(path.startsWith("/occasions/"))assert(links.some(h=>h.startsWith("/blog/")),path+" links to its guide");
   const title=await page.title(),description=await page.locator('meta[name="description"]').getAttribute("content");
   assert(title&&description,path+" title & description");assert(!titles.has(title),"Duplicate title "+title);titles.add(title);assert(!descriptions.has(description),"Duplicate description "+path);descriptions.add(description);
   assert.equal(new URL(await page.locator('link[rel="canonical"]').getAttribute("href")).href,url,path+" canonical");
   assert(!/noindex/i.test(await page.locator('meta[name="robots"]').getAttribute("content")||""),path+" indexable");
   assert.equal(new URL(await page.locator('meta[property="og:url"]').getAttribute("content")).href,url);
   const image=await page.locator('meta[property="og:image"]').first().getAttribute("content");assert(image?.startsWith(canonical+"/"));ogPaths.add(new URL(image).pathname);
+  if(/^\/(templates|occasions)\//.test(path))assert.equal(image,canonical+path+"/og");
   assert.equal(await page.locator('meta[name="twitter:card"]').getAttribute("content"),"summary_large_image");
   assert.equal(await page.locator("h1").count(),1,path+" has one H1");
   if(artworkByPage.has(url)){
@@ -72,6 +82,9 @@ try{
   const scripts=await page.locator('script[type="application/ld+json"]').allTextContents();for(const s of scripts){const schema=JSON.parse(s);assert(schema["@context"]&&schema["@type"]);structured++;}
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),path+" mobile overflow");
  }
+ const weak=urls.map(url=>new URL(url).pathname).filter(path=>/^\/(templates|blog)\//.test(path)&&(incoming.get(path)?.size||0)<2);
+ assert.deepEqual(weak,[],"Designs and guides need two distinct referring pages");
+ console.log("Every guide and design has at least two referring sitemap pages");
  for(const artwork of new Set(artworkByPage.values())){
   const response=await req.get(origin+new URL(artwork).pathname);
   assert.equal(response.status(),200,artwork+" crawlable");

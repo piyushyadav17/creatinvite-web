@@ -1,6 +1,55 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@font-face {
+  font-family: "PT Sans";
+  src: url("/fonts/pt-sans-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PT Sans";
+  src: url("/fonts/pt-sans-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant";
+  src: url("/fonts/cormorant-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant";
+  src: url("/fonts/cormorant-latin-wght-italic.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Serif Devanagari";
+  src: url("/fonts/noto-serif-devanagari-devanagari-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+1CD0-1CFF, U+200C-200D, U+20B9, U+25CC, U+A8E0-A8FF;
+}
+
+@font-face {
+  font-family: "Spline Sans Mono";
+  src: url("/fonts/spline-sans-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --font-cormorant: "Cormorant";
   --font-pt-sans: "PT Sans";
@@ -62,10 +111,10 @@
 
   --font-display: var(--font-cormorant), "Noto Serif Devanagari", serif;
   --font-headline: var(--font-cormorant), "Noto Serif Devanagari", serif;
-  --font-title: var(--font-pt-sans), "Noto Sans Devanagari", sans-serif;
-  --font-body: var(--font-pt-sans), "Noto Sans Devanagari", sans-serif;
-  --font-label: var(--font-pt-sans), "Noto Sans Devanagari", sans-serif;
-  --font-sans: var(--font-pt-sans), "Noto Sans Devanagari", sans-serif;
+  --font-title: var(--font-pt-sans), "Noto Serif Devanagari", sans-serif;
+  --font-body: var(--font-pt-sans), "Noto Serif Devanagari", sans-serif;
+  --font-label: var(--font-pt-sans), "Noto Serif Devanagari", sans-serif;
+  --font-sans: var(--font-pt-sans), "Noto Serif Devanagari", sans-serif;
   --font-mono: var(--font-spline-mono), monospace;
 
   --text-display-lg: 56px;
@@ -160,7 +209,7 @@ body {
 }
 
 .font-devanagari-sans {
-  font-family: var(--font-pt-sans), "Noto Sans Devanagari", sans-serif;
+  font-family: var(--font-pt-sans), "Noto Serif Devanagari", sans-serif;
 }
 
 .stamp-card {

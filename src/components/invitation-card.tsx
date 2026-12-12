@@ -35,6 +35,7 @@ export default function InvitationCard({
   if (draft.designVersion === 3 && !template.id.startsWith("custom-")) return <LuxeCard draft={draft} template={template} compact={compact} className={className} artworkAlt={artworkAlt}/>;
   if (draft.designVersion === 2 && !template.id.startsWith("custom-")) return <SignatureCard draft={draft} template={template} compact={compact} className={className} artworkAlt={artworkAlt}/>;
   if (template.layout) return <CollectionCard draft={draft} template={template} compact={compact} className={className} artworkAlt={artworkAlt}/>;
+  const NameTag = compact || artworkAlt ? "p" : "h2";
   const theme = THEME_STYLES[template.theme];
   const dark = template.theme === "night";
   const fontClass = draft.font === "serif" ? "font-headline" : "font-title";
@@ -72,7 +73,7 @@ export default function InvitationCard({
         <span className={cn("font-devanagari-serif text-title-lg", theme.accent)}>
           {draft.heading}
         </span>
-        <h2
+        <NameTag
           className={cn(
             fontClass,
             "text-balance leading-tight",
@@ -81,7 +82,7 @@ export default function InvitationCard({
           )}
         >
           {draft.names}
-        </h2>
+        </NameTag>
         <div className={cn("w-16 border-t", theme.frame)} />
         <p className={cn("font-body text-body-sm whitespace-pre-wrap text-pretty", theme.muted)}>
           {draft.message}

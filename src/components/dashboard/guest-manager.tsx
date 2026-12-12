@@ -1,4 +1,5 @@
 "use client";
+import { trackFunnel } from "@/lib/customer-funnel";
 import {useConfirmation} from "@/components/confirmation-provider";
 import {useState,useRef} from "react";
 import {useRouter} from "next/navigation";
@@ -15,7 +16,7 @@ export default function GuestManager({invitationId,slug,guests,responses,views}:
  const [form,setForm]=useState(blank),[editing,setEditing]=useState<string|undefined>(),[busy,setBusy]=useState(false),[query,setQuery]=useState("");
  const map=new Map(responses.map(r=>[r.guestId,r]));
  const url=(g:Guest)=>window.location.origin+"/i/"+slug+"#rsvp="+g.responseToken;
- async function submit(e:React.FormEvent){e.preventDefault();if(lock.current)return;lock.current=true;setBusy(true);try{const result=await saveGuest({...form,invitationId,id:editing});if(result.error)toast.error(result.error);else{toast.success("Guest saved.");setForm(blank);setEditing(undefined);router.refresh();}}catch{toast.error("Unable to save guest.");}finally{lock.current=false;setBusy(false);}}
+ async function submit(e:React.FormEvent){e.preventDefault();if(lock.current)return;lock.current=true;setBusy(true);try{const result=await saveGuest({...form,invitationId,id:editing});if(result.error)toast.error(result.error);else{if(!editing)trackFunnel("add_guest");toast.success("Guest saved.");setForm(blank);setEditing(undefined);router.refresh();}}catch{toast.error("Unable to save guest.");}finally{lock.current=false;setBusy(false);}}
  async function remove(g:Guest){if(lock.current||!await confirm({title:"Remove guest?",description:"This removes the guest and their RSVP response from your invitation.",confirmLabel:"Remove guest",danger:true}))return;if(lock.current)return;lock.current=true;setBusy(true);try{const res=await deleteGuest(invitationId,g.id);if(res.error)toast.error(res.error);else{toast.success("Guest removed.");router.refresh();}}catch{toast.error("Unable to remove guest.");}finally{lock.current=false;setBusy(false);}}
  const stats=[["Guests",guests.length],["Accepted",responses.filter(r=>r.status==="accepted").length],["Declined",responses.filter(r=>r.status==="declined").length],["Maybe",responses.filter(r=>r.status==="maybe").length],["Pending",guests.length-responses.filter(r=>r.status!=="pending").length],["Confirmed attendees",responses.filter(r=>r.status==="accepted").reduce((s,r)=>s+r.attendeeCount,0)],["Views · last 30 recorded days",views.reduce((s,r)=>s+Number(r.views),0)]];
  return <div className="flex flex-col gap-5"><div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{stats.map(([name,count])=><article key={name} className="rounded-xl border border-light-outline-variant p-3"><p className="text-sm">{name}</p><p className="font-headline text-headline-lg">{count}</p></article>)}</div>

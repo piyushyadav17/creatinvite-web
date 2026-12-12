@@ -4,7 +4,7 @@ import {useRef, useState} from "react";
 import {toast} from "sonner";
 import ActionDialog from "@/components/ui/action-dialog";
 
-export default function CopyTextButton({text,label="Copy message",success="Message copied.",className}:{text:string;label?:string;success?:string;className:string}) {
+export default function CopyTextButton({text,label="Copy message",success="Message copied.",className,onCopied}:{onCopied?:()=>void;text:string;label?:string;success?:string;className:string}) {
   const [manual,setManual] = useState(false);
   const lock = useRef(false);
   async function copy() {
@@ -13,6 +13,7 @@ export default function CopyTextButton({text,label="Copy message",success="Messa
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(text);
+      onCopied?.();
       toast.success(success);
     } catch {
       setManual(true);

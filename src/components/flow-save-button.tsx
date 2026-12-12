@@ -1,4 +1,5 @@
 "use client";
+import { trackFunnel } from "@/lib/customer-funnel";
 import {useConfirmation} from "@/components/confirmation-provider";
 import {useRef,useState,useEffect} from "react";
 import {toast} from "sonner";
@@ -54,6 +55,7 @@ export default function FlowSaveButton({initialStatus,enableAutosave=false}:{ini
   const revision=s.cloudSaved?.id===id?s.cloudSaved:null;
   const result=revision?await autosaveInvitation(id,s.draft,revision.updatedAt):await saveInvitation(id,s.draft);
   if(!result.item){setAutoEnabled(false);setAutoMessage(result.error||"Unable to save invitation. Your working design is safe.");toast.error(result.error||"Unable to save invitation.");return;}
+  trackFunnel("save_invitation");
   if(useDraftStore.getState().activeDraftId===id)useDraftStore.getState().setCloudSaved(result.item);setAutoMessage("");setAutoEnabled(true);toast.success("Invitation saved to your account.");
  }
  async function run(verified=false){

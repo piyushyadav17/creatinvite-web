@@ -18,11 +18,15 @@ export default function PricingPage() {
             Simple, honest pricing
           </h1>
           <p className="mt-gutter-sm font-body text-body-lg text-light-on-surface-variant">
-            Check the current digital invitation card price: available creation and download features are free. Premium plans are on the way.
+            All current designs are free to personalize and download. Sign in for link sharing and RSVPs. No payment is required.
           </p>
         </div>
         <div className="mt-section-sm"><PricingPlans /></div>
-        <FeatureComparison />
+        <details className="mx-auto mt-8">
+          <summary className="cursor-pointer text-center font-label text-light-tertiary underline underline-offset-4">Compare free features with planned options</summary>
+          <p className="mt-4 text-center">Personal and Premium are planned. Paid checkout is unavailable.</p>
+          <FeatureComparison />
+        </details>
         <FaqSection />
       </main>
       <SiteFooter />

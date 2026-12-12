@@ -56,7 +56,7 @@ export default function RecentInvitations(){
   window.addEventListener("storage",load);
   window.addEventListener("createinvite-invitations-changed",load);
   window.addEventListener("createinvite-auth-changed",load);
-  return ()=>{active=false;++version.current;if(timer!==undefined)window.clearTimeout(timer);subscription?.unsubscribe();window.removeEventListener("focus",load);window.removeEventListener("storage",load);window.removeEventListener("createinvite-invitations-changed",load);window.removeEventListener("createinvite-auth-changed",load);};
+  return ()=>{active=false;if(timer!==undefined)window.clearTimeout(timer);subscription?.unsubscribe();window.removeEventListener("focus",load);window.removeEventListener("storage",load);window.removeEventListener("createinvite-invitations-changed",load);window.removeEventListener("createinvite-auth-changed",load);};
  },[]);
  async function resume(item:SavedInvitation){
   if(!hydrated||!ownerId.current||deleteLock.current)return;
