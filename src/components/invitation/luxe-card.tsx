@@ -10,16 +10,16 @@ const TONE={auto:"",ink:"text-[#242024]",white:"text-white",burgundy:"text-[#722
 const TINT={none:"",ivory:"bg-[#fff9ed]/95",blush:"bg-[#fbe7e8]/95",sage:"bg-[#e6efdf]/95",gold:"bg-[#fff0c9]/95"};
 const ALIGN={left:"items-start text-left",center:"items-center text-center",right:"items-end text-right"};
 const POS={center:"justify-center",upper:"justify-start",lower:"justify-end"};
-const PHOTO={arch:"rounded-t-[50%] rounded-b-md",circle:"rounded-full",rectangle:"rounded-md"};
+const PHOTO={arch:"aspect-[4/5] rounded-t-[50%] rounded-b-md",circle:"aspect-square rounded-full",rectangle:"aspect-[4/3] rounded-md"};
 const BLOCK_SIZE={small:"text-xs",medium:"text-sm",large:"text-xl"};
 export function LuxeCanvas({draft,template,children,compact=false,className,artworkAlt="",secondary=false}:{draft:InvitationDraft;template:Template;children:ReactNode;compact?:boolean;className?:string;artworkAlt?:string;secondary?:boolean}){
  const spec=luxeSpec(template.id),opts=draft.coverOptions;
  const tint=opts?.paperTint??"none";
  const ink=opts?.textTone&&opts.textTone!=="auto"?TONE[opts.textTone]:tint!=="none"?"text-[#47352f]":INK[spec.palette];
- return <article data-design-version="3" data-artwork-family={spec.family} className={cn("relative isolate grid aspect-[2/3] w-full min-w-0 overflow-hidden rounded-[3px] bg-[#faf1e5] shadow-paper",ink,className)}>
+ return <article data-design-version="3" data-artwork-family={spec.family} className={cn("relative isolate grid w-full min-w-0 overflow-hidden rounded-[3px] before:aspect-[2/3] before:w-full before:[grid-area:1/1] before:content-[''] bg-[#faf1e5] shadow-paper",ink,className)}>
   <Image src={luxeArtworkPath(template.id)} alt={artworkAlt} width={800} height={1200} unoptimized loading={compact?"lazy":"eager"} className="pointer-events-none absolute inset-0 -z-10 h-full w-full select-none object-fill"/>
-  <div className={cn("relative flex min-h-0 min-w-0 flex-col [overflow-wrap:anywhere] px-[15%] pt-[27%] pb-[30%]",compact?"gap-1.5":"gap-3",secondary?"items-center justify-center text-center":ALIGN[draft.align],!secondary&&POS[opts?.placement??"center"],secondary&&"py-[29%]")}>
-   <div className={cn("flex w-full min-w-0 flex-col gap-inherit",compact?"gap-1.5":"gap-3",secondary?"items-center text-center":ALIGN[draft.align],TINT[tint],tint!=="none"&&"rounded-sm p-2",draft.borderStyle==="double"&&"border-4 border-double border-current p-2")}>
+  <div className={cn("relative flex min-w-0 flex-col [grid-area:1/1] [overflow-wrap:anywhere] px-[15%] pt-[27%] pb-[30%]",compact?"gap-1.5":"gap-3",secondary?"items-center justify-center text-center":ALIGN[draft.align],!secondary&&POS[opts?.placement??"center"],secondary&&"py-[29%]")}>
+   <div className={cn("flex w-full min-w-0 flex-col ",compact?"gap-1.5":"gap-3",secondary?"items-center text-center":ALIGN[draft.align],TINT[tint],tint!=="none"&&"rounded-sm p-2",draft.borderStyle==="double"&&"border-4 border-double border-current p-2")}>
     {children}
    </div>
   </div>
@@ -35,7 +35,7 @@ export default function LuxeCard({draft,template,compact,className,artworkAlt=""
  return <LuxeCanvas draft={draft} template={template} compact={compact} className={className} artworkAlt={artworkAlt}>
   {custom("above")}
   {draft.heading&&<p className={cn("max-w-full whitespace-pre-wrap font-devanagari-serif leading-relaxed",compact?"text-[10px]":"text-xs sm:text-sm",spec.layout==="editorial"&&"tracking-[0.17em] uppercase")}>{draft.heading}</p>}
-  {photo&&<Image src={"/api/invitation-photo/"+photo} alt="Celebration cover photo" width={500} height={500} unoptimized loading={compact?"lazy":"eager"} className={cn("aspect-square w-[57%] max-w-36 border border-current/25 object-cover shadow-sm",PHOTO[opts?.photoShape??"arch"])}/>}
+  {photo&&<Image src={"/api/invitation-photo/"+photo} alt="Celebration cover photo" width={500} height={500} unoptimized loading={compact?"lazy":"eager"} className={cn("w-[57%] max-w-36 border border-current/25 object-cover shadow-sm",PHOTO[opts?.photoShape??"arch"])}/>}
   <h2 className={cn("max-w-full whitespace-pre-wrap break-words text-balance leading-[1.08]",draft.font==="sans"?"font-title":"font-headline",title,spec.layout==="editorial"&&"tracking-[-0.035em]")}>{draft.names}</h2>
   {divider}
   {draft.message&&<p className={cn("max-w-full whitespace-pre-wrap text-pretty font-body leading-relaxed",compact?"text-[10px]":"text-xs sm:text-sm")}>{draft.message}</p>}
