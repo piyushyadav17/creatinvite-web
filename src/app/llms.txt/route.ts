@@ -11,7 +11,7 @@ export async function GET() {
   const link=(name:string,path:string)=>`- [${name}](${absolute(path)})`;
   const text=[
     `# ${BRAND}`,
-    "> CreateInvite.in offers free wedding video invitations. Personalize the names, venue, ceremony details and family names, then download MP4 or an animated HTML invitation.",
+    "> CreateInvite.in offers free videos and animations for 13 occasions. Personalize the details and add music from your device, then download MP4 or an animated HTML invitation.",
     ...motionDesigns.map(d=>link(d.name,"/templates/"+d.id)),
     "Other occasions have wording guides. Previous card invitations can still be opened through saved drafts and published links.",
     "Anyone with an active published link can view its published information. Customer invitations are excluded from the sitemap and noindex by default. Noindex is not access control.",

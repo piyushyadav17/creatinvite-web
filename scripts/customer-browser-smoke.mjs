@@ -1,3 +1,4 @@
+import {occasions,allVideos} from "./motion-fixture.mjs";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {pathToFileURL} from "node:url";
@@ -100,15 +101,15 @@ try{
  await open("/templates");
  const finder=page.getByRole("searchbox",{name:"Search invitation templates"});
  const ids=()=>page.locator("main [data-template-id]").evaluateAll(nodes=>nodes.map(el=>el.dataset.templateId));
- const videos=["royal-baraat","ivory-garden"];
- assert.deepEqual(await ids(),videos);
+ const videos=occasions.wedding;
+ assert.deepEqual(await ids(),allVideos);
  await uniqueFamilies(page.locator("main"),"Video gallery");
- for(const [term,id] of [["royal","royal-baraat"],["ivory garden","ivory-garden"],["music","royal-baraat"],["silent","ivory-garden"]]){
+ for(const [term,id] of [["royal","royal-baraat"],["ivory garden","ivory-garden"],["first birthday","candle-wishes"],["रोका","golden-promise"],["silent","ivory-garden"]]){
    await finder.fill(term);
    await page.waitForFunction(()=>document.querySelectorAll("main [data-template-id]").length===1);
    assert.deepEqual(await ids(),[id]);
  }
- for(const term of ["fictional-nonexistent-design","Royal Heritage Celebration","first birthday","रोका"]){
+ for(const term of ["fictional-nonexistent-design","Royal Heritage Celebration"]){
    await finder.fill(term);
    await page.getByText(/No matching videos/).waitFor();
    assert.deepEqual(await ids(),[]);
@@ -118,8 +119,8 @@ try{
  for(const value of ["wedding","birthday","haldi","mehendi","engagement","anniversary","baby-shower","housewarming","festival","party","sangeet","reception","other"]){
    await occasion.selectOption(value);
    await page.waitForFunction(value=>new URLSearchParams(location.search).get("event")===value,value);
-   if(value!=="wedding")await page.getByText(/No video invitations for this occasion/).waitFor();
-   assert.deepEqual(await ids(),value==="wedding"?videos:[]);
+   await page.locator('[data-template-id="'+occasions[value][0]+'"]').waitFor();
+   assert.deepEqual(await ids(),occasions[value]);
  }
  for(const id of videos){
    await open("/templates/"+id);
@@ -133,7 +134,23 @@ try{
    assert.equal(await page.locator('[data-whatsapp-placement="floating"]').count(),0,"Editor controls must be uncovered");
    await page.getByRole("button",{name:"Animated invite",exact:true}).waitFor();
  }
- console.log("Both video editors, search, image exclusion and all 13 occasions passed");
+ for(const id of allVideos){
+   if(videos.includes(id))continue;
+   await open("/templates/"+id);
+   const ready=t=>page.waitForFunction(t=>{const v=document.querySelector("main video");return v&&v.readyState>=2&&!v.seeking&&Math.abs(v.currentTime-t)<.1},t);
+   await ready(4);
+   await page.getByLabel("Name or names").fill("Aditi");
+   await page.getByRole("button",{name:"When & where"}).click();
+   await ready(12);
+   await page.getByLabel("Venue",{exact:true}).fill("Rose Garden");
+   await page.getByRole("button",{name:"Host",exact:true}).click();
+   await ready(21);
+   await page.getByRole("button",{name:"Invitation",exact:true}).click();
+   assert.equal(await page.getByLabel("Name or names").inputValue(),"Aditi");
+   assert.equal(await page.locator('main input[type="file"][accept*="audio"]').count(),1);
+   await noOverflow(id+" mobile");
+ }
+ console.log("All 14 video editors, search, image exclusion and all 13 occasions passed");
  await page.setViewportSize({width:1440,height:900});await open("/");
  await page.getByRole("button",{name:"Invitations",exact:true}).click();
  await page.locator("#desktop-invitations-menu").waitFor({state:"visible"});

@@ -35,8 +35,8 @@ export default async function ArticlePage({params}:Props){
    {a.sections.map(([heading,body],i)=><section key={heading} id={"section-"+i} className="scroll-mt-24 space-y-3"><h2 className="font-headline text-headline-md">{heading}</h2><p>{body}</p></section>)}
    <section className="space-y-3"><h2 className="font-headline text-headline-md">{a.faq[0]}</h2><p>{a.faq[1]}</p></section>
    <section className="space-y-4">
-    <h2 className="font-headline text-headline-md">Explore wedding video invitations</h2>
-    {motionDesigns.map(item=><Link href={"/templates/"+item.id} prefetch={false} key={item.id} className="flex items-center gap-4 rounded-2xl border border-light-outline-variant p-4">
+    <h2 className="font-headline text-headline-md">Explore video invitations</h2>
+    {motionDesigns.filter(item=>!a.event||item.event===a.event).slice(0,4).map(item=><Link href={"/templates/"+item.id} prefetch={false} key={item.id} className="flex items-center gap-4 rounded-2xl border border-light-outline-variant p-4">
       <Image src={item.poster} alt={item.alt} width={64} height={114} unoptimized className="rounded-lg"/>
       <span><strong>{item.name}</strong><br/>{item.description}</span>
     </Link>)}

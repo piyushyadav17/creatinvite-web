@@ -1,5 +1,6 @@
 "use client";
 
+import {motionOccasions} from "@/lib/motion";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -58,13 +59,12 @@ export function Logo() {
 
 
 type AvailableEvent={id:string;label:string};
-function InvitationLinks({onSelect,available}:{onSelect:()=>void;available:AvailableEvent[]|null}) {
-  const groups=GROUPS.map(g=>({...g,items:g.items.filter(item=>available?.some(a=>a.id===item.id))}));
-  const custom=(available||[]).filter(a=>!GROUPS.some(g=>g.items.some(i=>i.id===a.id)));
+function InvitationLinks({onSelect,available}:{onSelect:()=>void;available:AvailableEvent[]}) {
+  const groups=GROUPS.map(g=>({...g,items:g.items.filter(item=>available.some(a=>a.id===item.id))}));
+  const custom=available.filter(a=>!GROUPS.some(g=>g.items.some(i=>i.id===a.id)));
   if(custom.length)groups.push({title:"More celebrations",items:custom});
   return (
     <div className="grid min-w-0 gap-5 sm:grid-cols-2">
-      {available===null&&<p className="text-sm text-light-on-surface-variant sm:col-span-2" role="status">Loading occasions…</p>}
       {groups.filter(g=>g.items.length>0).map(group => (
         <section key={group.title} className="min-w-0">
           <h2 className="mb-2 px-3 font-label text-label-sm uppercase tracking-wider text-light-tertiary">{group.title}</h2>
@@ -86,14 +86,12 @@ function InvitationLinks({onSelect,available}:{onSelect:()=>void;available:Avail
   );
 }
 
-export default function SiteHeader({availableEvents}:{availableEvents?:AvailableEvent[]}={}) {
+export default function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [invitationsOpen, setInvitationsOpen] = useState(false);
   const [mobileInvitationsOpen, setMobileInvitationsOpen] = useState(false);
-  const [loadedEvents,setLoadedEvents]=useState<AvailableEvent[]|null>(null);
-  const available=availableEvents??loadedEvents;
-  useEffect(()=>{if(availableEvents||loadedEvents||!(invitationsOpen||mobileInvitationsOpen))return;const controller=new AbortController();fetch("/api/catalog/occasions",{signal:controller.signal}).then(async r=>{if(!r.ok)throw Error("Catalog unavailable");return await r.json() as AvailableEvent[];}).then(setLoadedEvents).catch(()=>{if(!controller.signal.aborted)setLoadedEvents([]);});return ()=>controller.abort();},[availableEvents,loadedEvents,invitationsOpen,mobileInvitationsOpen]);
+  const available=motionOccasions;
   const dropdown = useRef<HTMLDivElement>(null);
   const desktopTrigger = useRef<HTMLButtonElement>(null);
   const mobileTrigger = useRef<HTMLButtonElement>(null);

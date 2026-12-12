@@ -3,9 +3,9 @@ import {demo, maps} from "../../../public/motion/art.js";
 
 export type Details = typeof demo;
 export const scenes = ["Opening","Wedding","Events","Family","Initials"] as const;
-export type Scene = (typeof scenes)[number];
+export type Scene = (typeof scenes)[number] | (typeof animatedScenes)[number];
 export const sceneTime = (scene: Scene, garden: boolean) =>
-  ({Opening:0, Wedding:17, Events:27.5, Family:garden?29:32.3, Initials:33})[scene];
+  ({Invitation:4,"When & where":12, Host:21, Opening:0, Wedding:17, Events:27.5, Family:garden?29:32.3, Initials:33})[scene];
 
 export function locationData(details: Details) {
   const url = maps(details);
@@ -38,3 +38,5 @@ export function saveFile(blob:Blob,name:string){
   a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
+
+export const animatedScenes = ["Invitation","When & where","Host"] as const;

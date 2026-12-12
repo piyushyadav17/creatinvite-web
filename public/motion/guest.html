@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Wedding invitation</title>
+<meta name="robots" content="noindex,nofollow"><title>Invitation</title>
 <style>
 /*FONTS*/
 body{margin:0;background:#faf7f0;color:#362626;text-align:center;font:15px DM,serif}
@@ -23,7 +23,7 @@ const $=s=>document.querySelector(s);
 const {details:d,media,clip,music,qr}=JSON.parse($('#config').textContent);
 const video=$('video'),ctx=$('canvas').getContext('2d'),seek=$('input'),play=$('#play');
 const code=new Image();
-document.title=$('h1').textContent=d.bride+' & '+d.groom;
+document.title=$('h1').textContent=d.title?d.title+' · '+d.names:d.bride+' & '+d.groom;
 $('#when').textContent=dateOf(d.date).toLocaleDateString('en-IN',{dateStyle:'long'})+' · '+clock(d.time);
 $('#where').textContent=d.venue+', '+d.address;
 $('a').href=maps(d);

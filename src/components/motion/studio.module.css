@@ -41,3 +41,9 @@
 .work nav{gap:17px;margin:8px 0 15px}.work nav button{font-size:13px}
 .grid input,.grid textarea{font-size:16px;padding:10px 8px}.actions button{font-size:13px;gap:4px}.work{padding-top:0}.controls{gap:9px}
 }
+.song{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:16px 0 6px;font-size:13px;color:var(--wine)}
+.song label{position:relative;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:bold;min-height:44px;border:1px dashed #ac7684;background:#fffafa;border-radius:12px;padding:9px 14px;overflow:hidden}
+.song label:focus-within{outline:2px solid #bc7951;outline-offset:2px}
+.song input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.song button{min-height:44px;text-decoration:underline}
+.themes button span{min-width:0;overflow-wrap:anywhere}

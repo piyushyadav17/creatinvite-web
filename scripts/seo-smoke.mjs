@@ -1,3 +1,4 @@
+import {allVideos} from "./motion-fixture.mjs";
 import assert from "node:assert/strict";
 import {pathToFileURL} from "node:url";
 const {chromium}=await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href);
@@ -35,7 +36,7 @@ try{
    artworkByPage.set(path,images[0]);
   }else assert.equal(images.length,0,"Non-template sitemap entry has no artwork");
  }
- assert.deepEqual([...artworkByPage.keys()].sort(),["ivory-garden","royal-baraat"].map(id=>canonical+"/templates/"+id),"Only active video invitations in the design sitemap");
+ assert.deepEqual([...artworkByPage.keys()].sort(),[...allVideos].sort().map(id=>canonical+"/templates/"+id),"Only active video invitations in the design sitemap");
  assert(urls.length>=31,"Sitemap includes guides, categories and public templates");
  assert.equal(new Set(urls).size,urls.length,"Unique sitemap URLs");
  const robots=await (await req.get(origin+"/robots.txt")).text();

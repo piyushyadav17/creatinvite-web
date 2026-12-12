@@ -1,4 +1,5 @@
-export const demo={bride:"Aarohi",groom:"Vihaan",date:"2027-02-14",time:"19:00",venue:"The Oberoi Rajvilas",address:"Goner Road, Jaipur, Rajasthan",family:"Sharma & Mehra",map:"",first:"2027-02-13",pre:"Haldi — 10:00 AM\nLadies Sangeet — 5:00 PM\nMehndi — 8:00 PM",post:"Arrival of Baraat — 7:00 PM\nDinner — 8:00 PM\nVidaai — Under the stars"}
+import { celebrate } from "./celebrate.js"
+export const demo={title:"",names:"",message:"",bride:"Aarohi",groom:"Vihaan",date:"2027-02-14",time:"19:00",venue:"The Oberoi Rajvilas",address:"Goner Road, Jaipur, Rajasthan",family:"Sharma & Mehra",map:"",first:"2027-02-13",pre:"Haldi — 10:00 AM\nLadies Sangeet — 5:00 PM\nMehndi — 8:00 PM",post:"Arrival of Baraat — 7:00 PM\nDinner — 8:00 PM\nVidaai — Under the stars"}
 export const dateOf=s=>new Date((s||demo.date)+'T12:00:00')
 export const day=(s,part)=>dateOf(s).toLocaleDateString("en-US",{[part]:"long"}).toUpperCase()
 export function clock(t){
@@ -14,6 +15,10 @@ export function maps(d){
 }
 const caps=s=>s.toUpperCase(), clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>1-(1-clamp(x))**3
 export function art(c,t,d,id,qr){
+ if(id!=='baraat'&&id!=='garden'){
+  const date=dateOf(d.date).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})
+  return celebrate(c,t,d,id,qr,date,day(d.date,'weekday')+' · '+clock(d.time))
+ }
  const garden=id==='garden',W=garden?810:480,H=garden?1440:854,C=W/2
  c.save();c.scale(c.canvas.width/W,c.canvas.height/H)
  const red='#8e1127',brown='#72431c',ink=garden?brown:red

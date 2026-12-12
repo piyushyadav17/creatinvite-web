@@ -16,7 +16,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
   if(!design)return {title:"Template unavailable",robots:{index:false,follow:false}};
   const path="/templates/"+id;
   return {
-    ...publicMetadata(design.name+" Wedding Video Invitation",design.description+" Edit your invitation and download a free MP4.",path,path+"/og"),
+    ...publicMetadata(design.name+" "+design.label+" Video Invitation",design.description+" Edit your invitation and download a free MP4.",path,path+"/og"),
     robots:{index:!IS_PREVIEW,follow:!IS_PREVIEW,"max-image-preview":"large"},
   };
 }

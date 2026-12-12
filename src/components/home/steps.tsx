@@ -2,8 +2,8 @@ import Link from "next/link";
 import { ArrowRight, LayoutTemplate, FilePenLine, Share2 } from "lucide-react";
 
 const STEPS = [
-  { title: "Choose a design", description: "Choose Royal Baraat with music or the silent Ivory Garden.", icon: LayoutTemplate },
-  { title: "Add your details", description: "Add your names, date, venue and family details. Check the live preview.", icon: FilePenLine },
+  { title: "Choose a design", description: "Browse videos and animations for your occasion.", icon: LayoutTemplate },
+  { title: "Add your details", description: "Add your names, date, venue and music. Check the live preview.", icon: FilePenLine },
   { title: "Download or share", description: "Send your MP4 on WhatsApp or download the animated invitation with directions.", icon: Share2 },
 ];
 

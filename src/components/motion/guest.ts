@@ -16,9 +16,10 @@ export async function guestInvite(video: Blob, clip: string, details: typeof dem
     if (!response.ok) throw Error("Could not load invitation assets");
     return response;
   }
-  const [page, renderer, css, notices, media] = await Promise.all([
+  const [page, renderer, animation, css, notices, media] = await Promise.all([
     asset("/motion/guest.html").then(r=>r.text()),
     asset("/motion/art.js").then(r=>r.text()),
+    asset("/motion/celebrate.js").then(r=>r.text()),
     asset("/motion/fonts.css").then(r=>r.text()),
     asset("/motion/NOTICES.txt").then(r=>r.text()),
     dataUrl(video),
@@ -29,7 +30,7 @@ export async function guestInvite(video: Blob, clip: string, details: typeof dem
     fonts=fonts.replace(url,font);
   }));
   const config = JSON.stringify({clip,details,music,qr:qr?.toDataURL(),media}).replaceAll("<","\\u003c");
-  const html = page.replace("/*FONTS*/",()=>fonts).replace("/*ART*/",()=>renderer)
+  const html = page.replace("/*FONTS*/",()=>fonts).replace("/*ART*/",()=>renderer.replace('import { celebrate } from "./celebrate.js"',()=>animation))
     .replace("/*LICENSES*/",()=>notices).replace("/*CONFIG*/",()=>config);
   return new Blob([html],{type:"text/html"});
 }

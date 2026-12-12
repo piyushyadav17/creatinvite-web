@@ -24,10 +24,10 @@ export default function Hero() {
               Free designs and downloads
             </span>
             <h1 className="text-balance font-display text-display-lg-mobile text-light-on-surface lg:text-display-lg">
-              Create Your Wedding Video Invitation
+              Create Your Video Invitation
             </h1>
             <p className="max-w-prose text-pretty font-body text-body-lg text-light-on-surface-variant">
-              Add your names, wedding date and venue. Choose a 35-second video or an animated invitation with directions.
+              Choose a design for your occasion. Edit the details, add your own music and download an MP4 or animated invitation.
             </p>
           </div>
           <div className="grid gap-3 sm:flex sm:flex-wrap sm:items-center">

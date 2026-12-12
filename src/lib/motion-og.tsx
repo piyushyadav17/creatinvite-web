@@ -15,7 +15,7 @@ export async function motionPreview(title:string,design?:MotionDesign) {
       <div style={{display:"flex",flexDirection:"column",gap:24,width:poster?710:1060}}>
         <div style={{fontSize:26,letterSpacing:4,color:"#842b46"}}>CREATEINVITE.IN</div>
         <div style={{fontSize:68,fontWeight:700}}>{title}</div>
-        <div style={{fontSize:32,color:"#842b46"}}>{poster?"Wedding video invitation · 35 seconds":"Invitation wording and ideas"}</div>
+        <div style={{fontSize:32,color:"#842b46"}}>{design?"Video invitation · "+design.duration+" seconds":"Animated invitations"}</div>
       </div>
     </div>,{width:1200,height:630}
   );
