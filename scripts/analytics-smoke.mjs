@@ -11,10 +11,19 @@ const origin = "https://www.createinvite.in";
 const local = "http://127.0.0.1:3000";
 const context = await browser.newContext({ viewport: { width: 360, height: 800 }, serviceWorkers: "block" });
 let loads = 0;
+let allowRegion = true;
+const adRequests = [];
 const events = [];
 await context.route("**/*", async route => {
   const request = route.request();
   const url = new URL(request.url());
+  if (url.origin === origin && url.pathname === "/api/ad-eligibility") {
+    return route.fulfill({ json: { allowed: allowRegion } });
+  }
+  if (url.hostname === "pagead2.googlesyndication.com" && url.pathname === "/pagead/js/adsbygoogle.js") {
+    adRequests.push([request.frame().url(), url.searchParams.get("client")]);
+    return route.fulfill({ contentType: "application/javascript", body: "/* AdSense test stub */" });
+  }
   if (url.origin === origin && !url.pathname.startsWith("/_vercel/")) {
     const response = await route.fetch({ url: local + url.pathname + url.search, headers: { ...request.headers(), origin: local }, maxRedirects: 0 });
     return route.fulfill({ response });
@@ -44,8 +53,12 @@ const verify = async name => {
 try {
   const campaign = "?utm_source=pinterest&utm_medium=organic_social&utm_campaign=roka_guide&utm_content=floral_pin";
   await page.goto(origin+"/occasions/wedding"+campaign);
-  const accept = page.getByRole("button", { name: "Accept cookies" });
-  await accept.waitFor();
+  const save = page.getByRole("button", { name: "Save choices" });
+  const analytics = page.getByRole("checkbox", { name: /^Analytics/ });
+  const ads = page.getByRole("checkbox", { name: /^Advertising/ });
+  await save.waitFor();
+  assert(!await analytics.isChecked());
+  assert(!await ads.isChecked());
   assert.equal(loads, 0);
   await page.getByRole("button", { name: "Reject cookies" }).click();
   await page.goto(origin+"/privacy");
@@ -53,7 +66,8 @@ try {
   assert.equal(loads, 0);
   await page.evaluate(()=>localStorage.clear());
   await page.goto(origin+"/occasions/wedding"+campaign);
-  await accept.click();
+  await analytics.check();
+  await save.click();
   await verify("page_view");
   assert.equal(actions("page_view")[0][2].campaign_name, "roka_guide");
   assert.equal(actions("page_view")[0][2].page_location, origin+"/occasions/wedding");
@@ -98,6 +112,37 @@ try {
   await page.waitForURL("**/templates/royal-baraat");
   assert.equal(loads, before);
   assert.equal(actions("select_template").length,1);
+  assert.equal(adRequests.length, 0);
+  await page.goto(origin+"/");
+  await page.evaluate(()=>localStorage.clear());
+  await page.reload();
+  await ads.check();
+  const adResponse = page.waitForResponse(r => r.url().startsWith("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?"));
+  await save.click();
+  await adResponse;
+  await page.waitForSelector("head script#createinvite-adsense", { state: "attached" });
+  assert.deepEqual(adRequests, [[origin+"/","ca-pub-7322920995824184"]]);
+  assert.equal(loads, before, "Advertising choice must not enable analytics");
+  await page.locator('a[href="/privacy"]').first().click();
+  await page.getByRole("button",{name:"Disable advertising"}).waitFor();
+  assert.equal(await page.locator("#createinvite-adsense").count(), 0);
+  for (const path of ["/templates/royal-baraat", "/?private=1", "/#rsvp=secret", "/preview"]) {
+    await page.goto(origin+path);
+    await page.waitForLoadState("networkidle");
+    assert.equal(adRequests.length, 1, path);
+  }
+  allowRegion = false;
+  await page.goto(origin+"/");
+  await page.waitForLoadState("networkidle");
+  assert.equal(adRequests.length, 1, "No ads without region approval");
+  allowRegion = true;
+  await page.goto(origin+"/privacy");
+  await page.getByRole("button",{name:"Disable advertising"}).click();
+  await page.getByRole("button",{name:"Allow advertising"}).waitFor();
+  await page.goto(origin+"/");
+  await page.waitForLoadState("networkidle");
+  assert.equal(adRequests.length, 1, "Advertising withdrawal must persist");
+  console.log("Separate advertising opt-in, route guards, region check and withdrawal passed");
   console.log("Consent, withdrawal, SPA views, campaigns, private outcomes and sensitive URL exclusion passed with a local tag stub");
 } finally {
   await context.setOffline(true);
