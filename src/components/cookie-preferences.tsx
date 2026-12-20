@@ -30,10 +30,16 @@ export function CookieSettings() {
       <h2 className="font-headline text-headline-md">Your cookie choices</h2>
       <p className="mt-1">Change each setting independently for this browser.</p>
       <div className="mt-3 flex flex-wrap gap-2">
-        <button type="button" className={secondary} onClick={() => saveConsent(analytics === "granted" ? "denied" : "granted")}>
+        <button type="button" className={secondary} onClick={() => {
+          if (advertising === null) saveAdConsent("denied");
+          saveConsent(analytics === "granted" ? "denied" : "granted");
+        }}>
           {analytics === "granted" ? "Disable Google Analytics" : "Allow Google Analytics"}
         </button>
-        <button type="button" className={secondary} onClick={() => saveAdConsent(advertising === "granted" ? "denied" : "granted")}>
+        <button type="button" className={secondary} onClick={() => {
+          if (analytics === null) saveConsent("denied");
+          saveAdConsent(advertising === "granted" ? "denied" : "granted");
+        }}>
           {advertising === "granted" ? "Disable advertising" : "Allow advertising"}
         </button>
       </div>
@@ -49,9 +55,10 @@ export function CookieBanner({ production, analytics, advertising, path, query, 
 
   if (!production || !publicPage || path === "/privacy" || (analytics !== null && advertising !== null)) return null;
 
-  function save(measure: boolean, ads: boolean) {
-    saveConsent(measure ? "granted" : "denied");
-    saveAdConsent(ads ? "granted" : "denied");
+  function save(allow: boolean) {
+    const choice = allow ? "granted" : "denied";
+    saveConsent(choice);
+    saveAdConsent(choice);
   }
 
   return (
@@ -61,25 +68,20 @@ export function CookieBanner({ production, analytics, advertising, path, query, 
       key={String(analytics) + String(advertising)}
       onSubmit={(event) => {
         event.preventDefault();
-        const choices = new FormData(event.currentTarget);
-        save(choices.has("analytics"), choices.has("advertising"));
+        save(new FormData(event.currentTarget).has("optionalCookies"));
       }}
     >
       <div className="mb-2 flex items-center justify-between gap-2">
         <p className="font-label text-label-lg">Optional cookies</p>
-        <Link href="/privacy" className="text-sm underline">Privacy policy</Link>
+        <Link href="/privacy" className="text-sm underline">Privacy &amp; settings</Link>
       </div>
       <label className="flex min-h-11 cursor-pointer items-start gap-3 py-1 text-sm">
-        <input className="mt-0.5 size-5 shrink-0 accent-light-primary" type="checkbox" name="analytics" defaultChecked={analytics === "granted"} />
-        <span><strong>Analytics.</strong> Let Google Analytics measure visits and actions like saving, sharing and RSVPs.</span>
-      </label>
-      <label className="flex min-h-11 cursor-pointer items-start gap-3 py-1 text-sm">
-        <input className="mt-0.5 size-5 shrink-0 accent-light-primary" type="checkbox" name="advertising" defaultChecked={advertising === "granted"} />
-        <span><strong>Advertising.</strong> Let Google and its partners use cookies to show and measure ads on public pages. Ads may be personalized based on past visits.</span>
+        <input className="mt-0.5 size-5 shrink-0 accent-light-primary" type="checkbox" name="optionalCookies" autoComplete="off" />
+        <span>Allow Google and its partners to use cookies for analytics and personalized ads.</span>
       </label>
       <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:justify-end">
-        <button type="button" onClick={() => save(false, false)} className={secondary}>Reject cookies</button>
-        <button type="submit" className="min-h-11 rounded-full bg-light-primary px-2 font-label text-sm text-light-on-primary sm:px-4">Save choices</button>
+        <button type="button" onClick={() => save(false)} className={secondary}>Reject all</button>
+        <button type="submit" className="min-h-11 rounded-full bg-light-primary px-2 font-label text-sm text-light-on-primary sm:px-4">Save choice</button>
       </div>
     </form>
   );

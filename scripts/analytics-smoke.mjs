@@ -53,20 +53,22 @@ const verify = async name => {
 try {
   const campaign = "?utm_source=pinterest&utm_medium=organic_social&utm_campaign=roka_guide&utm_content=floral_pin";
   await page.goto(origin+"/occasions/wedding"+campaign);
-  const save = page.getByRole("button", { name: "Save choices" });
-  const analytics = page.getByRole("checkbox", { name: /^Analytics/ });
-  const ads = page.getByRole("checkbox", { name: /^Advertising/ });
+  const banner = page.getByRole("form", { name: "Optional cookies" });
+  const save = banner.getByRole("button", { name: "Save choice", exact: true });
+  const cookies = banner.getByRole("checkbox", { name: /analytics and personalized ads/i });
   await save.waitFor();
-  assert(!await analytics.isChecked());
-  assert(!await ads.isChecked());
+  assert.equal(await banner.getByRole("checkbox").count(), 1);
+  assert(!await cookies.isChecked());
   assert.equal(loads, 0);
-  await page.getByRole("button", { name: "Reject cookies" }).click();
+  await cookies.check();
+  await banner.getByRole("button", { name: "Reject all" }).click();
   await page.goto(origin+"/privacy");
   await page.getByRole("button", { name: "Allow Google Analytics" }).waitFor();
+  await page.getByRole("button", { name: "Allow advertising" }).waitFor();
   assert.equal(loads, 0);
   await page.evaluate(()=>localStorage.clear());
   await page.goto(origin+"/occasions/wedding"+campaign);
-  await analytics.check();
+  await cookies.check();
   await save.click();
   await verify("page_view");
   assert.equal(actions("page_view")[0][2].campaign_name, "roka_guide");
@@ -103,6 +105,7 @@ try {
   assert.equal(actions("share_whatsapp")[0][2].page_location,origin+"/");
   assert(!/fictional-private|utm_|rsvp=|wa\.me|\/preview|\/create\//.test(JSON.stringify(events)));
   await page.goto(origin+"/privacy");
+  await page.getByRole("button",{name:"Disable advertising"}).waitFor();
   await page.getByRole("button",{name:"Disable Google Analytics"}).click();
   await page.locator('iframe[src="/measurement.html"]').waitFor({state:"detached"});
   const before = loads;
@@ -113,12 +116,8 @@ try {
   assert.equal(loads, before);
   assert.equal(actions("select_template").length,1);
   assert.equal(adRequests.length, 0);
-  await page.goto(origin+"/");
-  await page.evaluate(()=>localStorage.clear());
-  await page.reload();
-  await ads.check();
   const adResponse = page.waitForResponse(r => r.url().startsWith("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?"));
-  await save.click();
+  await page.goto(origin+"/");
   await adResponse;
   await page.waitForSelector("head script#createinvite-adsense", { state: "attached" });
   assert.deepEqual(adRequests, [[origin+"/","ca-pub-7322920995824184"]]);
@@ -142,7 +141,7 @@ try {
   await page.goto(origin+"/");
   await page.waitForLoadState("networkidle");
   assert.equal(adRequests.length, 1, "Advertising withdrawal must persist");
-  console.log("Separate advertising opt-in, route guards, region check and withdrawal passed");
+  console.log("Single cookie choice, independent preferences, route guards, region check and withdrawal passed");
   console.log("Consent, withdrawal, SPA views, campaigns, private outcomes and sensitive URL exclusion passed with a local tag stub");
 } finally {
   await context.setOffline(true);
