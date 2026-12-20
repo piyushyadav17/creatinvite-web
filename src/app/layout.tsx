@@ -21,6 +21,9 @@ export const metadata: Metadata = {
   description: HOME_DESCRIPTION,
   verification: {
     google: "UxP09mm_sT4YD4y4VNdZ_nESbwimPxWAgnRgcXvnvp4",
+    other: {
+      "google-adsense-account": "ca-pub-7322920995824184",
+    },
   },
   icons: {
     icon: [
