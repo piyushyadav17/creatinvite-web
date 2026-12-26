@@ -1,5 +1,4 @@
 import { occasionGuide } from "@/lib/design-guides";
-
 import JsonLd from "@/components/seo/json-ld";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -13,28 +12,23 @@ import { EVENTS } from "@/lib/data";
 import { OCCASION_CONTENT, isOccasionSlug } from "@/lib/occasion-content";
 import { publicMetadata, absolute } from "@/lib/seo";
 
-
-function occasion(event:keyof typeof OCCASION_CONTENT){
-  const label=EVENTS.find(e=>e.id===event)?.label||"Event";
-  const title=label+" Video Invitations";
-  const intro="Make a "+label.toLowerCase()+" invitation with your own wording, date, venue and music. Download a free MP4 or an animated invitation with directions.";
-  return {...OCCASION_CONTENT[event],title,intro};
-}
-type Props = {params:Promise<{event:string}>;searchParams:Promise<{favorites?:string}>};
+type Props = {params:Promise<{event:string}>;searchParams:Promise<{favorites?:string;restore?:string}>};
 export async function generateMetadata({params,searchParams}:Props):Promise<Metadata>{
   const {event}=await params;
   if(!isOccasionSlug(event))return {title:"Occasion not found",robots:{index:false,follow:false}};
-  const item=occasion(event);
+  const item=OCCASION_CONTENT[event];
   const meta=publicMetadata(item.title,item.intro,"/occasions/"+event,"/occasions/"+event+"/og");
 
-  if((await searchParams).favorites==="1")return {...meta,robots:{index:false,follow:false}};
+  const {favorites,restore}=await searchParams;
+  if(favorites==="1"||restore==="1")return {...meta,robots:{index:false,follow:false}};
   return meta;
 }
 export default async function OccasionPage({params}:Props){
   const {event}=await params;if(!isOccasionSlug(event))notFound();
-  const item=occasion(event);
+  const item=OCCASION_CONTENT[event];
 
   const guide=occasionGuide(event);
+  const designs=motionDesigns.filter(design=>design.event===event);
 
   return <><SiteHeader/><main className="mx-auto max-w-7xl px-gutter-md py-section-sm lg:px-gutter-xl">
     <Breadcrumbs items={[{name:"Home",path:"/"},{name:"Templates",path:"/templates"},{name:item.title,path:"/occasions/"+event}]}/>
@@ -48,11 +42,20 @@ export default async function OccasionPage({params}:Props){
     <section className="mt-10 max-w-3xl space-y-4 font-body text-body-md">
       <h2 className="font-headline text-headline-md">What should the invitation include?</h2><p>{item.tip}</p>
       <h2 className="font-headline text-headline-md">Invitation wording examples</h2>
-      <div className="space-y-3 rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest p-5"><p>{item.example}</p><p lang="hi" className="font-devanagari-serif">{item.hindi}</p><p className="text-sm text-light-on-surface-variant">Replace the example names and details with your own.</p></div>
+      <div className="space-y-3 rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest p-5"><p>{item.example}</p><p lang="hi" className="font-devanagari-serif">{item.hindi}</p><p className="text-sm text-light-on-surface-variant">Use these examples as WhatsApp captions. Replace the names and event details before sending.</p></div>
       {event==="wedding"&&<p>Open a design, enter your names and wedding details, then preview each scene. Download the MP4 for WhatsApp or the animated HTML invitation for a browser.</p>}
       <h2 className="font-headline text-headline-md">{item.question}</h2><p>{item.answer}</p>
-      <p><Link href="/blog" className="underline">Read invitation guides and wording ideas</Link> · <Link href="/pricing" className="underline">View current free features</Link></p>{["wedding","haldi","mehendi","sangeet","reception"].includes(event)&&<p><Link href="/hindi-wedding-invitation-maker" className="underline">Hindi wedding invitation maker</Link> · <Link href="/wedding-invitation-website" className="underline">Wedding invitation website</Link></p>}<p><Link href="/whatsapp-invitation-maker" className="underline">Share invitations on WhatsApp</Link> · <Link href="/rsvp-invitation" className="underline">RSVP invitations</Link></p>{<nav aria-label="Related occasions" className="flex flex-wrap gap-3">{Object.entries(OCCASION_CONTENT).filter(([id])=>id!==event).map(([id])=><Link key={id} href={"/occasions/"+id} className="underline">{EVENTS.find(e=>e.id===id)?.label}</Link>)}</nav>}
+      <p><Link href="/blog" className="underline">Read invitation guides and wording ideas</Link> · <Link href="/pricing" className="underline">View current free features</Link></p>{["wedding","haldi","mehendi","sangeet","reception"].includes(event)&&<p><Link href="/hindi-wedding-invitation-maker" className="underline">Hindi wedding invitation maker</Link> · <Link href="/wedding-invitation-website" className="underline">Wedding website or video?</Link></p>}<p><Link href="/whatsapp-invitation-maker" className="underline">Share invitations on WhatsApp</Link> · <Link href="/rsvp-invitation" className="underline">RSVP invitations</Link></p>{<nav aria-label="Related occasions" className="flex flex-wrap gap-3">{Object.entries(OCCASION_CONTENT).filter(([id])=>id!==event).map(([id])=><Link key={id} href={"/occasions/"+id} className="underline">{EVENTS.find(e=>e.id===id)?.label}</Link>)}</nav>}
     </section>
-    {<JsonLd data={{"@context":"https://schema.org","@type":"CollectionPage",name:item.title,url:absolute("/occasions/"+event),description:item.intro,mainEntity:{"@type":"ItemList",itemListElement:motionDesigns.filter(t=>t.event===event).map((t,i)=>({"@type":"ListItem",position:i+1,name:t.name,url:absolute("/templates/"+t.id)}))}}}/>}
+    <JsonLd data={{
+      "@context":"https://schema.org", "@type":"CollectionPage",
+      name:item.title, url:absolute("/occasions/"+event), description:item.intro,
+      mainEntity:{
+        "@type":"ItemList", numberOfItems:designs.length,
+        itemListElement:designs.map((design,i)=>({
+          "@type":"ListItem", position:i+1, name:design.name, url:absolute("/templates/"+design.id),
+        })),
+      },
+    }}/>
   </main><SiteFooter/></>;
 }

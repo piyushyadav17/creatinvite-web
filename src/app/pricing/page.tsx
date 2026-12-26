@@ -6,7 +6,7 @@ import PricingPlans from "@/components/pricing/pricing-plans";
 import FaqSection from "@/components/home/faq-section";
 import FeatureComparison from "@/components/pricing/feature-comparison";
 
-export const metadata: Metadata = publicMetadata("Digital Invitation Card Pricing", "Create and download invitations for free, or sign in to publish links and collect RSVPs. Paid Personal and Premium plans are not available yet.", "/pricing");
+export const metadata: Metadata = publicMetadata("Video Invitation Pricing & Free Downloads", "Compare free MP4 and animated HTML invitation downloads with planned Personal and Premium features. No account or payment is required to download.", "/pricing");
 
 export default function PricingPage() {
   return (
@@ -18,7 +18,7 @@ export default function PricingPage() {
             Simple, honest pricing
           </h1>
           <p className="mt-gutter-sm font-body text-body-lg text-light-on-surface-variant">
-            All current designs are free to personalize and download. Sign in for link sharing and RSVPs. No payment is required.
+            All current designs are free to personalize and download. Choose MP4 for WhatsApp or animated HTML for directions.
           </p>
         </div>
         <div className="mt-section-sm"><PricingPlans /></div>

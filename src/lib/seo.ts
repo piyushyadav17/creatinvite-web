@@ -7,8 +7,8 @@ export const BRAND = "CreateInvite.in";
 export const IS_PREVIEW = process.env.VERCEL_ENV === "preview";
 export const CONTACT_EMAIL = "createinvite.support@gmail.com";
 export const CONTACT_PHONE = "+91 99102 22330";
-export const HOME_TITLE = "Free Video & Animated Invitation Maker | CreateInvite.in";
-export const HOME_DESCRIPTION = "Create wedding, birthday and celebration videos online. Edit the details, add your own music and download a free MP4 or animated invitation for WhatsApp.";
+export const HOME_TITLE = "Free Online Video Invitation Maker with Music | CreateInvite.in";
+export const HOME_DESCRIPTION = "Make a wedding, Roka or birthday video invitation online. Add names, venue and music, then download a free MP4 or animated HTML invitation without signing in.";
 export const PRIVATE_ROBOTS = { index: false, follow: false } as const;
 export const absolute = (path: string) => new URL(path, SITE).href;
 

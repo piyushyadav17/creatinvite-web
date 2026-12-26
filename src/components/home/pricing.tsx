@@ -15,7 +15,7 @@ export default function HomePricing() {
             Every design is free
           </h2>
           <p className="text-pretty font-body text-body-md text-light-on-surface-variant">
-            Download without an account. Sign in to save your invitation, publish a link and manage replies.
+            Create a video and download your MP4 or animated HTML invitation without an account.
           </p>
         </div>
         <PricingPlans headingLevel={3} />

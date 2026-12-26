@@ -57,8 +57,9 @@ try{
   const plans = page.locator(path === "/" ? "#pricing article" : "main article");
   const free = plans.filter({has:page.getByRole("heading",{name:"Free",exact:true})});
   assert.equal(await free.count(),1);
-  await free.getByText("Publish links and manage RSVP (sign-in required)",{exact:true}).waitFor();
-  await free.getByText("Download PNG, JPG and PDF",{exact:true}).waitFor();
+  await free.getByText("Download an MP4 video",{exact:true}).waitFor();
+  await free.getByText("Download an animated HTML invitation",{exact:true}).waitFor();
+  assert.equal(await free.getByText(/Publish links|Download PNG/).count(),0,"Legacy card features stay separate");
   assert.equal(await plans.filter({has:page.getByRole("heading",{name:"Personal",exact:true})}).getByText("Digital sharing",{exact:true}).count(),0);
   assert.equal(await page.getByText("Paid plan checkout",{exact:true}).count(),path==="/pricing"?1:0);
  }

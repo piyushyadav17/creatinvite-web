@@ -23,7 +23,7 @@ export default function Features() {
               </h2>
             </div>
             <p className="max-w-md text-pretty font-body text-body-md text-light-secondary-container md:text-right">
-              Built for families and hosts who want stationery-grade beauty with zero design friction.
+              Make a video for your celebration, from a family Roka to a first birthday.
             </p>
           </div>
 

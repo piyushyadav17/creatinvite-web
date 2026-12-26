@@ -1,120 +1,120 @@
 export const OCCASION_CONTENT = {
   "wedding": {
-    "title": "Free Wedding Invitation Card Maker Online",
-    "intro": "Create a digital wedding invitation with editable wedding invitation templates, family blessings and separate ceremony details. Choose a traditional or modern wedding invitation card design and personalize your shadi card in Hindi or English.",
-    "tip": "List each wedding function separately: Haldi, Mehndi, Sangeet, wedding and reception. Confirm names, date, time and venue with both families. Choose a marriage card design that remains readable on a phone.",
-    "example": "Together with our families, we invite you to celebrate the wedding of [names] on [date] at [venue].",
-    "hindi": "सपरिवार पधारकर वर-वधू को आशीर्वाद दें।",
-    "question": "Can I invite different guests to different functions?",
-    "answer": "Share the appropriate invitation or guest link privately and make the applicable schedule clear; do not assume every guest is invited to every function."
+    "title": "Free Wedding Video Invitation Maker",
+    "intro": "Create an Indian wedding invitation video for WhatsApp. Choose Royal Baraat for a two-day schedule or Ivory Garden for a floral monogram and download the MP4 free.",
+    "tip": "Confirm both names with the families and check each ceremony time. Royal Baraat can show a pre-wedding date and a venue QR code. For a single ceremony, try Ivory Garden and check the initials in the monogram.",
+    "example": "With our families, we invite you to Meera and Aarav’s wedding on 18 February at Lotus Garden, Jaipur. The baraat arrives at 6 pm and the pheras begin at 8 pm.",
+    "hindi": "मीरा और आरव के शुभ विवाह में सपरिवार पधारकर वर-वधू को आशीर्वाद दें। 18 फ़रवरी, लोटस गार्डन, जयपुर। बारात शाम 6 बजे और फेरे रात 8 बजे।",
+    "question": "How do I invite some guests to the reception only?",
+    "answer": "Send those guests a separate reception invitation with the dinner time and venue. Check that the accompanying WhatsApp message and map point to the reception hall."
   },
   "engagement": {
-    "title": "Free Engagement & Roka Invitation Card Maker",
-    "intro": "Choose a free engagement or Roka card. Add both names, the ring ceremony time and a family message in English or Hindi, then download or share on WhatsApp.",
-    "tip": "Include both names, ring ceremony timing, venue and whether a meal follows. Use the engagement invitation card maker for roka wording too; keep the invitation message personal.",
-    "example": "Please join the Sharma and Mehta families for Aditi and Kabir’s Roka on Sunday at noon at Rose Hall, Jaipur. Lunch will follow.",
-    "hindi": "अदिति और कबीर के रोका समारोह में आप सपरिवार आमंत्रित हैं। रविवार, दोपहर 12 बजे, रोज़ हॉल, जयपुर। समारोह के बाद भोजन रहेगा।",
-    "question": "What should a roka card include?",
-    "answer": "Both names, the host families, date, location and a contact for questions."
+    "title": "Roka & Engagement Video Invitation Maker",
+    "intro": "Make a Roka, Sagai or ring ceremony invitation with both names, a Hindi or English message and the venue. Download a free MP4 for WhatsApp.",
+    "tip": "Choose the ceremony name your families use. For a Roka without a ring exchange, change “Our Engagement” to “Roka Ceremony” and replace the line about rings with a request for blessings. Preview the ring artwork before sharing.",
+    "example": "Please join the Sharma and Mehta families for Aditi and Kabir’s Roka on 12 May at noon at Rose Hall, Jaipur. Lunch will follow.",
+    "hindi": "अदिति और कबीर के रोका समारोह में आप सपरिवार आमंत्रित हैं। 12 मई, दोपहर 12 बजे, रोज़ हॉल, जयपुर। समारोह के बाद भोजन रहेगा।",
+    "question": "What should I write for a Sagai with a ring exchange?",
+    "answer": "Try “Join us as Aditi and Kabir exchange rings at 6 pm. Dinner follows at 8 pm.” If the Roka and Sagai take place on different days, send the date and venue for each separately."
   },
   "haldi": {
-    "title": "Free Haldi Invitation Card Templates & Maker",
-    "intro": "Make a Haldi invitation card for the turmeric ceremony. Personalize a cheerful Haldi ceremony invitation or Haldi invite with the venue, time and optional dress code in Hindi or English.",
-    "tip": "Choose warm yellow or marigold-inspired artwork where available. Mention start time, outdoor or indoor location, dress code and the Haldi invitation message.",
-    "example": "Join us for a splash of sunshine, laughter and haldi as we celebrate [name].",
-    "hindi": "हल्दी की खुशियों में आपका सादर आमंत्रण है।",
-    "question": "Should I include a dress code?",
-    "answer": "If the family has one, put it in the dress-code field; avoid making it sound compulsory unless it really is."
+    "title": "Haldi Ceremony Video Invitation Maker",
+    "intro": "Make a Haldi invitation with moving marigolds, a personal message and the ceremony time. Add a dress suggestion and share your video on WhatsApp.",
+    "tip": "Give the exact start time and say whether you will meet on the lawn, rooftop or indoors. If yellow is optional, say so in the message.",
+    "example": "Join us for Meera’s Haldi on 16 February at 10 am on the garden lawn. Wear yellow if you like. Brunch follows at noon.",
+    "hindi": "मीरा की हल्दी में 16 फ़रवरी को सुबह 10 बजे बगीचे में पधारें। चाहें तो पीले कपड़े पहनें। दोपहर 12 बजे भोजन रहेगा।",
+    "question": "How do I mention two separate Haldi ceremonies?",
+    "answer": "Use the name of the person being celebrated in each invitation. Send the matching time and address to each family, especially when both events are on the same morning."
   },
   "mehendi": {
-    "title": "Free Mehndi Invitation Card Maker",
-    "intro": "Create a Mehndi invitation card for a henna afternoon or evening. Personalize your Mehendi invitation with colourful designs, timing, theme and Hindi or English invitation wording.",
-    "tip": "Mention henna start time, refreshments, venue and dress theme. Choose a green, floral or henna-inspired design where available and keep Mehndi invitation wording clear.",
-    "example": "Come celebrate an evening of mehendi, music and memories with [name].",
-    "hindi": "मेहंदी की शाम में सपरिवार आमंत्रित हैं।",
-    "question": "Can I add a Hindi message?",
-    "answer": "Yes, type Hindi or bilingual wording directly in the invitation editor."
+    "title": "Mehndi Video Invitation Maker",
+    "intro": "Create a Mehendi invitation with an animated henna flower. Add the artist’s start time, venue and a short Hindi or English welcome for your guests.",
+    "tip": "Let guests know when the henna artist will be available and when the music starts. If there are limited appointments, ask guests to reserve a time with the host.",
+    "example": "Join us for Ishita’s Mehendi on 16 February at Rose Terrace. Henna from 3 to 6 pm, music and chaat from 5 pm.",
+    "hindi": "इशिता की मेहंदी में 16 फ़रवरी को रोज़ टेरेस पर पधारें। मेहंदी दोपहर 3 से शाम 6 बजे तक लगेगी। शाम 5 बजे से संगीत और चाट का आनंद लें।",
+    "question": "Can I put the Mehndi message in Hindi?",
+    "answer": "Yes. Enter a short line such as “आइए, साथ मिलकर मेहंदी की शाम सजाएँ।” Preview the spelling and line breaks on your phone before sending."
   },
   "sangeet": {
-    "title": "Free Sangeet Invitation Card Maker",
-    "intro": "Create a Sangeet invitation card for an evening of dance, music and family performances. Personalize your Sangeet invitation with the programme, dinner and venue.",
-    "tip": "Distinguish arrival time from performances and dinner; tell guests whether to prepare a dance and include a theme if appropriate.",
-    "example": "Get ready to dance the night away at the sangeet of [names]!",
-    "hindi": "संगीत संध्या में आपका हार्दिक स्वागत है।",
-    "question": "Can I include a programme?",
-    "answer": "Yes, use celebration functions or extra pages for a schedule; preview it on a phone."
+    "title": "Sangeet Video Invitation Maker",
+    "intro": "Create a Sangeet invitation video with music, dancing notes and a violet stage. Include the couple’s names, performance time and dinner plans.",
+    "tip": "Give guests the time to take their seats. Send performers a separate rehearsal time so relatives do not arrive during the sound check.",
+    "example": "Join Sia and Aarav for Sangeet night on 17 February at Rhythm Hall. Doors open at 6 pm, family dances start at 7 pm and dinner follows at 9 pm.",
+    "hindi": "सिया और आरव की संगीत संध्या में 17 फ़रवरी को रिदम हॉल पधारें। स्वागत शाम 6 बजे, नृत्य शाम 7 बजे और भोजन रात 9 बजे से।",
+    "question": "Where should I put the full programme?",
+    "answer": "Keep the video message short, for example “Take your seats by 7 pm for the family dances.” Put the running order and song requests in the accompanying chat."
   },
   "reception": {
-    "title": "Free Wedding Reception Invitation Card Maker",
-    "intro": "Design a wedding reception invitation card for dinner or a celebration after the marriage. Personalize your reception invitation with its own date, venue and welcome message.",
-    "tip": "Use the reception venue and time rather than the wedding venue if they differ. Include dinner details and a clear response request for guests.",
-    "example": "Please join us for an evening reception celebrating the marriage of [names].",
-    "hindi": "विवाह स्वागत समारोह में आपकी उपस्थिति सादर अपेक्षित है।",
-    "question": "Can a reception have its own link?",
-    "answer": "Create and publish a separate invitation when the reception audience or venue differs."
+    "title": "Wedding Reception Video Invitation Maker",
+    "intro": "Make a separate wedding reception invitation with a palace at dusk, the newlyweds’ names and dinner details. Download a free video for WhatsApp.",
+    "tip": "Give the reception date, hall and entrance even if guests attended the wedding. Mention when the couple will greet guests and when dinner is served.",
+    "example": "Please join us for Riya and Arjun’s wedding reception on 19 February at Palace Hall, Udaipur. Meet the couple at 7 pm and stay for dinner at 8 pm.",
+    "hindi": "रिया और अर्जुन के विवाह के उपलक्ष्य में 19 फ़रवरी को पैलेस हॉल, उदयपुर में सपरिवार पधारें। स्वागत शाम 7 बजे और रात्रिभोज 8 बजे से।",
+    "question": "How do I ask for a dinner headcount?",
+    "answer": "Add a reply deadline in the WhatsApp message. For example, “Please let us know by 12 February how many adults and children will join us for dinner.”"
   },
   "birthday": {
-    "title": "Free Birthday Invitation Card Maker",
-    "intro": "Create a first birthday invitation, a kids’ party card or a milestone birthday invite. Add a name, party time and venue, then download it free.",
-    "tip": "Include age if desired, party duration, location and whether parents should stay. For a birthday invitation card with photo, check that the selected design supports a photo before editing.",
+    "title": "Free Birthday Video Invitation Maker",
+    "intro": "Create a birthday invitation video with a cake, candles and balloons. Add a first birthday or party message, time and venue, then download an MP4 for WhatsApp.",
+    "tip": "Include the birthday name, party hours and cake-cutting time. For a children’s party, tell parents whether to stay or return for pickup and ask about food allergies privately.",
     "example": "Aarav turns one! Join us for cake and games on Sunday, 4–6 pm, at Garden Hall. Parents are welcome. Please reply by Friday.",
     "hindi": "आरव के पहले जन्मदिन पर केक और खेलों के लिए सपरिवार पधारें। रविवार, शाम 4 से 6 बजे तक, गार्डन हॉल। कृपया शुक्रवार तक आने की सूचना दें।",
-    "question": "Can I create a birthday card without signing in?",
-    "answer": "You can start designing and preview or download available designs without signing in; account saving and publishing require sign-in."
+    "question": "Can I make a first birthday video without signing in?",
+    "answer": "Yes. Open Candle Wishes, change the name line to “Aarav turns one” and check the party details in the preview. Download the video before closing the tab."
   },
   "anniversary": {
-    "title": "Free Anniversary Invitation Card Maker",
-    "intro": "Make an anniversary invitation card for a family dinner, silver jubilee or golden anniversary. Edit names, milestone and anniversary invitation message in Hindi or English.",
-    "tip": "Check the milestone year and couple names; for 25th or 50th anniversary celebrations include a clear start time. Share surprise plans only with intended guests.",
-    "example": "Join us in celebrating [number] wonderful years of love and togetherness with [names].",
-    "hindi": "विवाह वर्षगांठ के शुभ अवसर पर सादर आमंत्रण।",
+    "title": "Wedding Anniversary Video Invitation Maker",
+    "intro": "Make a 25th, 50th or other wedding anniversary invitation with blooming roses and a gold heart. Add the couple’s names and a personal message for WhatsApp.",
+    "tip": "Check the number of years and put the milestone in the event title. For a silver or golden jubilee hosted by children, include the parents’ names and a contact for replies.",
+    "example": "Help us celebrate 25 years of Neha and Rahul’s marriage on 8 June at Rose Hall. Please arrive by 6 pm for the surprise at 6:30.",
+    "hindi": "नेहा और राहुल की शादी की 25वीं सालगिरह पर 8 जून को रोज़ हॉल में पधारें। उन्हें सरप्राइज़ देने के लिए कृपया शाम 6 बजे तक पहुँचें।",
     "question": "What if the anniversary is a surprise?",
-    "answer": "Send invitations only to intended guests and avoid publishing sensitive plans widely."
+    "answer": "Send the video in a private chat that excludes the couple. Ask guests to reply to the organiser and include a separate arrival time for the surprise."
   },
   "baby-shower": {
-    "title": "Baby Shower & Godh Bharai Invitation Maker",
-    "intro": "Create a baby shower invitation or Godh Bharai invitation card with the guest of honour, host and ceremony details. Personalize the invitation in Hindi or English.",
-    "tip": "Include ceremony timing, location and any gift or dress preference if appropriate. Do not include a due date or personal information unless the family wants to share it.",
-    "example": "A little blessing is on the way! Join us to celebrate [name] at our baby shower.",
-    "hindi": "गोद भराई के शुभ अवसर पर सादर आमंत्रण।",
+    "title": "Baby Shower & Godh Bharai Video Invitations",
+    "intro": "Personalise a moon and stars invitation for a baby shower or Godh Bharai. Add a family welcome, ceremony time and venue for a video you can send on WhatsApp.",
+    "tip": "Use the family’s preferred name for the ceremony. Include the guest of honour, host and gathering time. If lunch follows the blessings, give both times.",
+    "example": "Join us for Mira’s Godh Bharai on 7 July at Moon Hall. Blessings begin at 11 am, followed by lunch at 1 pm.",
+    "hindi": "मीरा की गोद भराई में 7 जुलाई को मून हॉल में सपरिवार पधारें। रस्म सुबह 11 बजे और भोजन दोपहर 1 बजे से होगा।",
     "question": "Do I need to include a due date?",
     "answer": "No. Share only the details the family is comfortable making available to guests."
   },
   "housewarming": {
-    "title": "Free Griha Pravesh & Housewarming Invitation Card Maker",
-    "intro": "Create a Griha Pravesh invitation card or housewarming invitation card with bilingual wording, puja timings and directions. Edit your invitation online and download the available card formats for free.",
-    "tip": "Confirm puja timing, full address, landmark and meal time. Add your family names and a Griha Pravesh invitation message; review the directions action on a published link.",
-    "example": "With gratitude and joy, we invite you to our new home for Griha Pravesh on [date].",
-    "hindi": "गृह प्रवेश एवं पूजन के शुभ अवसर पर सपरिवार पधारें।",
-    "question": "How can guests find the venue?",
-    "answer": "Add the full venue address; a published invitation provides a directions action using that address."
+    "title": "Griha Pravesh & Housewarming Video Invitations",
+    "intro": "Create a Griha Pravesh invitation video in Hindi or English. Add your family name, puja time and new address, then send the MP4 with a map pin on WhatsApp.",
+    "tip": "Confirm when the puja begins and when guests should join for prasad or lunch. Include the building and flat number, and send the gate or landmark in a private message.",
+    "example": "Please bless our new home on 5 May. Join the Gupta family at Flat 402, A Block, Garden Heights for Griha Pravesh puja at 9 am and lunch at noon.",
+    "hindi": "गुप्ता परिवार के गृह प्रवेश पर 5 मई को फ्लैट 402, ए ब्लॉक, गार्डन हाइट्स में सपरिवार पधारें। पूजा सुबह 9 बजे और भोजन दोपहर 12 बजे से होगा।",
+    "question": "How can guests find the right entrance?",
+    "answer": "Check the map pin from a guest’s phone. Send the gate number and a tappable map link alongside the MP4, or use the directions in the animated HTML invitation."
   },
   "festival": {
-    "title": "Festival & Puja Invitation Card Maker",
-    "intro": "Make a festival invitation card or puja invitation card for Satyanarayan puja, satsang, a Diwali party or Holi gathering. Use an available festive design and personalize the ritual name and details.",
-    "tip": "State the particular festival or puja, ritual start time, venue and prasad or meal timing. Use the appropriate wording for the celebration rather than claiming a dedicated design is available.",
-    "example": "Please join our family for [festival or puja] and share in the celebrations.",
-    "hindi": "पूजन एवं मंगल समारोह में आपका सादर आमंत्रण है।",
+    "title": "Festival & Puja Video Invitation Maker",
+    "intro": "Use glowing diyas to invite family to Diwali, aarti or a puja. Personalise the festival name, prayer time and prasad details and download a free MP4.",
+    "tip": "Lead with the name of the festival or puja. When the gathering begins before the prayers, give the arrival time and aarti time separately.",
+    "example": "Join the Verma family for Diwali at our home. Come by 6 pm to light diyas together. Aarti begins at 6:30 pm, followed by sweets.",
+    "hindi": "वर्मा परिवार की ओर से दीपावली पर सादर आमंत्रण। शाम 6 बजे साथ मिलकर दीये जलाएँगे। साढ़े 6 बजे आरती होगी और उसके बाद प्रसाद मिलेगा।",
     "question": "Can I use the same design for different festivals?",
     "answer": "Yes, personalize the heading, message and event details to match your own celebration."
   },
   "party": {
-    "title": "Party Invitation Card Maker",
-    "intro": "Create a party invitation card for a dinner, house party, kitty party or other gathering. Personalize a flexible design with date, time, venue and theme.",
-    "tip": "Include start time, location, theme and whether guests need to bring anything. For a kitty party invitation card, add the host name and any dress or activity details.",
-    "example": "Join us for a private dinner on Saturday at 8 pm. We’ll send the address when you confirm. Please let us know about any food allergies.",
-    "hindi": "मिलन समारोह में आपका हार्दिक स्वागत है।",
-    "question": "How do I share the invitation?",
-    "answer": "Download a card to send in a chat, or sign in to publish and share a link."
+    "title": "Free Party Video Invitation Maker",
+    "intro": "Make a dance party, dinner or get-together invitation with a spinning disco ball. Add a theme, start time and venue, then download your video for WhatsApp.",
+    "tip": "Say what kind of party you are hosting and whether dinner is included. Mention a theme or anything guests should bring. For a private party, share the address directly.",
+    "example": "Join us for retro night at Groove Hall on 14 June. Dinner at 8 pm, dancing from 9 pm. Send us your favourite song by Friday!",
+    "hindi": "14 जून को ग्रूव हॉल में रेट्रो नाइट के लिए पधारें। रात 8 बजे खाना और 9 बजे से डांस। शुक्रवार तक अपना पसंदीदा गाना ज़रूर भेजें।",
+    "question": "How can friends send song requests?",
+    "answer": "Ask for one song per guest in the WhatsApp caption. Keep the replies in the same chat so you can collect them before the party."
   },
   "other": {
-    "title": "Special Event Invitation Card Maker",
-    "intro": "Make a personalized invitation for a naming ceremony, mundan, retirement, graduation or corporate event using the available flexible special-event designs.",
-    "tip": "For a naming ceremony invitation card or mundan invitation card, state the ritual, host, time and location. For a retirement or graduation invitation card or corporate event invitation, include the agenda and response deadline.",
-    "example": "You are cordially invited to [event] hosted by [name] on [date] at [venue].",
-    "hindi": "विशेष समारोह में आपकी सादर उपस्थिति अपेक्षित है।",
-    "question": "Can I create a mundan or corporate invitation?",
-    "answer": "Use the Other Special Event category and replace the sample text with the appropriate ceremony or business details."
+    "title": "Custom Event Video Invitation Maker",
+    "intro": "Turn an animated envelope into a naming ceremony, graduation or retirement invitation. Enter the event title, host and venue and download a personalised MP4.",
+    "tip": "Name the occasion in the title. For a naming ceremony, say when the name will be announced. For a retirement gathering, include the farewell time and who is collecting replies.",
+    "example": "Join us for our daughter’s naming ceremony at Lotus Hall on 3 March. We’ll announce her name at 11 am and have lunch together at noon.",
+    "hindi": "हमारी बेटी के नामकरण में 3 मार्च को लोटस हॉल में सपरिवार पधारें। नामकरण सुबह 11 बजे और भोजन दोपहर 12 बजे से होगा।",
+    "question": "Can I use this invitation for a mundan?",
+    "answer": "Yes. Change the event title to “Mundan Ceremony”, add the child’s name and replace the sample message with the family’s invitation. Include the time of the ritual and the venue."
   }
 } as const;
 export type OccasionSlug = keyof typeof OCCASION_CONTENT;

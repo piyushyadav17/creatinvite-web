@@ -2,16 +2,16 @@ export type BlogArticle = {slug:string;title:string;category:string;event:string
 export const ARTICLES: BlogArticle[] = [
   {
     "slug": "what-is-a-digital-invitation",
-    "title": "What is a digital invitation? Card, PDF and link explained",
+    "title": "What Is a Digital Invitation? Cards, Videos and Links",
     "category": "Invitation basics",
     "event": "",
     "image": "/images/invite/collection/minimal.svg",
-    "description": "What is a digital invitation? Compare a digital card, PDF and shareable link, with practical examples and privacy tips.",
-    "intro": "A digital invitation is an event invitation shared electronically instead of on paper. It can be a picture, a PDF or a web page that guests open on their phone. The best format depends on whether you need a simple announcement or ongoing access to updated details.",
+    "description": "Compare digital invitation cards, MP4 videos, PDFs, animated HTML files and hosted links. See when to use each and how to share event details privately.",
+    "intro": "A digital invitation is an invitation you send electronically. It could be an image in a chat, a PDF, a video, an animated file or a link to a web page. Choose the format based on how guests will open it and whether you expect the details to change.",
     "sections": [
       [
         "Choose the right format",
-        "A PNG or JPG is useful for a quick WhatsApp message. A PDF keeps a document-like layout and can be saved for printing, although print quality depends on the export and printer. An invitation link can open a page with event details, directions and RSVP options. A static file cannot automatically change after you send it."
+        "A PNG or JPG is easy to scan, a PDF keeps a layout for printing and an MP4 lets guests watch an invitation with music. An animated HTML file can include directions. A hosted page gives the organiser one place to update the details. Files already sent to guests stay unchanged."
       ],
       [
         "Prepare your invitation details",
@@ -22,57 +22,57 @@ export const ARTICLES: BlogArticle[] = [
         "Open the card on a small phone and check whether the date and location are legible. A long message can make important details difficult to find. Send a brief personal note with the card and include only the contact information guests really need."
       ],
       [
-        "Keep control of what you publish",
-        "Anyone with an active published CreateInvite link can view its published content. Send the link only to intended guests. If a detail changes, update and republish it; an old downloaded image or PDF will not update."
+        "Protect the details you share",
+        "Files can be forwarded. Anyone with an active published CreateInvite link can also view its published content. Send personal addresses and guest-specific links privately."
       ],
       [
-        "Create a card with CreateInvite",
-        "Choose an occasion, select a design, fill in your details and preview the result. Download the available formats without paying, or sign in to save and publish the link. Check the pricing page for current availability."
+        "Make a video invitation",
+        "Choose an occasion, select a design and enter the names, date and venue. Watch the preview and download the MP4 or animated HTML invitation for free. Keep the tab open until you have saved the file."
       ],
       [
-        "Example: choose a format",
-        "For a family dinner, a downloaded image may be enough. For a wedding with several functions, a published link can show the schedule and directions. Send corrections directly when important details change."
+        "Which format would suit my guests?",
+        "For a family dinner, a photo of the invitation may be enough. For a two-day wedding, send a short video and include the schedule in your chat. If guests need frequent updates, choose a hosted page and send any corrections directly too."
       ]
     ],
     "faq": [
-      "Does a guest need an app?",
-      "No. A published invitation opens in a web browser, while a downloaded image or PDF can be opened normally."
+      "Do guests need a CreateInvite account?",
+      "No. Guests can play a downloaded MP4 on their device. A compatible browser can open an animated HTML invitation or an earlier published card link."
     ],
     "published": "2026-12-07",
-    "updated": "2026-12-13"
+    "updated": "2026-12-26"
   },
   {
     "slug": "how-to-create-a-free-digital-invitation",
-    "title": "How to make an invitation card online for free",
+    "title": "How to Make a Free Video Invitation Online",
     "category": "Invitation basics",
     "event": "",
     "image": "/images/invite/collection/floral.svg",
-    "description": "Learn how to make an invitation card online free: select a design, edit event details, preview and download or publish a link.",
-    "intro": "You can create an invitation with CreateInvite by choosing a design, entering your event details and reviewing the preview. Available designs and downloads can be used without payment. Sign in when you want to save to your account or publish an invitation link.",
+    "description": "Make a video invitation online without signing in. Choose a design, add names and music, check the details and download an MP4 or animated HTML invitation.",
+    "intro": "You can make a free invitation in your browser. Choose the occasion, replace the sample details and preview each scene. Download your MP4 before closing the tab, then attach it to a message for your guests.",
     "sections": [
       [
-        "Step 1: Choose the occasion and layout",
+        "Step 1. Choose the occasion and layout",
         "Start with wedding, birthday, housewarming or the relevant celebration. Choose a template that leaves room for the names and venue. For long bilingual messages, a simple layout is often easier to read than a highly decorated design."
       ],
       [
-        "Step 2: Enter your event details",
+        "Step 2. Enter your event details",
         "Replace every sample name, date and address. Use an unambiguous date such as 18 January 2027 and specify AM or PM. Add a landmark when the venue is difficult to find. English, Hindi or a combination can be typed into the form."
       ],
       [
-        "Step 3: Personalize and preview",
-        "Adjust the font, paper colour and alignment as needed. If you have several ceremonies, add the function details rather than forcing everything onto one crowded card. Check line breaks and the size of the names on a phone."
+        "Step 3. Watch the preview",
+        "Check each scene with the sound off first. Make sure the ceremony name, start time and address make sense on their own. If you add music from your device, use a track you have permission to share and listen through to the end."
       ],
       [
-        "Step 4: Save, download or publish",
-        "Save a device draft if you need to finish later. Download PNG, JPG or PDF from Preview. To keep an account copy or publish a link, sign in and follow the save or publish flow. A downloaded file is a snapshot of the current design."
+        "Step 4. Choose your download",
+        "Choose Download MP4 for WhatsApp. Choose Animated invite for an HTML file that guests can open in a compatible browser for directions. Video edits stay in the tab, so wait for the download to finish before closing it."
       ],
       [
         "Before you send it",
         "Check spelling with another person, open the file or link on a different device, and verify the venue and time. If you send a revised file, make it clear that it replaces the old invitation."
       ],
       [
-        "Check your invitation before downloading",
-        "Read the date and venue at phone size, verify spelling, check the selected layout and send a test copy to yourself. Sign in if you want to save to your account or publish a link."
+        "If the venue is hard to find",
+        "Test the map pin separately. A guest at the wrong gate will appreciate a note such as “Use the entrance opposite the metro station and take the lift to Hall B on the second floor.” Send it with the file so it can be searched later."
       ]
     ],
     "faq": [
@@ -80,97 +80,97 @@ export const ARTICLES: BlogArticle[] = [
       "No. The currently available free features do not require a paid plan; future paid checkout is not launched."
     ],
     "published": "2026-12-07",
-    "updated": "2026-12-13"
+    "updated": "2026-12-26"
   },
   {
     "slug": "send-invitations-on-whatsapp",
-    "title": "How to send an invitation card on WhatsApp",
+    "title": "How to Send an Invitation Video or Card on WhatsApp",
     "category": "Sharing and RSVP",
     "event": "",
     "image": "/images/invite/collection/traditional.svg",
-    "description": "Learn how to share a WhatsApp invite card as an image, PDF or published link, with a sample message and privacy checks.",
-    "intro": "Send a digital invitation on WhatsApp by attaching the downloaded image or PDF, or by pasting an active published invitation link into a chat. Review the recipient list and the actual message before tapping Send.",
+    "description": "Send an invitation on WhatsApp with a video, image, PDF or existing link. Use a ready-to-edit caption and check the venue, date and guest list before sharing.",
+    "intro": "Download your invitation, open the recipient’s WhatsApp chat and use the attachment menu to choose the file. Add a personal message with the event date, time and venue. Check the recipient and preview, then send.",
     "sections": [
       [
-        "Decide between a picture and a link",
-        "An image is convenient when the details are final and guests need only the date and venue. A link works better when you want guests to see the current published details, use directions or respond to an RSVP. A PDF may be useful when guests want to keep a document."
+        "Send a video invitation from your phone",
+        "In CreateInvite, select Download MP4 and wait for the file to finish saving. Play the saved video once. In WhatsApp, open the chat, tap the plus or attachment icon and choose the photo or video option. Select the MP4. If it is in Downloads, look in your file picker or share it from the Files app."
       ],
       [
-        "Share a downloaded card",
-        "In CreateInvite, open Preview and download a PNG, JPG or PDF. Open WhatsApp, choose the correct contact or family group, attach the file and add a personal message. If WhatsApp compresses the image, send the PDF or use the document attachment option where appropriate."
+        "Send a card image, PDF or link",
+        "For a card already saved as a picture, use the photo option. For a PDF, choose Document and find the file. For an earlier published invitation, open the guest link yourself before pasting it into the chat. Keep any personalised RSVP link in the intended guest’s private chat."
       ],
       [
-        "Share a published invitation",
-        "Sign in, save and publish the invitation, then open the link in a separate browser to check it. Use the WhatsApp share action or copy the link into a message. CreateInvite opens sharing; it does not automatically send messages or prove delivery."
+        "A wedding invitation message for WhatsApp",
+        "“Dear Nisha, we’d love you to join us for Meera and Aarav’s wedding on 18 February at Lotus Garden, Jaipur. The baraat arrives at 6 pm. Please let us know by 10 February if you can make it. I’ll send the map pin below.”"
       ],
       [
-        "Example message",
-        "Dear [name], we would love to have you with us for [occasion] on [date]. Please find our invitation here: [link]. Kindly let us know if you can join. With love, [host]. For a Hindi message: सादर आमंत्रण! कृपया निमंत्रण देखें और अपनी उपस्थिति की सूचना दें।"
+        "जन्मदिन का निमंत्रण संदेश",
+        "आरव के पहले जन्मदिन पर आप सपरिवार आमंत्रित हैं। 8 जून को शाम 4 बजे गार्डन हॉल में मिलते हैं। केक शाम 5 बजे काटेंगे। कृपया 5 जून तक आने की सूचना दें।"
       ],
       [
-        "Avoid accidental oversharing",
-        "Send private guest RSVP links only to the intended guest. Do not post a home address, children's details or contact numbers in public groups unless you are comfortable with the audience. A forwarded public link may reach people you did not invite."
+        "Test the message before sending it widely",
+        "Send a copy to yourself and try reading the time with the sound off. Paste a map link separately so a guest watching the video on the same phone can open directions. Check the address against the venue booking, especially if the venue has several branches."
       ],
       [
-        "Wedding invitation message for WhatsApp",
-        "Try: Together with our families, we invite you to celebrate our wedding on [date] at [venue]. Please find the details on our invitation. We look forward to seeing you!"
+        "When the details change",
+        "Send a correction in the same chat and name the changed detail first. For example, “Venue update for 18 February — please use the east gate of Lotus Garden. The 6 pm start is unchanged.” Send the revised video too. Copies already downloaded will still show the original details."
       ]
     ],
     "faq": [
-      "Can I update the invite after sending it?",
-      "You can edit and republish an active invitation link. A previously sent image or PDF must be replaced with a new copy."
+      "Can I add a clickable map to the MP4?",
+      "A URL shown inside a video is part of the picture. Put a tappable link in the WhatsApp message or use the directions in the animated HTML invitation."
     ],
     "published": "2026-12-07",
-    "updated": "2026-12-13"
+    "updated": "2026-12-26"
   },
   {
     "slug": "what-is-rsvp",
-    "title": "What is RSVP? Meaning, examples and invitation replies",
+    "title": "RSVP Meaning in Hindi and English With Reply Examples",
     "category": "Sharing and RSVP",
     "event": "",
     "image": "/images/invite/collection/minimal.svg",
-    "description": "Understand what RSVP is, why it matters, how to set a response deadline and how guests reply to an RSVP invitation.",
-    "intro": "RSVP comes from the French phrase Répondez s'il vous plaît, meaning please respond. On an invitation, it asks guests to tell the host whether they can attend. A clear RSVP helps the host plan food, seating and arrangements.",
+    "description": "What does RSVP mean on an invitation? Find the full form, Hindi meaning, polite yes and no replies, and a WhatsApp example for confirming family numbers.",
+    "intro": "RSVP means “please reply”. It comes from the French phrase “répondez s’il vous plaît”. On an invitation, it asks you to tell the host whether you will attend. Reply by the date shown, even if you cannot come.",
     "sections": [
       [
-        "What to ask your guests",
-        "Ask whether the invited guest or family can attend and how many people are coming if your event allows that. Avoid collecting unnecessary personal information. For different functions, make it clear which event the reply applies to."
+        "RSVP का मतलब क्या है?",
+        "निमंत्रण पत्र पर RSVP का अर्थ है “कृपया उत्तर दें।” मेज़बान को बताइए कि आप आएँगे या नहीं। अगर पूरे परिवार को बुलाया गया है, तो आने वाले लोगों की संख्या भी बता दीजिए।"
       ],
       [
-        "Choose a practical deadline",
-        "Work backwards from the date when you need to confirm catering or seating. For example, if a venue needs the final count on 10 February, set a response deadline a few days earlier so you can follow up with guests who have not answered."
+        "How to accept an invitation on WhatsApp",
+        "“Thank you for inviting us to the reception on 15 May. We’d love to come. Please count two adults and one child for dinner. See you there! — Neha” If the host sent a reply form, submit the same details there so your party is counted once."
       ],
       [
-        "Use an RSVP link in CreateInvite",
-        "Sign in and publish your invitation. If RSVP collection is enabled, use the guest management tools to manage invitees and share their individual response links. Guests can respond through the invitation experience. Review responses in My Invitations rather than treating every sent message as acceptance."
+        "How to decline politely",
+        "“Thank you for thinking of us. We won’t be able to join you on 15 May, but we send our warmest wishes to you both.” A short reply is enough. If your plans change after you accept, tell the host as soon as possible."
       ],
       [
-        "Write a polite response request",
-        "Example: Please confirm your attendance by [date] so we can make arrangements. We look forward to celebrating with you. In Hindi: कृपया [तिथि] तक अपनी उपस्थिति की पुष्टि करें।"
+        "हिंदी में निमंत्रण का जवाब",
+        "आने पर लिखें “निमंत्रण के लिए धन्यवाद। हम दोनों 15 मई को रात्रिभोज में ज़रूर आएँगे।” न आ पाने पर लिखें “निमंत्रण के लिए बहुत धन्यवाद। इस बार हम शामिल नहीं हो पाएँगे। आप दोनों को हमारी शुभकामनाएँ।”"
       ],
       [
-        "Follow up carefully",
-        "Send a personal reminder to people who have not replied. Do not publish a guest list or individual reply link in a group chat. Recheck the final headcount against later changes before ordering food or arranging seats."
+        "How to ask for an RSVP as a host",
+        "“Please reply to Neha by 8 May with the number of adults and children joining us for dinner on 15 May.” Set the deadline a few days before the caterer needs the final count. For multiple functions, ask for each separately. A family of four may attend the wedding but only two may stay for dinner."
       ],
       [
-        "A practical RSVP example",
-        "Please let us know by [date] whether you can attend the ceremony. If the host uses a guest-specific response link, send it only to its intended guest. Do not treat a message read receipt as a confirmed response."
+        "Where to record replies",
+        "For an MP4 invitation, put the request in the accompanying message. Record confirmed numbers by household and follow up privately with anyone still unsure. A read receipt only tells you the message was opened. For earlier CreateInvite cards with RSVP enabled, check My Invitations before following up."
       ]
     ],
     "faq": [
-      "Is RSVP the same as a WhatsApp delivery receipt?",
-      "No. A delivered or read message does not establish attendance. RSVP is a guest's response to the invitation."
+      "What does “regrets only” mean?",
+      "The host is asking you to reply if you cannot attend. If you can attend, follow any additional instructions on the invitation, such as confirming a meal choice."
     ],
     "published": "2026-12-07",
-    "updated": "2026-12-13"
+    "updated": "2026-12-26"
   },
   {
     "slug": "digital-wedding-invitation-guide",
-    "title": "Digital wedding invitation guide: cards, PDF and links",
+    "title": "Indian Wedding Invitation Guide for Families",
     "category": "Wedding guides",
     "event": "wedding",
     "image": "/images/invite/gold-lotus.png",
-    "description": "Plan a digital wedding invitation, choose a wedding invitation card PDF or image, and organize multiple Indian wedding functions.",
+    "description": "Plan an Indian wedding invitation with both families’ names, Hindi and English wording, ceremony times and venue details. Choose a video format for your guests.",
     "intro": "An Indian digital wedding invitation should clearly state the couple's names, ceremony date and venue, and the functions each guest is invited to. Start by agreeing on the details with both families, then choose the design.",
     "sections": [
       [
@@ -179,23 +179,23 @@ export const ARTICLES: BlogArticle[] = [
       ],
       [
         "Plan the function schedule",
-        "A haldi at 10 AM, mehendi at 2 PM and sangeet at 6 PM are separate events even if they occur on the same date. Add each function with its own start time and venue. CreateInvite supports celebration functions and separate or combined schedule pages. If the guest lists differ, use a separate invitation where needed."
+        "Haldi at 10 am, Mehendi at 2 pm and Sangeet at 6 pm need separate entries even on the same date. Royal Baraat has a pre-wedding day and a wedding day. If guests are joining different events, send each group only the functions they should attend."
       ],
       [
         "Wording for both families",
         "Together with our families, [names] request the pleasure of your company at their wedding on [date] at [venue]. Hindi example: आप सपरिवार पधारकर वर-वधू को अपना स्नेह और आशीर्वाद प्रदान करें। Replace these placeholders and ask both families to approve the final text."
       ],
       [
-        "Choose a design for readability",
-        "Royal or traditional designs suit ceremonial wording; floral and editorial styles can work for shorter messages. Preview the whole card on a mobile screen, especially names in Devanagari and the full address. Check the PDF or image export before forwarding."
+        "Choose between two wedding designs",
+        "Royal Baraat shows a procession and can include a venue QR code and a two-day programme. Ivory Garden shows a floral monogram. Check both names and the address on a phone, especially when entering Hindi text."
       ],
       [
-        "Send with the right information",
-        "Share a personal WhatsApp message with the invitation. If you publish a link, open it as a guest to check directions and RSVP. Keep a backup downloaded card and avoid posting private guest links publicly."
+        "Send the invitation with a personal note",
+        "Include the correct venue pin in the chat and ask guests to reply by a date. Someone watching an invitation on their phone may have no second device to scan a QR code."
       ],
       [
-        "Choose a wedding invitation card PDF or link",
-        "A PDF is useful as a saved copy. A published link is more useful for venue directions, schedule details and RSVP when enabled. Keep all copies consistent and send updated details when plans change."
+        "Video, PDF or link?",
+        "An MP4 plays in a chat and an animated HTML file can open directions in a browser. A PDF works for guests who want a document to print. A hosted page can display changes after publication. CreateInvite’s current wedding designs offer the first two formats."
       ]
     ],
     "faq": [
@@ -203,15 +203,15 @@ export const ARTICLES: BlogArticle[] = [
       "Yes. You can enter either language or combine them in the editor. Full translated website interface coverage is separate from invitation text support."
     ],
     "published": "2026-12-07",
-    "updated": "2026-12-13"
+    "updated": "2026-12-26"
   },
   {
     "slug": "birthday-invitation-card-guide",
-    "title": "Birthday invitation card guide and WhatsApp invitation messages",
+    "title": "Birthday Invitation Messages for Kids and Adults",
     "category": "Birthday guides",
     "event": "birthday",
     "image": "/images/invite/collection/kids.svg",
-    "description": "Find birthday invitation message examples for first birthdays, kids and adults, plus tips for making and sharing your card.",
+    "description": "Find birthday invitations for WhatsApp, from a first birthday to a milestone dinner. Include party times, cake cutting, parent pickup and a reply date.",
     "intro": "A birthday invitation should tell guests whose birthday it is, when and where the party takes place, and what they need to know before arriving. Choose a style that matches the age group and type of celebration.",
     "sections": [
       [
@@ -223,20 +223,20 @@ export const ARTICLES: BlogArticle[] = [
         "For a dinner, rooftop party or milestone birthday, choose a more restrained layout. Specify arrival time and whether guests need to confirm attendance. For a surprise celebration, make the surprise instruction clear in the private message, not on a widely accessible link."
       ],
       [
-        "Example invitations",
-        "Kids' party: Let's celebrate [name]'s [age] birthday with cake, games and fun! Join us on [date], [time], at [venue]. Adult dinner: Please join us for an evening of laughter and celebration as [name] marks a special milestone. Hindi: जन्मदिन के शुभ अवसर पर आपका सादर आमंत्रण है।"
+        "Birthday invitation examples",
+        "“Join us for Anaya’s fifth birthday at Play Garden on 8 June from 4 to 6 pm. Please bring socks for the play area. Parents are welcome.” For dinner, try “Come celebrate Dev’s 30th with us at Olive Hall on 10 June at 8 pm. Please confirm by 5 June so we can book the table.”"
       ],
       [
-        "Create and check the card",
-        "Open the Birthday category in CreateInvite, select a design, replace the sample details and review the preview. If you use a photo, choose one you have permission to share. Download the card or publish a link after signing in."
+        "Make a birthday video",
+        "Open Candle Wishes and change the event title and name line. Try “Aarav turns one” with the message “Join us for cake at 5 pm. Parents, please stay for tea.” Set the party start time separately and watch the downloaded MP4 before sending."
       ],
       [
         "Send to the intended guests",
         "For a children's party, contact parents or guardians. A short WhatsApp message asking them to confirm attendance can prevent confusion about the number of adults and children. If the venue changes, send a clear update."
       ],
       [
-        "Birthday invitation message for WhatsApp",
-        "First birthday: Our little [name] turns one! Join us on [date] at [venue] for cake and smiles. Kids: Come celebrate [name] with games and cake on [date]! Adults: Join me for a birthday dinner at [venue] on [date]. Add the time and RSVP details before sending."
+        "First birthday message for WhatsApp",
+        "“Our little Aarav turns one! Join us on 8 June at Garden Hall from 4 to 6 pm. Cake at 5 pm. Please tell us by 5 June how many of you can come.” In Hindi, try “आरव के पहले जन्मदिन पर 8 जून को शाम 4 बजे गार्डन हॉल में सपरिवार पधारें। शाम 5 बजे केक काटेंगे।”"
       ]
     ],
     "faq": [
@@ -244,146 +244,134 @@ export const ARTICLES: BlogArticle[] = [
       "No. Include the age only when it suits the celebration and the person is comfortable sharing it."
     ],
     "published": "2026-12-07",
-    "updated": "2026-12-13"
+    "updated": "2026-12-26"
   },
   {
     "slug": "griha-pravesh-invitation-wording",
-    "title": "Griha Pravesh invitation wording in Hindi and English",
+    "title": "Griha Pravesh Invitation Messages in Hindi and English",
     "category": "Indian occasions",
     "event": "housewarming",
     "image": "/images/invite/gold-lotus.png",
-    "description": "Find a Griha Pravesh invitation message for puja, housewarming, meals and venue directions in Hindi and English.",
-    "intro": "A Griha Pravesh invitation welcomes friends and family to a new home and, where applicable, a housewarming puja. The wording should be warm and respectful while making the ceremony time and location easy to understand.",
+    "description": "Choose a Griha Pravesh invitation message for WhatsApp, with Hindi and English examples for puja, lunch, family blessings and directions to the new home.",
+    "intro": "For a Griha Pravesh invitation, start with the family’s welcome and give the puja time, meal time and complete new address. These examples use sample details. Replace the date, flat number and family name before sending.",
     "sections": [
       [
-        "Traditional Hindi wording",
-        "ईश्वर की कृपा से हमारे नए गृह के प्रवेश एवं पूजन के शुभ अवसर पर आप सपरिवार सादर आमंत्रित हैं। कृपया [तिथि] को [समय] पर पधारकर हमें अपना आशीर्वाद दें। स्थान: [पता]। सादर, [परिवार का नाम]। Replace the placeholders with your actual details."
+        "गृह प्रवेश निमंत्रण संदेश",
+        "ईश्वर की कृपा से हम अपने नए घर में प्रवेश कर रहे हैं। आपसे विनम्र निवेदन है कि 5 मई को सपरिवार पधारकर हमारे नए घर को अपने आशीर्वाद से धन्य करें। पूजा सुबह 9 बजे और भोजन दोपहर 12 बजे से होगा। स्थान – फ्लैट 402, ए ब्लॉक, गार्डन हाइट्स, जयपुर। सादर, गुप्ता परिवार।"
       ],
       [
-        "Simple English wording",
-        "With gratitude and joy, we invite you to the Griha Pravesh and housewarming celebration of our new home on [date] at [time]. Please join us at [venue] for prayers, blessings and togetherness. With warm regards, [family]. If there is no religious ceremony, use a simple housewarming invitation instead."
+        "Short Hindi message for WhatsApp",
+        "हमारे नए घर में आपका स्वागत है! 5 मई को सुबह 9 बजे गृह प्रवेश की पूजा और दोपहर 12 बजे भोजन है। कृपया सपरिवार पधारें। गार्डन हाइट्स, जयपुर, गेट 2, ए ब्लॉक, फ्लैट 402।"
       ],
       [
-        "Separate the puja and meal times",
-        "If the puja begins early but guests are invited for lunch later, state both times. Check the appropriate ritual timing with your family or the person conducting the ceremony; do not assume a generic auspicious time applies to every household."
+        "Traditional housewarming invitation in English",
+        "With grateful hearts, we invite you and your family to bless our new home. Please join us for Griha Pravesh puja on 5 May at 9 am, followed by lunch at noon. Flat 402, A Block, Garden Heights, Jaipur. With love, the Gupta family."
       ],
       [
-        "Make directions useful",
-        "A new building may be hard to locate. Include the building name, locality, city and a suitable landmark. Test the directions action in the published invitation before sharing it. Avoid including access codes or private security instructions in a public link."
+        "When guests are joining for lunch only",
+        "“We’re settling into our new home and would love to share our first family lunch with you. Please join us on 5 May at 12 noon at Flat 402, A Block, Garden Heights, Jaipur.” Give the arrival time for these guests first so nobody feels they have missed a ceremony."
       ],
       [
-        "Create the invitation in the Housewarming category",
-        "Open Create Free Invitation, choose Housewarming and continue to the free design selection. Replace the sample family name, date and venue. If the guided event fields are enabled, enter the owner name and puja timing as applicable; keep the main display details clear for guests. Write the invitation in English, Hindi or both. Check a long address on a small phone before moving to Preview."
+        "A short message for the video",
+        "Choose Welcome Home under Housewarming. Enter the family name and put the puja start time in the time field. Try “Please bless our new home. Lunch follows the puja at noon.” Use the address field for the building and flat, then check the downloaded MP4."
       ],
       [
-        "Save, download and check directions",
-        "Save a device copy if you plan to finish later on the same browser. Preview the invitation and download PNG, JPG or PDF for private sharing or printing. For a published link, sign in with your email verification code, complete the required profile if asked and confirm publication. Open the published invitation in a separate signed-out browser and check that directions point to the correct building."
-      ],
-      [
-        "Share with the intended guests",
-        "Use WhatsApp to open a draft invitation message, or use Copy message and paste it into the chat yourself. Review recipients before sending. If the address changes, edit and republish the invitation link and send a clear correction. Downloaded files remain unchanged, so replace the old image or PDF explicitly. You can unpublish the invitation when you want the public link to stop displaying it."
-      ],
-      [
-        "A short message for WhatsApp",
-        "With gratitude, we invite you to our Griha Pravesh puja on [date] at [time], [address]. Please join us for the puja and meal. गृह प्रवेश एवं पूजन के शुभ अवसर पर सपरिवार पधारें।"
+        "Directions for a new society or apartment",
+        "A search for a new building can lead to a service gate. Test the pin, then send it privately with a note such as “Use Gate 2 opposite the park. Visitor parking is on the left. Take the lift in A Block to the fourth floor.” Keep the flat number out of public posts."
       ]
     ],
     "faq": [
-      "Can I combine Hindi and English in one invitation?",
-      "Yes. Use a Hindi blessing or heading and English practical details, or vice versa, according to your guests' preferences."
+      "Should I mention the muhurat or the arrival time?",
+      "If guests need to be seated before the muhurat, give both times. For example, “Please arrive by 8:45 am. The puja begins at 9 am.” Confirm the timing with your family before sharing."
     ],
     "published": "2026-12-07",
-    "updated": "2026-12-13"
+    "updated": "2026-12-26"
   },
   {
     "slug": "invitation-card-checklist",
-    "title": "Invitation card format: details and final checklist",
+    "title": "Invitation Card Format and Details Checklist",
     "category": "Invitation basics",
     "event": "",
     "image": "/images/invite/collection/royal.svg",
-    "description": "Use this invitation card format checklist for names, date, time, venue, RSVP and download or WhatsApp sharing.",
-    "intro": "An invitation must answer who is hosting, what is happening, when it takes place, where guests should go and whether they need to respond. Artwork and wording should support those essentials rather than hide them.",
+    "description": "Check what to write on an invitation card. Use a sample format with names, occasion, date, time, venue, directions and RSVP details before sending.",
+    "intro": "An invitation needs five essentials. Say who is inviting the guest, what you are celebrating, when it starts, where to go and how to reply. Put the date and time together so a guest can find them at a glance.",
     "sections": [
       [
-        "The essential five details",
-        "Include the occasion, guest of honour or hosts, date, time and venue. Use a clear day-month-year format and specify AM or PM. For online events, use the correct joining instructions rather than a physical address. Check each field before adding decorative text."
+        "A simple invitation card format",
+        "[Host or family] invites you to [occasion] celebrating [name or names] on [day, date and year] at [time]. Please join us at [venue, address and city]. Kindly reply to [contact] by [date] with [details needed]."
       ],
       [
-        "Optional details that help guests",
-        "Add an RSVP contact or reply deadline, dress code, accessibility information or a short programme when relevant. For children's parties, state whether parents should stay. For ceremonies at multiple venues, list the individual times and addresses."
+        "Example of a completed invitation",
+        "The Rao family invites you to Anaya’s first birthday on Sunday, 14 March 2027, from 4 to 6 pm at Garden Hall, Park Road, Jaipur. Cake cutting is at 5 pm. Parents are welcome. Please reply to Meera by 10 March with the number of adults and children."
       ],
       [
-        "Keep wording concise",
-        "Start with an invitation line, then place the main names and event details in an easy-to-scan order. If the card is bilingual, use shorter equivalent phrases instead of repeating several long paragraphs. A second page can help when more details are genuinely needed."
+        "Check names, dates and timings",
+        "Ask each family to check spellings, including the Hindi version. Match the weekday to the date on a calendar. Write the month in words, add am or pm and distinguish guest arrival from the start of a ritual. Include an end time for a children’s party."
       ],
       [
-        "Review privacy and permissions",
-        "Use photographs and wording you are entitled to share. Do not include guest lists, sensitive contact data or unnecessary personal information. A published link can be forwarded, and unpublishing cannot recover copies already downloaded."
+        "Check the venue and directions",
+        "Compare the hall, floor, street and city with the booking. Test the map pin from another phone. If two functions are at different venues, put each address beside its own date and time. Send parking or gate instructions in the chat."
       ],
       [
-        "Final send checklist",
-        "Read the card aloud, check names with the host, confirm the calendar date and venue, open the preview on a small phone, test the link as a guest, and send it to yourself first. If a schedule changes, update the link and send a separate correction for any static files."
+        "Check who is invited and how to reply",
+        "State whether the invitation is for one person or a family. Name the person collecting replies and give a deadline before catering numbers are due. Send private addresses, photographs and individual reply links only to the intended guests."
       ],
       [
-        "Sample invitation card format",
-        "Host: [family or name]. Occasion: [event]. Date and time: [details]. Venue: [address and landmark]. RSVP: [deadline and response method]. Check each field before publishing or downloading."
+        "Final check before sending",
+        "Open the downloaded file on a phone and read it without zooming. Watch a video once without sound. Remove any sample text, check both ends of long names and ask another person to tell you the time and place from the invitation alone."
       ]
     ],
     "faq": [
-      "Should I include every detail on the main card?",
-      "No. Keep the main card concise and use a function schedule, extra page or personal message for supplementary instructions."
+      "What can I leave off a small invitation card?",
+      "Keep the occasion, names, date, time and venue visible. Move a long family greeting, driving directions, dress suggestions and the reply instructions into the accompanying message."
     ],
     "published": "2026-12-07",
-    "updated": "2026-12-13"
+    "updated": "2026-12-26"
   },
   {
     "slug": "one-invitation-for-multiple-wedding-functions",
-    "title": "Multiple event wedding invitation: Haldi, Mehndi and more",
+    "title": "One Wedding Invitation for Multiple Functions",
     "category": "Wedding guides",
     "event": "wedding",
     "image": "/images/invite/collection/traditional.svg",
-    "description": "Create a multiple event wedding invitation with a clear schedule for Haldi, Mehndi, Sangeet, wedding and reception.",
-    "intro": "One digital invitation can include several wedding functions when the same guests are invited to them. In CreateInvite, use the celebration functions in the editor to give each ceremony its own name, date, time and venue. Choose a combined schedule or separate function pages, then preview every page before sharing.",
+    "description": "Plan Haldi, Mehndi, Sangeet, wedding and reception timings in one invitation. See a two-day schedule and when to send separate videos to different guests.",
+    "intro": "Use a single wedding invitation when everyone receiving it is invited to the same functions. For a smaller Haldi at home or a separate reception guest list, send a different invitation to each group.",
     "sections": [
       [
-        "Start with the guest list and the schedule",
-        "Decide who is invited to each function before designing the card. A single public link shows the same published schedule to everyone who receives it. If only close family should see the Haldi address, make a separate invitation for that group. Write down the ceremony names, dates, start times, locations and any dress instructions. Ask the people arranging the venues to check the schedule before entering it."
+        "Start with the guest list",
+        "Make one row for each household and one column per event. Mark which guests are invited to each function. A friend invited only to dinner should receive the reception address and dinner time, even when the wedding takes place in the same building."
       ],
       [
-        "Choose a wedding design and enter the main details",
-        "Choose Wedding in the occasion picker, select a design and replace the sample names and message. Use the main card for the couple, host families and principal wedding details. Continue to the design editor. Keep the greeting concise so the names and date remain readable on a small phone. English and Hindi can appear in the same invitation; preview the actual words rather than assuming both scripts take the same space."
+        "Prepare the main details",
+        "Confirm both names, family spellings, date and venue. Choose Royal Baraat for a two-day schedule. Its Events section accepts up to four events per day. Use the Wedding tab for the main ceremony and the Events tab for the programme."
       ],
       [
-        "Add each celebration function",
-        "In the Celebration functions controls, add Haldi, Mehendi, Sangeet or another function. Check each function name and its individual venue. Use the exact date and time control when you want a scheduled time; it is labelled in IST. Display text is useful for a description such as lunch to follow, but it does not replace an exact scheduled time for calendar features. Add dress instructions in the function note if needed."
+        "Example pre-wedding day",
+        "On 17 February at Lotus Garden, list Haldi at 10 am, lunch at 12:30 pm, Mehendi at 2 pm and Sangeet at 7 pm. Add these in order and check that the pre-wedding date precedes the wedding. For a single day, clear the pre-wedding events."
       ],
       [
-        "Choose combined or separate function pages",
-        "A combined schedule works well for short programmes at one location. Separate function pages give longer addresses and notes more room. For example, a fictional programme could show Haldi at 10 AM, Mehendi at 2 PM and Sangeet at 6 PM, all on 14 February 2028. Reorder the functions so guests can read them in sequence. Check the complete invitation in Preview and review all pages in the downloaded PDF."
+        "Example wedding day",
+        "On 18 February at Lotus Garden, list the baraat at 5 pm, varmala at 6 pm, pheras at 7 pm and dinner at 9 pm. Make the time you want guests to arrive clear in your message. In this example, the family welcoming the baraat should arrive before 5 pm."
       ],
       [
-        "Publish, check and share deliberately",
-        "Save a device copy if you want to finish later. To publish, sign in with email verification, complete your profile if asked and approve the final publishing confirmation. Open the resulting invitation link as a guest and check the schedule and directions before sharing. WhatsApp sharing opens a draft message for you to review; it does not send it automatically. Copy message is available if the browser cannot open WhatsApp."
+        "When a function is at another venue",
+        "If the Sangeet is in a different hall, send its name and pin with the programme. For an event at another address, a separate video can carry its own venue details. Test each map link with someone who has never visited the venue."
       ],
       [
-        "Handle changes after the first message",
-        "Editing a saved invitation keeps changes private until you publish again. If a function moves, correct the relevant details, republish and send a short update that names the changed function. A previously downloaded image or PDF will retain the old details. Replace those files explicitly so guests are not left choosing between two schedules. Unpublish the link if you no longer want the invitation to be accessible."
-      ],
-      [
-        "Example ceremony schedule",
-        "Haldi: [date and time] at [venue]. Mehndi: [date and time]. Sangeet: [date and time]. Wedding and reception: list separate timings and venues. Share only the applicable functions with each guest."
+        "Handle a change after sharing",
+        "A downloaded file stays the same. Send a corrected copy with a short note, for example “Only the Mehendi time has changed. Please arrive at 3 pm on 17 February.” Ask anyone organising transport to confirm they have the update."
       ]
     ],
     "faq": [
-      "Does one invitation hide different functions from different guests?",
-      "No. Anyone with the active public link can see its published schedule. Use separate invitations when different groups should receive different information."
+      "Can I hide one function from some guests in a video?",
+      "Everyone receiving the same file sees the same schedule. Make a separate invitation for a smaller group and send it privately."
     ],
     "published": "2026-12-09",
-    "updated": "2026-12-13"
+    "updated": "2026-12-26"
   },
   {
     "slug": "digital-invitations-vs-printed-invitations",
-    "title": "Digital invitation vs printed invitation: which should you choose?",
+    "title": "Digital or Printed Invitations? How to Choose",
     "category": "Invitation basics",
     "event": "",
     "image": "/images/invite/collection/minimal.svg",
@@ -395,8 +383,8 @@ export const ARTICLES: BlogArticle[] = [
         "Ask whether your guests usually read WhatsApp, prefer a phone call or expect a printed card. A beautifully designed link does not help someone who never opens messages. For older relatives, a personal call and a printed card may be more convenient. For friends travelling from another city, a link with an address and directions can be easier to keep than a card sent weeks earlier."
       ],
       [
-        "Understand the three formats",
-        "A printed invitation is a physical object that can be displayed or kept. A PNG or JPG is a picture that can be attached to a chat; a PDF is a document guests can save and print. A published CreateInvite invitation is a web page that opens in a browser. It can show the published event details, and supported directions, calendar or RSVP features when configured. A picture does not acquire those interactive features simply because it is shared digitally."
+        "Compare the formats",
+        "Printed invitations are keepsakes. A JPG or PDF is a static copy, while an MP4 can include movement and music. An HTML file can include directions. A hosted invitation has a web address guests can revisit. Earlier published CreateInvite cards may also include calendar or RSVP features."
       ],
       [
         "Think about corrections and changing plans",
@@ -412,7 +400,7 @@ export const ARTICLES: BlogArticle[] = [
       ],
       [
         "Use a practical combination",
-        "For a wedding, you might give printed cards to close relatives and send a digital version to travelling friends. Keep the dates, spellings and addresses consistent across every format. In CreateInvite, choose a design, personalize the invitation and preview it on a phone. Download a static copy, or sign in and confirm publication for a link. Check a test copy before sending anything to your guests."
+        "Give printed cards to close relatives and send a video to travelling friends. Match the spellings, dates and addresses across both formats. For a CreateInvite video, download a test MP4 and read the text on a phone before sharing. Include the address and map in the chat for travellers."
       ],
       [
         "Choose for your guests",
@@ -424,7 +412,7 @@ export const ARTICLES: BlogArticle[] = [
       "No. The right format depends on your guests, the event and whether you need a physical keepsake, easy updates or guest responses. You can use both."
     ],
     "published": "2026-12-09",
-    "updated": "2026-12-13"
+    "updated": "2026-12-26"
   },
   {
     "slug": "wedding-invitation-messages-for-whatsapp",
@@ -448,82 +436,98 @@ export const ARTICLES: BlogArticle[] = [
         "We are delighted to invite you to our wedding celebration on [date] at [venue]. Your presence would mean a great deal to us."
       ],
       [
-        "Before sharing",
-        "Add start time, directions and RSVP deadline. Preview the card or published link on your phone. Send only the functions the recipient is invited to."
+        "What to send with the wedding video",
+        "Include the arrival time, a map pin and a reply deadline in the caption. Send only the functions the guest is invited to. For a reception, try “Please join us for dinner at the Garden Hall on 18 February at 8 pm. Let us know by 10 February how many seats to reserve.”"
       ]
     ],
     "faq": [
-      "Can I send a card and a message together?",
-      "Yes. Include a short personal note with the downloaded card or published link."
+      "Should I include a message with the video?",
+      "Yes. A personal greeting and a written date and venue help guests find the details in their chat without replaying the video."
     ],
     "published": "2026-12-10",
-    "updated": "2026-12-13"
+    "updated": "2026-12-26"
   },
   {
     "slug": "hindi-wedding-card-matter",
-    "title": "Hindi wedding card matter and invitation wording",
+    "title": "Hindi Wedding Card Matter for Family and WhatsApp",
     "category": "Wedding guides",
     "event": "wedding",
     "image": "/images/invite/collection/traditional.svg",
-    "description": "Find wedding invitation wording in Hindi, including marriage invitation card Hindi matter and examples for family and guests.",
-    "intro": "Find wedding invitation wording in Hindi, including marriage invitation card Hindi matter and examples for family and guests. Replace the example details with your own before sharing.",
+    "description": "Use Hindi wedding invitation wording for a traditional shadi card, a short WhatsApp message or a reception. See how to list family names, timings and venue.",
+    "intro": "Hindi wedding card matter usually opens with a greeting, names the couple and their families, then gives the wedding date, time and venue. Choose the tone your family uses and replace the example names and details.",
     "sections": [
       [
-        "Traditional Hindi wording",
-        "सादर आमंत्रण। हमें यह बताते हुए हर्ष हो रहा है कि [नाम] एवं [नाम] का शुभ विवाह [दिनांक] को [स्थान] पर संपन्न होगा। सपरिवार पधारकर वर-वधू को आशीर्वाद दें।"
+        "पारंपरिक विवाह निमंत्रण पत्र",
+        "शुभ विवाह। स्नेहिल स्वजन, हमें यह बताते हुए अत्यंत हर्ष हो रहा है कि हमारी सुपुत्री मीरा का शुभ विवाह आरव के साथ 18 फ़रवरी को संपन्न होगा। आपसे विनम्र अनुरोध है कि सपरिवार पधारकर वर-वधू को अपना आशीर्वाद दें। बारात का स्वागत शाम 6 बजे, लोटस गार्डन, जयपुर। सादर, शर्मा परिवार।"
       ],
       [
-        "Simple Hindi wording",
-        "आपको हमारे विवाह समारोह में सादर आमंत्रित करते हैं। दिनांक: [दिनांक]। समय: [समय]। स्थान: [स्थान]। आपकी उपस्थिति हमारे लिए विशेष होगी।"
+        "दोनों परिवारों की ओर से निमंत्रण",
+        "शर्मा एवं वर्मा परिवार आपको मीरा और आरव के शुभ विवाह में सादर आमंत्रित करते हैं। 18 फ़रवरी को शाम 6 बजे लोटस गार्डन, जयपुर में आपकी प्रतीक्षा रहेगी। कृपया सपरिवार पधारकर इस मंगल अवसर की शोभा बढ़ाएँ।"
       ],
       [
-        "Family details and schedule",
-        "Confirm the names, family preferences and ceremony schedule before sharing. Keep the Hindi text readable in the selected card design."
+        "व्हाट्सऐप के लिए छोटा संदेश",
+        "हमारी शादी में ज़रूर आइए! 18 फ़रवरी को शाम 6 बजे लोटस गार्डन, जयपुर में मिलते हैं। आपके साथ यह खुशी बाँटने का इंतज़ार है। सप्रेम, मीरा और आरव।"
       ],
       [
-        "Review the final card",
-        "Replace placeholders, check Devanagari spelling, date and venue, and preview before downloading or publishing."
+        "विवाह समारोह का कार्यक्रम",
+        "17 फ़रवरी – सुबह 10 बजे हल्दी, दोपहर 2 बजे मेहंदी और शाम 7 बजे संगीत। स्थान – गुलाब हॉल, जयपुर। 18 फ़रवरी – शाम 6 बजे बारात का स्वागत, रात 8 बजे फेरे। स्थान – लोटस गार्डन, जयपुर।"
+      ],
+      [
+        "स्वागत समारोह का निमंत्रण",
+        "मीरा और आरव के विवाह के उपलक्ष्य में 19 फ़रवरी को शाम 7 बजे पैलेस हॉल, जयपुर में आयोजित स्वागत समारोह में आप सपरिवार आमंत्रित हैं। रात्रिभोज 8 बजे से होगा।"
+      ],
+      [
+        "Using Hindi text in a wedding video",
+        "Enter names and venue details in Hindi, then check the matras and spelling on the downloaded video. Compare the times with each family’s programme. Keep the longer blessing and complete family greeting in your WhatsApp message so guests can read it at their own pace."
       ]
     ],
     "faq": [
-      "Can I edit the Hindi wording?",
-      "Yes. Replace the sample wording with your own Hindi text in the editor."
+      "How should I sign a Hindi invitation?",
+      "For a family invitation, try “सादर, शर्मा एवं वर्मा परिवार”. For a message from the couple, “सप्रेम, मीरा और आरव” is a warmer closing."
     ],
     "published": "2026-12-10",
-    "updated": "2026-12-13"
+    "updated": "2026-12-26"
   },
   {
     "slug": "engagement-invitation-wording",
-    "title": "Engagement invitation wording for ring ceremony and Roka",
+    "title": "Roka, Sagai and Ring Ceremony Invitation Wording",
     "category": "Indian occasions",
     "event": "engagement",
     "image": "/images/invite/collection/floral.svg",
-    "description": "Find engagement invite message examples for a ring ceremony, Roka and family celebrations.",
-    "intro": "Find engagement invite message examples for a ring ceremony, Roka and family celebrations. Replace the example details with your own before sharing.",
+    "description": "Choose a traditional Roka invitation, a short WhatsApp message or a Sagai invitation in Hindi and English. Find wording for ceremonies with or without rings.",
+    "intro": "Name the ceremony your families are celebrating. A Roka invitation can ask for blessings as two families come together. Mention a ring exchange only if one is planned. Use the date, time and venue for the gathering this guest will attend.",
     "sections": [
       [
-        "Ring ceremony",
-        "Join us as [names] exchange rings on [date] at [venue]. Your presence will make the celebration even more special."
+        "Traditional Roka invitation from both families",
+        "With the blessings of our elders, the Sharma and Mehta families invite you to the Roka ceremony of Aditi and Kabir. Please join us on 12 May at noon at Rose Hall, Jaipur, to bless the couple. Lunch will follow."
       ],
       [
-        "Roka ceremony",
-        "With love and blessings, our families invite you to the Roka ceremony of [names] on [date] at [time]."
+        "A short Roka invitation for WhatsApp",
+        "“We’re making it official! Join us for our Roka on 12 May at noon at Rose Hall, Jaipur. Come for the blessings and stay for lunch. With love, Aditi and Kabir.” Send the map pin separately and ask for replies by 5 May."
       ],
       [
-        "Hindi example",
-        "सगाई समारोह में आपकी सादर उपस्थिति अपेक्षित है। दिनांक: [दिनांक]। स्थान: [स्थान]।"
+        "रोका समारोह का निमंत्रण",
+        "शर्मा एवं मेहता परिवार आपको अदिति और कबीर के रोका समारोह में सादर आमंत्रित करते हैं। 12 मई को दोपहर 12 बजे रोज़ हॉल, जयपुर में सपरिवार पधारकर दोनों को आशीर्वाद दें। समारोह के बाद भोजन की व्यवस्था है।"
       ],
       [
-        "Practical details",
-        "Include both names, ring ceremony timing, venue, any meal and RSVP deadline. Share the correct invitation with each family."
+        "Ring ceremony invitation in English",
+        "Please join Aditi and Kabir as they exchange rings on 20 May at Garden Hall, Jaipur. Arrive by 5:30 pm for the 6 pm ceremony. Dinner follows at 8 pm. Kindly confirm your attendance by 14 May."
+      ],
+      [
+        "सगाई निमंत्रण संदेश",
+        "अदिति और कबीर की सगाई में आप सपरिवार आमंत्रित हैं। 20 मई को शाम 6 बजे गार्डन हॉल, जयपुर में दोनों एक-दूसरे को अंगूठी पहनाएँगे। कृपया शाम साढ़े 5 बजे तक पधारें।"
+      ],
+      [
+        "Short lines for the Golden Promise video",
+        "Set the event title to “Roka Ceremony” and enter both names separately from the message. For the 100-character message field, try “Bless us as our families come together. Please stay for lunch.” In Hindi, try “हमारे रोका समारोह में पधारकर हमें आशीर्वाद दें।” The design shows rings, so check the artwork too."
       ]
     ],
     "faq": [
-      "What should an engagement invitation message include?",
-      "Names, date, time, venue and a clear invitation from the hosts."
+      "Should I send one invitation for Roka and Sagai?",
+      "If the celebrations are together, describe the order and give the ring exchange time. When dates, venues or guests differ, send separate invitations to avoid confusion."
     ],
     "published": "2026-12-10",
-    "updated": "2026-12-13"
+    "updated": "2026-12-26"
   },
   {
     "slug": "mehndi-invitation-quotes",
@@ -628,3 +632,30 @@ export const ARTICLES: BlogArticle[] = [
 export const BLOG_CATEGORIES = [...new Set(ARTICLES.map(a=>a.category))];
 export const getArticle = (slug:string) => ARTICLES.find(a=>a.slug===slug);
 export const readingMinutes = (a:BlogArticle) => Math.max(2,Math.ceil([a.intro,...a.sections.flat(),...a.faq].join(" ").split(/\s+/).length/200));
+
+
+// Keep the next steps specific to each guide, independent of publication order.
+const relatedGuides: Record<string, string[]> = {
+  "what-is-a-digital-invitation": ["how-to-create-a-free-digital-invitation", "invitation-card-checklist", "digital-invitations-vs-printed-invitations"],
+  "how-to-create-a-free-digital-invitation": ["invitation-card-checklist", "send-invitations-on-whatsapp", "what-is-a-digital-invitation"],
+  "send-invitations-on-whatsapp": ["wedding-invitation-messages-for-whatsapp", "what-is-rsvp", "invitation-card-checklist"],
+  "what-is-rsvp": ["send-invitations-on-whatsapp", "invitation-card-checklist", "wedding-invitation-messages-for-whatsapp"],
+  "digital-wedding-invitation-guide": ["one-invitation-for-multiple-wedding-functions", "hindi-wedding-card-matter", "wedding-invitation-messages-for-whatsapp"],
+  "birthday-invitation-card-guide": ["invitation-card-checklist", "send-invitations-on-whatsapp", "what-is-rsvp"],
+  "griha-pravesh-invitation-wording": ["invitation-card-checklist", "send-invitations-on-whatsapp", "what-is-rsvp"],
+  "invitation-card-checklist": ["how-to-create-a-free-digital-invitation", "what-is-rsvp", "send-invitations-on-whatsapp"],
+  "one-invitation-for-multiple-wedding-functions": ["digital-wedding-invitation-guide", "haldi-invitation-wording", "mehndi-invitation-quotes"],
+  "digital-invitations-vs-printed-invitations": ["what-is-a-digital-invitation", "digital-wedding-invitation-guide", "how-to-create-a-free-digital-invitation"],
+  "wedding-invitation-messages-for-whatsapp": ["hindi-wedding-card-matter", "engagement-invitation-wording", "what-is-rsvp"],
+  "hindi-wedding-card-matter": ["digital-wedding-invitation-guide", "wedding-invitation-messages-for-whatsapp", "one-invitation-for-multiple-wedding-functions"],
+  "engagement-invitation-wording": ["wedding-invitation-messages-for-whatsapp", "hindi-wedding-card-matter", "what-is-rsvp"],
+  "mehndi-invitation-quotes": ["haldi-invitation-wording", "one-invitation-for-multiple-wedding-functions", "engagement-invitation-wording"],
+  "anniversary-invitation-wording": ["what-is-rsvp", "send-invitations-on-whatsapp", "invitation-card-checklist"],
+  "haldi-invitation-wording": ["mehndi-invitation-quotes", "one-invitation-for-multiple-wedding-functions", "digital-wedding-invitation-guide"],
+};
+export function relatedArticles(article: BlogArticle) {
+  const preferred = (relatedGuides[article.slug] ?? []).map(getArticle)
+    .filter((item): item is BlogArticle => !!item && item !== article);
+  const sameCategory = ARTICLES.filter(item => item !== article && item.category === article.category);
+  return [...new Set([...preferred, ...sameCategory])].slice(0, 3);
+}

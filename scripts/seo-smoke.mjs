@@ -1,4 +1,4 @@
-import {allVideos} from "./motion-fixture.mjs";
+import {occasions,allVideos} from "./motion-fixture.mjs";
 import assert from "node:assert/strict";
 import {pathToFileURL} from "node:url";
 const {chromium}=await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href);
@@ -25,9 +25,11 @@ try{
  const sitemapXml=await xml.text();
  const urls=[...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
  assert(sitemapXml.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'),"Image sitemap namespace");
- const artworkByPage=new Map();
+ const artworkByPage=new Map(),modifiedByPage=new Map();
  for(const entry of sitemapXml.matchAll(/<url>([\s\S]*?)<\/url>/g)){
   const path=entry[1].match(/<loc>([^<]+)<\/loc>/)?.[1];
+  const lastmod=entry[1].match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
+  if(lastmod)modifiedByPage.set(path,lastmod);
   const images=[...entry[1].matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(m=>m[1]);
   if(path&&new URL(path).pathname.startsWith("/templates/")){
    assert.equal(images.length,1,path+" has one artwork entry");
@@ -39,6 +41,9 @@ try{
  assert.deepEqual([...artworkByPage.keys()].sort(),[...allVideos].sort().map(id=>canonical+"/templates/"+id),"Only active video invitations in the design sitemap");
  assert(urls.length>=31,"Sitemap includes guides, categories and public templates");
  assert.equal(new Set(urls).size,urls.length,"Unique sitemap URLs");
+ assert.deepEqual(urls.filter(url=>url.startsWith(canonical+"/occasions/")).sort(),
+  Object.keys(occasions).map(event=>canonical+"/occasions/"+event).sort(),"One public page per occasion");
+ assert(urls.every(url=>!new URL(url).search&&!new URL(url).hash),"Clean sitemap URLs");
  const robots=await (await req.get(origin+"/robots.txt")).text();
  assert(robots.includes("Sitemap: "+canonical+"/sitemap.xml"));
  for(const bot of ["OAI-SearchBot","PerplexityBot","GPTBot","Google-Extended"])assert(robots.includes(bot),bot);
@@ -65,6 +70,39 @@ try{
   if(/^\/(templates|occasions)\//.test(path))assert.equal(image,canonical+path+"/og");
   assert.equal(await page.locator('meta[name="twitter:card"]').getAttribute("content"),"summary_large_image");
   assert.equal(await page.locator("h1").count(),1,path+" has one H1");
+  const data=(await page.locator('script[type="application/ld+json"]').allTextContents()).map(s=>JSON.parse(s));
+  for(const schema of data){assert(schema["@context"]&&schema["@type"]);structured++;}
+  const heading=await page.locator("h1").textContent();
+  if(path.startsWith("/occasions/")){
+   const collection=data.find(s=>s["@type"]==="CollectionPage");
+   assert.equal(collection?.url,url,path);
+   assert.equal(collection.name,heading);
+   assert.equal(collection.description,description);
+   assert.equal(await page.locator("main > p").first().textContent(),description);
+   const expected=occasions[path.split("/").pop()].map(id=>"/templates/"+id);
+   assert.deepEqual(collection.mainEntity.itemListElement.map(item=>item.url),expected.map(href=>canonical+href));
+   assert.deepEqual(await page.locator("#designs a").evaluateAll(nodes=>nodes.map(a=>a.getAttribute("href"))),expected);
+   if(path==="/occasions/engagement"){
+    assert.match(heading,/Roka/);
+    assert.match(await page.locator('main p[lang="hi"]').textContent(),/रोका/);
+    assert(links.includes("/blog/engagement-invitation-wording"));
+   }
+  }
+  if(path.startsWith("/blog/")){
+   const post=data.find(s=>s["@type"]==="BlogPosting");
+   assert.equal(post?.headline,heading);
+   assert.equal(post.description,description);
+   assert.equal(post.mainEntityOfPage,url);
+   assert.equal(post.dateModified,modifiedByPage.get(url));
+   assert.equal(post.dateModified,await page.locator("article header time").last().getAttribute("datetime"));
+   const related=await page.locator("main section article h3 a").evaluateAll(nodes=>nodes.map(a=>a.getAttribute("href")));
+   assert.equal(new Set(related).size,3,path+" has three distinct related guides");
+   assert(related.every(href=>href.startsWith("/blog/")&&href!==path&&urls.includes(canonical+href)),path+" related links");
+  }
+  if(path==="/whatsapp-invitation-maker"){
+   assert.match(description,/MP4/);
+   assert(links.includes("/occasions/engagement")&&links.includes("/blog/send-invitations-on-whatsapp"));
+  }
   if(artworkByPage.has(url)){
    const artwork=artworkByPage.get(url),artworkPath=new URL(artwork).pathname;
    const images=await page.locator("main img").evaluateAll(elements=>elements.map(img=>({src:img.getAttribute("src"),alt:img.getAttribute("alt")})));
@@ -77,11 +115,19 @@ try{
    const alt=matching.find(img=>img.alt?.trim()).alt;
    assert(alt.toLowerCase().includes("invitation"),path+" artwork alt describes invitation");
    assert(/max-image-preview:\s*large/i.test(await page.locator('meta[name="robots"]').getAttribute("content")||""),path+" image preview metadata");
-   const data=(await page.locator('script[type="application/ld+json"]').allTextContents()).map(s=>JSON.parse(s));
+   const template=data.find(s=>s["@type"]==="WebPage");
+   assert.equal(template?.description,description);
+   const parent=Object.keys(occasions).find(event=>occasions[event].includes(path.split("/").pop()));
+   assert.equal(template.isPartOf.url,canonical+"/occasions/"+parent);
    assert(data.some(s=>s["@type"]==="WebPage"&&s.primaryImageOfPage?.contentUrl===artwork&&s.primaryImageOfPage?.description===alt),path+" image schema matches artwork");
   }
-  const scripts=await page.locator('script[type="application/ld+json"]').allTextContents();for(const s of scripts){const schema=JSON.parse(s);assert(schema["@context"]&&schema["@type"]);structured++;}
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),path+" mobile overflow");
+ }
+ for(const path of ["/templates?favorites=1","/templates?restore=1","/templates?q=roka","/occasions/engagement?favorites=1"]){
+  const response=await page.goto(origin+path,{waitUntil:"domcontentloaded"});
+  assert.equal(response.status(),200,path);
+  assert.match(await page.locator('meta[name="robots"]').getAttribute("content"),/noindex/i,path);
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"),canonical+path.split("?")[0]);
  }
  const weak=urls.map(url=>new URL(url).pathname).filter(path=>/^\/(templates|blog)\//.test(path)&&(incoming.get(path)?.size||0)<2);
  assert.deepEqual(weak,[],"Designs and guides need two distinct referring pages");

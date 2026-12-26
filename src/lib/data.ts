@@ -123,10 +123,10 @@ export const THEME_STYLES: Record<
 export const CURRENT_FREE_FEATURES = [
   "Choose and preview available designs",
   "Customize in English, Hindi or both",
-  "Download PNG, JPG and PDF",
-  "Save drafts on this device",
-  "Save to your account (sign-in required)",
-  "Publish links and manage RSVP (sign-in required)",
+  "Add music from your device",
+  "Enter the venue and directions",
+  "Download an MP4 video",
+  "Download an animated HTML invitation",
 ];
 
 export const PRICING = [
@@ -160,27 +160,27 @@ export const FAQS = [
  {q:"Can I create an invitation for free?",a:"Yes. Start designing with available templates and preview your invitation without paying. Paid checkout is not available yet."},
  {q:"Do I need an account?",a:"No. Download a video or animated HTML invitation without signing in. Video edits stay in your tab."},
  {q:"Can I write in Hindi?",a:"Yes. Enter English, हिन्दी or bilingual text and review the preview before sharing."},
- {q:"Can guests open an invitation without an app?",a:"Yes. Published invitations open in a web browser without requiring a CreateInvite account."},
+ {q:"Can guests open an invitation without an app?",a:"Guests can play the MP4 in a video player or open the animated HTML file in a compatible browser. Earlier published links also open in a browser."},
  {q:"How do I download my invitation?",a:"Select Download MP4 in the video editor. For an interactive file with directions, select Animated invite. Earlier saved cards retain PNG, JPG and PDF downloads."},
  {q:"How do I share on WhatsApp?",a:"Download the MP4 and attach it in WhatsApp. Previously published invitation links can also be shared."},
  {q:"Can I change details after sharing?",a:"Update your video while the editor is open and download a new copy to send to guests. Earlier published cards can still be edited and republished."},
- {q:"How does RSVP work?",a:"Sign in, manage guests and share individual RSVP links. Responses appear in My Invitations when RSVP collection is enabled."},
+ {q:"How does RSVP work?",a:"For a video, ask guests to reply in the chat by a specific date. For earlier published cards with RSVP enabled, sign in to My Invitations to see responses."},
  {q:"How long is an invitation link available?",a:"A published link is available while it remains active and has not expired. You can unpublish it from your account."},
- {q:"Who can see my invitation?",a:"Drafts in your account are private. Anyone with an active published link can view the published details. Only publish information you are comfortable sharing."},
- {q:"Can I resume on the same browser?",a:"Use Save on this device to keep a browser copy for up to 30 days, then open Resume invitation. Avoid using this on shared devices."},
+ {q:"Who can see my invitation?",a:"Anyone with the file or an active published link can view and forward it. Send private addresses and contact details only to intended guests."},
+ {q:"Can I resume on the same browser?",a:"Video edits stay in the open tab. Download before leaving. For earlier cards saved on this device, use Resume invitation in the same browser within 30 days."},
  {q:"How much do premium plans cost?",a:"Final Personal and Premium prices will be announced when paid checkout is ready."},
 ];
 
 export const FEATURES = [
-  { icon: "pen", title: "Easy customization", body: "Edit text, fonts, colors, and motifs with simple guided controls." },
-  { icon: "crown", title: "Beautiful premium templates", body: "Editorial layouts spanning Indian traditional, floral, royal, and minimal styles." },
-  { icon: "phone", title: "Mobile-friendly invitations", body: "Designed to look crisp on every phone screen your guests open." },
-  { icon: "download", title: "Download your invitation", body: "Export PDF, PNG or JPG files from your invitation preview." },
-  { icon: "message", title: "WhatsApp sharing", body: "Share your downloaded card or open WhatsApp with your published invitation link." },
-  { icon: "globe", title: "Shareable digital webpages", body: "Include event schedules, Google Maps directions, photos, and countdowns." },
-  { icon: "save", title: "Save drafts and continue later", body: "Save a draft on this device or sign in to keep it in your account." },
-  { icon: "wand", title: "No design skills needed", body: "Smart typography and spacing keep long names balanced automatically." },
-  { icon: "users", title: "RSVP functionality", body: "Collect guest attendance responses and manage them from My Invitations." },
+  { icon: "pen", title: "Easy customization", body: "Enter names, dates and venue details in English or Hindi." },
+  { icon: "crown", title: "Wedding video designs", body: "Choose a royal baraat or a garden ceremony with a floral monogram." },
+  { icon: "phone", title: "Mobile-friendly invitations", body: "Preview each scene and check the names and timings on your phone." },
+  { icon: "download", title: "Download your invitation", body: "Save an MP4 video or an animated HTML file without signing in." },
+  { icon: "message", title: "WhatsApp sharing", body: "Attach the MP4 to your chat with a greeting and a map pin." },
+  { icon: "globe", title: "Venue directions", body: "Give guests directions to the venue in your animated HTML invitation." },
+  { icon: "save", title: "Keep a copy", body: "Download the final invitation before closing your editing tab." },
+  { icon: "wand", title: "Add your own music", body: "Choose an audio file from your device and preview it with the animation." },
+  { icon: "users", title: "Guest replies", body: "Ask for a headcount in your WhatsApp message and give guests a reply date." },
 ];
 
 export const NAV_LINKS = [

@@ -55,7 +55,7 @@ export default function LiveDemo() {
             Preview a wedding invitation
           </h2>
           <p className="mt-3 text-body-md text-light-on-surface-variant lg:text-body-lg">
-            Watch a sample video or open the guest link to explore the schedule, directions and RSVP.
+            Watch a sample video or explore the schedule and RSVP on an example of an earlier published card.
           </p>
         </header>
 
