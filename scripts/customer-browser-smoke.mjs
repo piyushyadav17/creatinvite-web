@@ -5,7 +5,15 @@ import {pathToFileURL} from "node:url";
 import {templates} from "./customer-catalog-fixture.mjs";
 const {chromium}=await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href);
 const origin=process.env.CUSTOMER_TEST_ORIGIN||"http://127.0.0.1:3000";
-const browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,args:JSON.parse(process.env.PLAYWRIGHT_ARGS||"[]")});
+// The MP4 fixtures need H.264/AAC. Use Chrome on GitHub's Ubuntu runner so
+// the editor checks can finish before the no-JavaScript SEO crawl.
+const executablePath=process.env.PLAYWRIGHT_EXECUTABLE_PATH;
+const browser=await chromium.launch({
+ headless:true,
+ executablePath,
+ channel:!executablePath && process.env.GITHUB_ACTIONS==="true" ? "chrome" : undefined,
+ args:JSON.parse(process.env.PLAYWRIGHT_ARGS||"[]"),
+});
 const page=await browser.newPage({viewport:{width:390,height:844},acceptDownloads:true,reducedMotion:"reduce"});
 page.setDefaultTimeout(20000);
 let nativeDialogs=0;
