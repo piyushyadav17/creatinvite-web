@@ -52,8 +52,7 @@ export default function RootLayout({
       className="bg-light-surface"
     >
       <head>
-        <link rel="preload" href="/fonts/pt-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/fonts/cormorant-latin-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/geologica-variable.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
       </head>
       <body className="font-body antialiased">
         <DraftHydration />

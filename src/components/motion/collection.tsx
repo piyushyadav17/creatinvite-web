@@ -27,7 +27,7 @@ export default function MotionCollection({event="all",query="",bookmarks,limit,o
           </div>
           <div className="min-w-0">
             <p className="pr-8 text-xs font-semibold uppercase tracking-wide text-[#842b46]">{item.label} · Free</p>
-            <h3 className="mt-2 font-display text-2xl font-semibold leading-tight sm:text-3xl">{item.name}</h3>
+            <h3 className="mt-2 font-display text-2xl site-heading-style leading-tight sm:text-3xl">{item.name}</h3>
             <p className="mt-2 text-sm text-[#665653] sm:text-base">{item.description}</p>
             <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-[#842b46] group-hover:underline">Edit video <ArrowRight size={16} aria-hidden/></span>
           </div>
