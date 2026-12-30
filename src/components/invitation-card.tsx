@@ -43,7 +43,7 @@ export default function InvitationCard({
   return (
     <article
       className={cn(
-        "flex w-full flex-col rounded-xl border-2 bg-light-surface-container-lowest p-gutter-sm shadow-paper",
+        "invitation-typography flex w-full flex-col rounded-xl border-2 bg-light-surface-container-lowest p-gutter-sm shadow-paper",
         theme.frame,
         draft.borderStyle==="minimal"?"border-0":draft.borderStyle==="double"?"border-4 border-double":"",
         className,

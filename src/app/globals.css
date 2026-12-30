@@ -2,6 +2,14 @@
 @import "tw-animate-css";
 
 @font-face {
+  font-family: "Geologica";
+  src: url("/fonts/geologica-variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "PT Sans";
   src: url("/fonts/pt-sans-latin-400-normal.woff2") format("woff2");
   font-weight: 400;
@@ -55,6 +63,23 @@
   --font-pt-sans: "PT Sans";
   --font-spline-mono: "Spline Sans Mono", monospace;
   --font-noto-devanagari: "Noto Serif Devanagari", serif;
+
+  /* Website typography: edit these tokens to update the entire UI. */
+  --site-font-family: "Geologica", "Noto Serif Devanagari", sans-serif;
+  --type-heading-font: var(--site-font-family);
+  --type-body-font: var(--site-font-family);
+  --type-heading-weight: 300;
+  --type-title-weight: 500;
+  --type-label-weight: 500;
+  --type-body-weight: 400;
+  --type-heading-tracking: -0.05em;
+  --type-display-lg-tracking: var(--type-heading-tracking);
+  --type-display-mobile-tracking: var(--type-heading-tracking);
+  --type-display-md-tracking: var(--type-heading-tracking);
+  --type-body-tracking: -0.02em;
+  --type-label-lg-tracking: -0.03em;
+  --type-label-md-tracking: -0.03em;
+  --type-label-sm-tracking: -0.03em;
 }
 
 @theme inline {
@@ -109,47 +134,52 @@
   --spacing-section-sm: 48px;
   --spacing-section-lg: 80px;
 
-  --font-display: var(--font-cormorant), "Noto Serif Devanagari", serif;
-  --font-headline: var(--font-cormorant), "Noto Serif Devanagari", serif;
-  --font-title: var(--font-pt-sans), "Noto Serif Devanagari", sans-serif;
-  --font-body: var(--font-pt-sans), "Noto Serif Devanagari", sans-serif;
-  --font-label: var(--font-pt-sans), "Noto Serif Devanagari", sans-serif;
-  --font-sans: var(--font-pt-sans), "Noto Serif Devanagari", sans-serif;
+  --font-display: var(--type-heading-font);
+  --font-headline: var(--type-heading-font);
+  --font-title: var(--type-body-font);
+  --font-body: var(--type-body-font);
+  --font-label: var(--type-body-font);
+  --font-sans: var(--type-body-font);
   --font-mono: var(--font-spline-mono), monospace;
 
   --text-display-lg: 56px;
   --text-display-lg--line-height: 62px;
-  --text-display-lg--letter-spacing: -0.5px;
-  --text-display-lg--font-weight: 600;
+  --text-display-lg--letter-spacing: var(--type-display-lg-tracking);
+  --text-display-lg--font-weight: var(--type-heading-weight);
   --text-display-lg-mobile: 32px;
   --text-display-lg-mobile--line-height: 38px;
-  --text-display-lg-mobile--letter-spacing: -0.25px;
-  --text-display-lg-mobile--font-weight: 600;
+  --text-display-lg-mobile--letter-spacing: var(--type-display-mobile-tracking);
+  --text-display-lg-mobile--font-weight: var(--type-heading-weight);
   --text-display-md: 42px;
   --text-display-md--line-height: 48px;
-  --text-display-md--letter-spacing: -0.25px;
-  --text-display-md--font-weight: 600;
+  --text-display-md--letter-spacing: var(--type-display-md-tracking);
+  --text-display-md--font-weight: var(--type-heading-weight);
   --text-display-md-mobile: 28px;
   --text-display-md-mobile--line-height: 34px;
-  --text-display-md-mobile--font-weight: 600;
+  --text-display-md-mobile--letter-spacing: var(--type-heading-tracking);
+  --text-display-md-mobile--font-weight: var(--type-heading-weight);
   --text-headline-lg: 34px;
   --text-headline-lg--line-height: 40px;
-  --text-headline-lg--font-weight: 600;
+  --text-headline-lg--letter-spacing: var(--type-heading-tracking);
+  --text-headline-lg--font-weight: var(--type-heading-weight);
   --text-headline-lg-mobile: 26px;
   --text-headline-lg-mobile--line-height: 32px;
-  --text-headline-lg-mobile--font-weight: 600;
+  --text-headline-lg-mobile--letter-spacing: var(--type-heading-tracking);
+  --text-headline-lg-mobile--font-weight: var(--type-heading-weight);
   --text-headline-md: 26px;
   --text-headline-md--line-height: 32px;
-  --text-headline-md--font-weight: 600;
+  --text-headline-md--letter-spacing: var(--type-heading-tracking);
+  --text-headline-md--font-weight: var(--type-heading-weight);
   --text-headline-sm: 22px;
   --text-headline-sm--line-height: 28px;
-  --text-headline-sm--font-weight: 600;
+  --text-headline-sm--letter-spacing: var(--type-heading-tracking);
+  --text-headline-sm--font-weight: var(--type-heading-weight);
   --text-title-lg: 20px;
   --text-title-lg--line-height: 28px;
-  --text-title-lg--font-weight: 700;
+  --text-title-lg--font-weight: var(--type-title-weight);
   --text-title-md: 16px;
   --text-title-md--line-height: 24px;
-  --text-title-md--font-weight: 700;
+  --text-title-md--font-weight: var(--type-title-weight);
   --text-body-lg: 18px;
   --text-body-lg--line-height: 28px;
   --text-body-md: 15px;
@@ -158,16 +188,16 @@
   --text-body-sm--line-height: 20px;
   --text-label-lg: 15px;
   --text-label-lg--line-height: 20px;
-  --text-label-lg--letter-spacing: 0.1px;
-  --text-label-lg--font-weight: 700;
+  --text-label-lg--letter-spacing: var(--type-label-lg-tracking);
+  --text-label-lg--font-weight: var(--type-label-weight);
   --text-label-md: 13px;
   --text-label-md--line-height: 18px;
-  --text-label-md--letter-spacing: 0.2px;
-  --text-label-md--font-weight: 700;
+  --text-label-md--letter-spacing: var(--type-label-md-tracking);
+  --text-label-md--font-weight: var(--type-label-weight);
   --text-label-sm: 11px;
   --text-label-sm--line-height: 16px;
-  --text-label-sm--letter-spacing: 0.4px;
-  --text-label-sm--font-weight: 700;
+  --text-label-sm--letter-spacing: var(--type-label-sm-tracking);
+  --text-label-sm--font-weight: var(--type-label-weight);
   --text-mono-sm: 12px;
   --text-mono-sm--line-height: 16px;
   --text-mono-sm--letter-spacing: 0.2px;
@@ -190,8 +220,35 @@ html {
 body {
   background: var(--color-light-surface);
   color: var(--color-light-on-surface);
-  font-family: var(--font-body);
+  font-family: var(--type-body-font);
+  font-weight: var(--type-body-weight);
+  letter-spacing: var(--type-body-tracking);
   -webkit-font-smoothing: antialiased;
+}
+
+@utility site-heading-style {
+  font-weight: var(--type-heading-weight);
+  letter-spacing: var(--type-heading-tracking);
+}
+
+/* Invitation artwork keeps its original serif/sans choices and export metrics. */
+.invitation-typography {
+  --type-heading-font: var(--font-cormorant), "Noto Serif Devanagari", serif;
+  --type-body-font: var(--font-pt-sans), "Noto Serif Devanagari", sans-serif;
+  --type-heading-weight: 600;
+  --type-title-weight: 700;
+  --type-label-weight: 700;
+  --type-heading-tracking: normal;
+  --type-display-lg-tracking: -0.5px;
+  --type-display-mobile-tracking: -0.25px;
+  --type-display-md-tracking: -0.25px;
+  --type-label-lg-tracking: 0.1px;
+  --type-label-md-tracking: 0.2px;
+  --type-label-sm-tracking: 0.4px;
+  --type-body-tracking: normal;
+  font-family: var(--type-body-font);
+  font-weight: var(--type-body-weight);
+  letter-spacing: var(--type-body-tracking);
 }
 
 ::selection {

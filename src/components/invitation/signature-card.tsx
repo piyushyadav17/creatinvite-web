@@ -41,7 +41,7 @@ export default function SignatureCard({ draft, template, compact, className, art
  const divider = <svg aria-hidden="true" viewBox="0 0 120 12" className="h-3 w-24 shrink-0" fill="none" stroke="currentColor"><path d="M0 6h46m28 0h46M51 6l9-5 9 5-9 5z"/><circle cx="46" cy="6" r="1.5"/><circle cx="74" cy="6" r="1.5"/></svg>;
 
  return (
- <article data-design-version="2" className={cn("relative isolate flex w-full min-w-0 flex-col overflow-hidden p-2 shadow-paper", !dark && PAPER[draft.paper], PALETTE[template.theme], shape, frame ? draft.borderStyle === "double" ? "border-4 border-double" : "border" : "", className)}>
+ <article data-design-version="2" className={cn("invitation-typography relative isolate flex w-full min-w-0 flex-col overflow-hidden p-2 shadow-paper", !dark && PAPER[draft.paper], PALETTE[template.theme], shape, frame ? draft.borderStyle === "double" ? "border-4 border-double" : "border" : "", className)}>
   <div className={cn("relative flex min-w-0 flex-1 flex-col justify-center", shape, frame && "border", compact ? "min-h-[17rem] gap-2 px-3 py-4" : "min-h-[31rem] gap-4 px-6 py-7 sm:px-9 sm:py-10", ALIGN[draft.align])}>
    {variant !== 2 && art}
    <p className={cn("max-w-full whitespace-pre-wrap break-words font-devanagari-serif leading-relaxed tracking-wide", compact ? "text-xs" : "text-sm")}>{draft.heading}</p>
